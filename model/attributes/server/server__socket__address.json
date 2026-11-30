@@ -1,0 +1,24 @@
+{
+  "key": "server.socket.address",
+  "brief": "Server address of the socket connection - IP address or Unix domain socket name.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["/var/run/mysqld/mysqld.sock"],
+  "alias": ["network.peer.address", "net.peer.ip", "net.sock.peer.addr"],
+  "deprecation": {
+    "replacement": "network.peer.address",
+    "reason": "Deprecated, use network.peer.address on client spans and network.local.address on server spans.",
+    "_status": null
+  },
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [841],
+      "description": "Added server.socket.address attribute, deprecated in favor of network.peer.address"
+    }
+  ]
+}

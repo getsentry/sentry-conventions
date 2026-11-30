@@ -7,9 +7,14 @@
   },
   "is_in_otel": true,
   "example": "10.1.2.80",
-  "alias": ["net.peer.ip", "net.sock.peer.addr"],
+  "alias": ["net.peer.ip", "net.sock.peer.addr", "server.socket.address"],
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [841],
+      "description": "Added server.socket.address as an alias"
+    },
     {
       "version": "0.1.0",
       "prs": [108, 127]
