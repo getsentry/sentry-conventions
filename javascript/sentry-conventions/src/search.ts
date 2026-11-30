@@ -3665,6 +3665,13 @@ export const SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY = 'messaging.message.re
 export const SEARCH_MESSAGING__MESSAGE__RETRY__COUNT = 'messaging.message.retry.count';
 
 /**
+ * Search name for {@link attributes.MESSAGING_MESSAGE_SYSTEM}. `messaging.message.system`
+ *
+ * @deprecated Use {@link SEARCH_MESSAGING__SYSTEM} (`messaging.system`) instead
+ */
+export const SEARCH_MESSAGING__MESSAGE__SYSTEM = 'messaging.message.system';
+
+/**
  * Search name for {@link attributes._MESSAGING_MESSAGE_ID}. `messaging.message_id`
  *
  * @deprecated Use {@link SEARCH_MESSAGING__MESSAGE__ID} (`messaging.message.id`) instead
@@ -6505,6 +6512,7 @@ export type AttributeSearchName =
   | typeof SEARCH_MESSAGING__MESSAGE__ID
   | typeof SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY
   | typeof SEARCH_MESSAGING__MESSAGE__RETRY__COUNT
+  | typeof SEARCH_MESSAGING__MESSAGE__SYSTEM
   | typeof SEARCH_MESSAGING__MESSAGE_ID
   | typeof SEARCH_MESSAGING__OPERATION
   | typeof SEARCH_MESSAGING__OPERATION__NAME
@@ -11176,6 +11184,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The amount of attempts to send the message.',
     deprecationChain: ['messaging.message.retry.count'],
   },
+  'messaging.message.system': {
+    canonicalName: 'messaging.system',
+    type: 'string',
+    brief: 'The messaging system as identified by the client instrumentation.',
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
+  },
   'messaging.message_id': {
     canonicalName: 'messaging.message.id',
     type: 'string',
@@ -11228,7 +11242,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'messaging.system',
     type: 'string',
     brief: 'The messaging system as identified by the client instrumentation.',
-    deprecationChain: ['messaging.system'],
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
   },
   'messaging.url': {
     canonicalName: 'url.full',
