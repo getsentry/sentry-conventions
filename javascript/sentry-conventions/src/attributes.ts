@@ -36620,7 +36620,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: '10.1.2.80',
     aliases: ['net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [841], description: 'Added server.socket.address as an alias' },
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [108, 127] },
       { version: '0.0.0' },
     ],
@@ -36787,7 +36787,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['network.peer.address', 'net.sock.peer.addr', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [841], description: 'Added server.socket.address as an alias' },
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [61, 108, 127] },
       { version: '0.0.0' },
     ],
@@ -36941,7 +36941,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['network.peer.address', 'net.peer.ip', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [841], description: 'Added server.socket.address as an alias' },
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [61, 108, 127] },
       { version: '0.0.0' },
     ],
@@ -40382,7 +40382,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       {
         version: 'next',
-        prs: [841],
+        prs: [840],
         description: 'Added server.socket.address attribute, deprecated in favor of network.peer.address',
       },
     ],

@@ -26281,7 +26281,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(
                 version="next",
-                prs=[841],
+                prs=[840],
                 description="Added server.socket.address as an alias",
             ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
@@ -26480,7 +26480,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(
                 version="next",
-                prs=[841],
+                prs=[840],
                 description="Added server.socket.address as an alias",
             ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
@@ -26671,7 +26671,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(
                 version="next",
-                prs=[841],
+                prs=[840],
                 description="Added server.socket.address as an alias",
             ),
             ChangelogEntry(version="0.1.0", prs=[108, 127]),
@@ -30552,7 +30552,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(
                 version="next",
-                prs=[841],
+                prs=[840],
                 description="Added server.socket.address attribute, deprecated in favor of network.peer.address",
             ),
         ],

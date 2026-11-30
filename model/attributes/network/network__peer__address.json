@@ -12,7 +12,7 @@
   "changelog": [
     {
       "version": "next",
-      "prs": [841],
+      "prs": [840],
       "description": "Added server.socket.address as an alias"
     },
     {

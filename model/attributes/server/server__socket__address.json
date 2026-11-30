@@ -17,7 +17,7 @@
   "changelog": [
     {
       "version": "next",
-      "prs": [841],
+      "prs": [840],
       "description": "Added server.socket.address attribute, deprecated in favor of network.peer.address"
     }
   ]
