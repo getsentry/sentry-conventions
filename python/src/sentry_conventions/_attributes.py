@@ -12113,7 +12113,6 @@ class ATTRIBUTE:
 
 
 ATTRIBUTE_NAMES = ATTRIBUTE
-"""Deprecated alias of ATTRIBUTE"""
 
 ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "address": AttributeMetadata(
