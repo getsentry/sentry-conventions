@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from ._attributes import ATTRIBUTE_METADATA, ATTRIBUTE_NAMES
+from ._attributes import ATTRIBUTE, ATTRIBUTE_METADATA, ATTRIBUTE_NAMES
 from ._metadata_types import (
     ApplyScrubbing,
     ApplyScrubbingInfo,
@@ -63,6 +63,7 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "ATTRIBUTE",
     "ATTRIBUTE_METADATA",
     "ATTRIBUTE_NAMES",
     "ApplyScrubbing",
