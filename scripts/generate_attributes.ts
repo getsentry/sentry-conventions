@@ -752,8 +752,7 @@ function writeToPython(parsedAttributes: ParsedAttribute[], outputFilePath: stri
   content += '\n';
 
   // Keep the old class name, so that existing code keeps working
-  content += 'ATTRIBUTE_NAMES = ATTRIBUTE\n';
-  content += '"""Deprecated alias of ATTRIBUTE"""\n\n';
+  content += 'ATTRIBUTE_NAMES = ATTRIBUTE\n\n';
 
   // Add metadata dictionary
   content += 'ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {\n';
