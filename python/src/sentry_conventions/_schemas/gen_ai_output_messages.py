@@ -7,74 +7,83 @@ from typing import Any, Literal, TypeAlias, TypedDict
 
 from typing_extensions import NotRequired
 
-from .shared.gen_ai_parts import TextPart
+from .shared.gen_ai_chat_message import ChatMessage
 
 
-class CompactionPart(TypedDict):
-    type: Literal["compaction"]
-    content: NotRequired[str | None]
+class NoulAnswer(TypedDict):
+    type: Literal["noul"]
+    noul: float
 
 
-class GenericPart(TypedDict):
+class ChoiceAnswer(TypedDict):
+    type: Literal["choice"]
+    choice: str
+    confidence: float
+    probabilities: dict[str, float]
+
+
+class ScoreAnswer(TypedDict):
+    type: Literal["score"]
+    score: float
+    confidence: float
+    legend: dict[str, str | dict[str, Any] | list[Any]]
+    probabilities: dict[str, float]
+
+
+ExtractSpan: TypeAlias = list[int]
+
+
+Answer: TypeAlias = NoulAnswer | ChoiceAnswer | ScoreAnswer
+
+
+class ExtractAnswer(TypedDict):
     type: str
+    value: Any
+    guess: NotRequired[Any]
+    valid: NotRequired[bool]
+    complete: NotRequired[bool]
+    decoder: NotRequired[str]
+    tokens: NotRequired[int]
+    raw: NotRequired[str]
+    p_null: NotRequired[float]
+    p_null_method: NotRequired[str]
+    p_nulls: NotRequired[list[float]]
+    confidence: NotRequired[float]
+    confidences: NotRequired[list[float]]
+    confidence_method: NotRequired[str]
+    log_probability: NotRequired[float]
+    span: NotRequired[ExtractSpan | None]
+    spans: NotRequired[list[ExtractSpan | None]]
+    property_spans: NotRequired[list[dict[str, ExtractSpan | None]]]
+    span_method: NotRequired[str]
+    grounding_method: NotRequired[str]
+    printed_value: NotRequired[str | None]
+    normalization_method: NotRequired[str]
+    failure_reason: NotRequired[str]
+    null_recovered: NotRequired[bool]
+    retry_input_tokens: NotRequired[int]
+    source: NotRequired[Literal["input", "image", "readout"]]
+    unit: NotRequired[str]
+    mean: NotRequired[float | str]
+    median: NotRequired[float | str]
+    p10: NotRequired[float | str]
+    p90: NotRequired[float | str]
+    p_below: NotRequired[float]
+    p_above: NotRequired[float]
+    quantiles: NotRequired[list[Any]]
+    steps: NotRequired[list[dict[str, Any]]]
 
 
-Modality: TypeAlias = Literal["image", "video", "audio", "document"]
+class DecideResponse(TypedDict):
+    answers: dict[str, Answer]
 
 
-class ReasoningPart(TypedDict):
-    type: Literal["reasoning"]
-    content: NotRequired[str]
+class ExtractResponse(TypedDict):
+    answers: dict[str, ExtractAnswer]
+    truncated: NotRequired[bool]
+    state_text: NotRequired[str]
 
 
-Role: TypeAlias = Literal["system", "user", "assistant", "tool"]
-
-
-class ToolCallRequestPart(TypedDict):
-    type: Literal["tool_call"]
-    name: NotRequired[str]
-    arguments: NotRequired[Any]
-
-
-class ToolCallResponsePart(TypedDict):
-    type: Literal["tool_call_response"]
-    response: NotRequired[Any]
-
-
-class UriPart(TypedDict):
-    type: Literal["uri"]
-    mime_type: NotRequired[str | None]
-    modality: NotRequired[Modality | str]
-    uri: NotRequired[str]
-
-
-class BlobPart(TypedDict):
-    type: Literal["blob"]
-    mime_type: NotRequired[str | None]
-    modality: NotRequired[Modality | str]
-
-
-class FilePart(TypedDict):
-    type: Literal["file"]
-    mime_type: NotRequired[str | None]
-    modality: NotRequired[Modality | str]
-    file_id: NotRequired[str]
-
-
-class ChatMessage(TypedDict):
-    role: Role | str
-    parts: list[
-        TextPart
-        | ToolCallRequestPart
-        | ToolCallResponsePart
-        | BlobPart
-        | FilePart
-        | UriPart
-        | ReasoningPart
-        | CompactionPart
-        | GenericPart
-    ]
-    name: NotRequired[str | None]
-
-
-OutputMessages: TypeAlias = list[ChatMessage]
+OutputMessages: TypeAlias = (
+    list[ChatMessage] | list[DecideResponse] | list[ExtractResponse]
+)
