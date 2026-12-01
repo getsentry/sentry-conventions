@@ -22,6 +22,10 @@
     "./op": {
       "import": "./dist/op.mjs",
       "require": "./dist/op.cjs"
+    },
+    "./client": {
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -46,7 +50,9 @@
     "metrics.js",
     "metrics.d.ts",
     "op.js",
-    "op.d.ts"
+    "op.d.ts",
+    "client.js",
+    "client.d.ts"
   ],
   "repository": {
     "type": "git",

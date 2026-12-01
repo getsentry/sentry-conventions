@@ -1,0 +1,61 @@
+{
+  "openapi": "3.2.1",
+  "info": {
+    "title": "GenAI Execute Tool Span",
+    "description": "The execution of a tool or function called by a Generative AI model.",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "ExecuteToolSpanAttributes": {
+        "description": "Attributes of a gen_ai.execute_tool span.",
+        "x-sentry-ops": ["gen_ai.execute_tool"],
+        "x-additional-context": [
+          "The span describes a single tool execution. A tool can be a function which invokes an agent or calls a model, so an Execute Tool span may be the parent of Invoke Agent, AI Client, or Embedding spans.",
+          "A tool call is initiated by a model requesting the tool call in its response; the agent then executes the tool and provides the result as input to a subsequent model request.",
+          "The gen_ai.tool.type attribute is deprecated and must not be set."
+        ],
+        "properties": {
+          "gen_ai.operation.name": {
+            "type": "string",
+            "const": "execute_tool"
+          },
+          "gen_ai.agent.name": {
+            "type": "string"
+          },
+          "gen_ai.pipeline.name": {
+            "type": "string"
+          },
+          "gen_ai.tool.name": {
+            "type": "string"
+          },
+          "gen_ai.tool.description": {
+            "type": "string"
+          },
+          "gen_ai.tool.call.arguments": {
+            "type": "string",
+            "contentMediaType": "application/json",
+            "contentSchema": {
+              "$ref": "../../../schemas/gen_ai__tool__call__arguments.openapi.json#/components/schemas/ToolCallArguments"
+            }
+          },
+          "gen_ai.tool.call.result": {
+            "type": "string",
+            "contentMediaType": "application/json",
+            "contentSchema": {
+              "$ref": "../../../schemas/gen_ai__tool__call__result.openapi.json#/components/schemas/ToolCallResult"
+            }
+          }
+        },
+        "required": [
+          "gen_ai.operation.name",
+          "gen_ai.tool.name",
+          "gen_ai.tool.call.arguments",
+          "gen_ai.tool.call.result"
+        ],
+        "additionalProperties": false,
+        "type": "object"
+      }
+    }
+  }
+}
