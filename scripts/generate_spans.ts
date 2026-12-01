@@ -7,7 +7,6 @@ import { TS_BANNER_COMMENT, stripRootReferenceComments } from './generate_attrib
 
 interface GenerateSpansOptions {
   spansDir: string;
-  schemasDir: string;
   jsOutputDir: string;
   pythonOutputDir: string;
 }
@@ -25,7 +24,7 @@ interface ValueTypeRef {
 export async function generateSpans(options?: Partial<GenerateSpansOptions>) {
   const repositoryRoot = path.join(__dirname, '..');
   const spansDir = options?.spansDir ?? path.join(repositoryRoot, 'model', 'spans');
-  const schemasDir = options?.schemasDir ?? path.join(repositoryRoot, 'schemas');
+  const schemasDir = path.join(repositoryRoot, 'schemas');
   const jsOutputDir =
     options?.jsOutputDir ?? path.join(repositoryRoot, 'javascript', 'sentry-conventions', 'src', '_schemas', 'spans');
   const pythonOutputDir =

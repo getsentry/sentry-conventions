@@ -9,12 +9,6 @@
     "schemas": {
       "ExecuteToolSpanAttributes": {
         "description": "Attributes of a gen_ai.execute_tool span.",
-        "x-sentry-ops": ["gen_ai.execute_tool"],
-        "x-additional-context": [
-          "The span describes a single tool execution. A tool can be a function which invokes an agent or calls a model, so an Execute Tool span may be the parent of Invoke Agent, AI Client, or Embedding spans.",
-          "A tool call is initiated by a model requesting the tool call in its response; the agent then executes the tool and provides the result as input to a subsequent model request.",
-          "The gen_ai.tool.type attribute is deprecated and must not be set."
-        ],
         "properties": {
           "gen_ai.operation.name": {
             "type": "string",
