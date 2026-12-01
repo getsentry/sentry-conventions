@@ -1,5 +1,3 @@
-"""Types for values as SDKs set them, before JSON-valued attributes are serialized."""
-
 from typing import TYPE_CHECKING, List
 
 if TYPE_CHECKING:

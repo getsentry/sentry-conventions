@@ -10,14 +10,16 @@ import type { ToolCallArguments } from '../gen_ai_tool_call_arguments';
  * Attributes of a gen_ai.execute_tool span.
  */
 export interface ExecuteToolSpanAttributes {
+  'sentry.op': 'gen_ai.execute_tool';
+  'sentry.origin': string;
   'gen_ai.operation.name': 'execute_tool';
-  'gen_ai.agent.name'?: string;
-  'gen_ai.pipeline.name'?: string;
   'gen_ai.tool.name': string;
   'gen_ai.tool.description'?: string;
-  'gen_ai.tool.call.arguments': ToolCallArguments;
+  'gen_ai.agent.name'?: string;
+  'gen_ai.pipeline.name'?: string;
+  'gen_ai.tool.call.arguments'?: ToolCallArguments;
   /**
    * Represents results returned by a tool call.
    */
-  'gen_ai.tool.call.result': unknown;
+  'gen_ai.tool.call.result'?: unknown;
 }
