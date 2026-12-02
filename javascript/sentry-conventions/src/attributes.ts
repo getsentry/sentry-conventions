@@ -9437,6 +9437,28 @@ export const GEN_AI_SYSTEM_INSTRUCTIONS = 'gen_ai.system_instructions';
  */
 export type GEN_AI_SYSTEM_INSTRUCTIONS_TYPE = string;
 
+// Path: model/attributes/gen_ai/gen_ai__system_instructions__hash.json
+
+/**
+ * A short hash of the system instructions in the request, to tell whether they changed between calls. `gen_ai.system_instructions.hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "776e84186ddaa3b9"
+ * @example "f6627a526a7f0ea5"
+ */
+export const GEN_AI_SYSTEM_INSTRUCTIONS_HASH = 'gen_ai.system_instructions.hash';
+
+/**
+ * Type for {@link GEN_AI_SYSTEM_INSTRUCTIONS_HASH} gen_ai.system_instructions.hash
+ */
+export type GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE = string;
+
 // Path: model/attributes/gen_ai/gen_ai__system__message.json
 
 /**
@@ -9549,6 +9571,27 @@ export const GEN_AI_TOOL_DEFINITIONS = 'gen_ai.tool.definitions';
  * Type for {@link GEN_AI_TOOL_DEFINITIONS} gen_ai.tool.definitions
  */
 export type GEN_AI_TOOL_DEFINITIONS_TYPE = string;
+
+// Path: model/attributes/gen_ai/gen_ai__tool__definitions__hash.json
+
+/**
+ * A short hash of the tool definitions in the request, to tell whether they changed between calls. `gen_ai.tool.definitions.hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_TOOL_DEFINITIONS_HASH_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "9faa2f609693ce94"
+ */
+export const GEN_AI_TOOL_DEFINITIONS_HASH = 'gen_ai.tool.definitions.hash';
+
+/**
+ * Type for {@link GEN_AI_TOOL_DEFINITIONS_HASH} gen_ai.tool.definitions.hash
+ */
+export type GEN_AI_TOOL_DEFINITIONS_HASH_TYPE = string;
 
 // Path: model/attributes/gen_ai/gen_ai__tool__description.json
 
@@ -23318,11 +23361,13 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.response.tool_calls': 'string',
   'gen_ai.system': 'string',
   'gen_ai.system_instructions': 'string',
+  'gen_ai.system_instructions.hash': 'string',
   'gen_ai.system.message': 'string',
   'gen_ai.tool.call.arguments': 'string',
   'gen_ai.tool.call.result': 'string',
   'gen_ai.tool.call.result.size': 'integer',
   'gen_ai.tool.definitions': 'string',
+  'gen_ai.tool.definitions.hash': 'string',
   'gen_ai.tool.description': 'string',
   'gen_ai.tool.input': 'string',
   'gen_ai.tool.message': 'string',
@@ -24328,11 +24373,13 @@ export type AttributeName =
   | typeof GEN_AI_RESPONSE_TOOL_CALLS
   | typeof GEN_AI_SYSTEM
   | typeof GEN_AI_SYSTEM_INSTRUCTIONS
+  | typeof GEN_AI_SYSTEM_INSTRUCTIONS_HASH
   | typeof GEN_AI_SYSTEM_MESSAGE
   | typeof GEN_AI_TOOL_CALL_ARGUMENTS
   | typeof GEN_AI_TOOL_CALL_RESULT
   | typeof GEN_AI_TOOL_CALL_RESULT_SIZE
   | typeof GEN_AI_TOOL_DEFINITIONS
+  | typeof GEN_AI_TOOL_DEFINITIONS_HASH
   | typeof GEN_AI_TOOL_DESCRIPTION
   | typeof GEN_AI_TOOL_INPUT
   | typeof GEN_AI_TOOL_MESSAGE
@@ -31875,6 +31922,28 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       'Instructions that are part of the chat history are recorded in the gen_ai.input.messages attribute instead.',
     ],
   },
+  'gen_ai.system_instructions.hash': {
+    brief: 'A short hash of the system instructions in the request, to tell whether they changed between calls.',
+    type: 'string',
+    keys: ['gen_ai.system_instructions.hash'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '776e84186ddaa3b9',
+    examples: ['776e84186ddaa3b9', 'f6627a526a7f0ea5'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.system_instructions.hash attribute' }],
+    additionalContext: [
+      'Providers such as Anthropic and OpenAI cache the start of a request, which includes the system instructions. When this value differs from the previous call, the system instructions changed and the provider could not reuse its cache from that point on.',
+      "The hash input is the system instructions in the provider's own format, as the caller passed them, before any SDK normalization or truncation. When the API has a dedicated parameter and the request sets it, the input is the value of that parameter, such as `system` for the Anthropic Messages API or `instructions` for the OpenAI Responses API. Otherwise, the input is the array of the leading messages of the request whose `role` is `system` or `developer`, each message as passed, such as for the OpenAI Chat Completions API. Messages after the first message with another role are not part of the input. It is not the value of `gen_ai.system_instructions`.",
+      'To canonicalize the input, remove every object member named `cache_control`, at any depth, because frameworks move cache breakpoints between calls without a change to the content. Then serialize it as JSON with object keys sorted lexicographically, array order kept, no whitespace between tokens, and non-ASCII characters not escaped. A string input serializes as a JSON string.',
+      'The value is the first 16 lowercase hexadecimal characters (64 bits) of the SHA-256 digest of the UTF-8 bytes of that JSON. The examples are the hashes of the string `"You are a helpful assistant."` and of `[{"type": "text", "text": "You are a helpful assistant."}]`.',
+      'SDKs set this attribute whether or not they record `gen_ai.system_instructions` or other request content. Omit it when the request has no system instructions, or when the SDK cannot serialize them.',
+      'Compare values only between spans from the same SDK with the same `gen_ai.provider.name`. SDKs in different languages can serialize the same value differently, for example floating-point numbers.',
+      'Use it with `gen_ai.tool.definitions.hash` and `gen_ai.request.model`. When all three match the previous call and cache reads still drop, the provider cache likely expired. Other changes that invalidate a provider cache, such as a different `tool_choice`, thinking settings, or images in the messages, do not change this value.',
+    ],
+  },
   'gen_ai.system.message': {
     brief: 'The system instructions passed to the model.',
     type: 'string',
@@ -31988,6 +32057,28 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       { version: '0.22.0', prs: [595], description: 'Added gen_ai.request.available_tools as an alias' },
       { version: '0.4.0', prs: [221] },
+    ],
+  },
+  'gen_ai.tool.definitions.hash': {
+    brief: 'A short hash of the tool definitions in the request, to tell whether they changed between calls.',
+    type: 'string',
+    keys: ['gen_ai.tool.definitions.hash'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '9faa2f609693ce94',
+    examples: ['9faa2f609693ce94'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.tool.definitions.hash attribute' }],
+    additionalContext: [
+      'Providers such as Anthropic and OpenAI cache the start of a request, which begins with the tool definitions. When this value differs from the previous call, the tool definitions changed and the provider could not reuse its cache for them.',
+      "The hash input is the tools request parameter in the provider's own format, as the caller passed it, before any SDK normalization or truncation. Examples are `tools` for the Anthropic Messages API and for the OpenAI Chat Completions and Responses APIs. It is not the value of `gen_ai.tool.definitions`.",
+      'To canonicalize the input, remove every object member named `cache_control`, at any depth, because frameworks move cache breakpoints between calls without a change to the content. Then serialize it as JSON with object keys sorted lexicographically, array order kept, no whitespace between tokens, and non-ASCII characters not escaped.',
+      'The value is the first 16 lowercase hexadecimal characters (64 bits) of the SHA-256 digest of the UTF-8 bytes of that JSON. The example is the hash of `[{"name": "get_weather", "description": "Get the weather for a location", "input_schema": {"type": "object", "properties": {"location": {"type": "string"}}, "required": ["location"]}}]`.',
+      'SDKs set this attribute whether or not they record `gen_ai.tool.definitions` or other request content. Omit it when the request has no tools or an empty list of tools, or when the SDK cannot serialize them.',
+      'Compare values only between spans from the same SDK with the same `gen_ai.provider.name`. SDKs in different languages can serialize the same value differently, for example floating-point numbers.',
+      'Use it with `gen_ai.system_instructions.hash` and `gen_ai.request.model`. When all three match the previous call and cache reads still drop, the provider cache likely expired. Other changes that invalidate a provider cache, such as a different `tool_choice`, thinking settings, or images in the messages, do not change this value.',
     ],
   },
   'gen_ai.tool.description': {
@@ -42623,11 +42714,13 @@ export type Attributes = {
   [GEN_AI_RESPONSE_TOOL_CALLS]?: GEN_AI_RESPONSE_TOOL_CALLS_TYPE;
   [GEN_AI_SYSTEM]?: GEN_AI_SYSTEM_TYPE;
   [GEN_AI_SYSTEM_INSTRUCTIONS]?: GEN_AI_SYSTEM_INSTRUCTIONS_TYPE;
+  [GEN_AI_SYSTEM_INSTRUCTIONS_HASH]?: GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE;
   [GEN_AI_SYSTEM_MESSAGE]?: GEN_AI_SYSTEM_MESSAGE_TYPE;
   [GEN_AI_TOOL_CALL_ARGUMENTS]?: GEN_AI_TOOL_CALL_ARGUMENTS_TYPE;
   [GEN_AI_TOOL_CALL_RESULT]?: GEN_AI_TOOL_CALL_RESULT_TYPE;
   [GEN_AI_TOOL_CALL_RESULT_SIZE]?: GEN_AI_TOOL_CALL_RESULT_SIZE_TYPE;
   [GEN_AI_TOOL_DEFINITIONS]?: GEN_AI_TOOL_DEFINITIONS_TYPE;
+  [GEN_AI_TOOL_DEFINITIONS_HASH]?: GEN_AI_TOOL_DEFINITIONS_HASH_TYPE;
   [GEN_AI_TOOL_DESCRIPTION]?: GEN_AI_TOOL_DESCRIPTION_TYPE;
   [GEN_AI_TOOL_INPUT]?: GEN_AI_TOOL_INPUT_TYPE;
   [GEN_AI_TOOL_MESSAGE]?: GEN_AI_TOOL_MESSAGE_TYPE;

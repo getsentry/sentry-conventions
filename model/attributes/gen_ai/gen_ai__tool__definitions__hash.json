@@ -1,0 +1,27 @@
+{
+  "key": "gen_ai.tool.definitions.hash",
+  "brief": "A short hash of the tool definitions in the request, to tell whether they changed between calls.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["9faa2f609693ce94"],
+  "additional_context": [
+    "Providers such as Anthropic and OpenAI cache the start of a request, which begins with the tool definitions. When this value differs from the previous call, the tool definitions changed and the provider could not reuse its cache for them.",
+    "The hash input is the tools request parameter in the provider's own format, as the caller passed it, before any SDK normalization or truncation. Examples are `tools` for the Anthropic Messages API and for the OpenAI Chat Completions and Responses APIs. It is not the value of `gen_ai.tool.definitions`.",
+    "To canonicalize the input, remove every object member named `cache_control`, at any depth, because frameworks move cache breakpoints between calls without a change to the content. Then serialize it as JSON with object keys sorted lexicographically, array order kept, no whitespace between tokens, and non-ASCII characters not escaped.",
+    "The value is the first 16 lowercase hexadecimal characters (64 bits) of the SHA-256 digest of the UTF-8 bytes of that JSON. The example is the hash of `[{\"name\": \"get_weather\", \"description\": \"Get the weather for a location\", \"input_schema\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\"}}, \"required\": [\"location\"]}}]`.",
+    "SDKs set this attribute whether or not they record `gen_ai.tool.definitions` or other request content. Omit it when the request has no tools or an empty list of tools, or when the SDK cannot serialize them.",
+    "Compare values only between spans from the same SDK with the same `gen_ai.provider.name`. SDKs in different languages can serialize the same value differently, for example floating-point numbers.",
+    "Use it with `gen_ai.system_instructions.hash` and `gen_ai.request.model`. When all three match the previous call and cache reads still drop, the provider cache likely expired. Other changes that invalidate a provider cache, such as a different `tool_choice`, thinking settings, or images in the messages, do not change this value."
+  ],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [844],
+      "description": "Added gen_ai.tool.definitions.hash attribute"
+    }
+  ]
+}
