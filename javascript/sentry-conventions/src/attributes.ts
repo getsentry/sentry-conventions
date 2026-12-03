@@ -9440,7 +9440,7 @@ export type GEN_AI_SYSTEM_INSTRUCTIONS_TYPE = string;
 // Path: model/attributes/gen_ai/gen_ai__system_instructions__hash.json
 
 /**
- * A short hash of the system instructions in the request, to tell whether they changed between calls. `gen_ai.system_instructions.hash`
+ * A hash of the system instructions in the request. Compare it between calls to see whether they changed. `gen_ai.system_instructions.hash`
  *
  * Attribute Value Type: `string` {@link GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE}
  *
@@ -9575,7 +9575,7 @@ export type GEN_AI_TOOL_DEFINITIONS_TYPE = string;
 // Path: model/attributes/gen_ai/gen_ai__tool__definitions__hash.json
 
 /**
- * A short hash of the tool definitions in the request, to tell whether they changed between calls. `gen_ai.tool.definitions.hash`
+ * A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed. `gen_ai.tool.definitions.hash`
  *
  * Attribute Value Type: `string` {@link GEN_AI_TOOL_DEFINITIONS_HASH_TYPE}
  *
@@ -31923,7 +31923,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     ],
   },
   'gen_ai.system_instructions.hash': {
-    brief: 'A short hash of the system instructions in the request, to tell whether they changed between calls.',
+    brief: 'A hash of the system instructions in the request. Compare it between calls to see whether they changed.',
     type: 'string',
     keys: ['gen_ai.system_instructions.hash'],
     applyScrubbing: {
@@ -31935,13 +31935,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     examples: ['776e84186ddaa3b9', '474a1bd4591d8c2d'],
     changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.system_instructions.hash attribute' }],
     additionalContext: [
-      'Providers such as Anthropic and OpenAI cache the start of a request, which includes the system instructions. When this value differs from the previous call, the system instructions changed and the provider could not reuse its cache from that point on.',
-      "The hash input is the system instructions in the provider's own format, as the caller passed them, before any SDK normalization or truncation. When the API has a dedicated parameter and the request sets it, the input is the value of that parameter, such as `system` for the Anthropic Messages API or `instructions` for the OpenAI Responses API. Otherwise, the input is the array of the leading messages of the request whose `role` is `system` or `developer`, each message as passed, such as for the OpenAI Chat Completions API. Messages after the first message with another role are not part of the input. It is not the value of `gen_ai.system_instructions`.",
-      'Serialize the input as JSON the way the provider client sends it: object keys in insertion order, array order kept, `cache_control` members kept, no whitespace between tokens, and non-ASCII characters not escaped. A string input serializes as a JSON string. A change to the key order changes the value. This is intended, because the provider receives different bytes. A `cache_control` breakpoint that moves within the system instructions also changes the value. This is rare, because frameworks usually move breakpoints in the messages, which are not part of the input.',
-      'The value is the first 16 lowercase hexadecimal characters (64 bits) of the SHA-256 digest of the UTF-8 bytes of that JSON. The examples are the hashes of the string `"You are a helpful assistant."` and of `[{"type":"text","text":"You are a helpful assistant."}]`.',
-      'SDKs set this attribute whether or not they record `gen_ai.system_instructions` or other request content. Omit it when the request has no system instructions, or when the SDK cannot serialize them.',
-      'Compare values only between spans from the same SDK with the same `gen_ai.provider.name`. SDKs in different languages can serialize the same value differently, for example key order or floating-point numbers.',
-      'Use it with `gen_ai.tool.definitions.hash` and `gen_ai.request.model`. When all three match the previous call and cache reads still drop, the provider cache likely expired. Other changes that invalidate a provider cache, such as a different `tool_choice`, thinking settings, or images in the messages, do not change this value.',
+      'Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.tool.definitions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.',
+      'Value: the first 16 hex characters of the SHA-256 of the system instructions, serialized as compact JSON the way the provider client sends them. The input is the `system` or `instructions` parameter when the request sets it, else the array of leading `system` and `developer` messages. Key order and `cache_control` breakpoints are part of the input. The examples are the hashes of `"You are a helpful assistant."` and `[{"type":"text","text":"You are a helpful assistant."}]`.',
+      'SDKs set it even when they do not record `gen_ai.system_instructions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
     ],
   },
   'gen_ai.system.message': {
@@ -32060,7 +32056,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     ],
   },
   'gen_ai.tool.definitions.hash': {
-    brief: 'A short hash of the tool definitions in the request, to tell whether they changed between calls.',
+    brief: 'A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.',
     type: 'string',
     keys: ['gen_ai.tool.definitions.hash'],
     applyScrubbing: {
@@ -32072,13 +32068,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     examples: ['d02cb9adda84be28'],
     changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.tool.definitions.hash attribute' }],
     additionalContext: [
-      'Providers such as Anthropic and OpenAI cache the start of a request, which begins with the tool definitions. When this value differs from the previous call, the tool definitions changed and the provider could not reuse its cache for them.',
-      "The hash input is the tools request parameter in the provider's own format, as the caller passed it, before any SDK normalization or truncation. Examples are `tools` for the Anthropic Messages API and for the OpenAI Chat Completions and Responses APIs. It is not the value of `gen_ai.tool.definitions`.",
-      'Serialize the input as JSON the way the provider client sends it: object keys in insertion order, array order kept, `cache_control` members kept, no whitespace between tokens, and non-ASCII characters not escaped. A change to the key order changes the value. This is intended, because the provider receives different bytes. A `cache_control` breakpoint that moves within the tool definitions also changes the value. This is rare, because frameworks usually move breakpoints in the messages, which are not part of the input.',
-      'The value is the first 16 lowercase hexadecimal characters (64 bits) of the SHA-256 digest of the UTF-8 bytes of that JSON. The example is the hash of `[{"name":"get_weather","description":"Get the weather for a location","input_schema":{"type":"object","properties":{"location":{"type":"string"}},"required":["location"]}}]`.',
-      'SDKs set this attribute whether or not they record `gen_ai.tool.definitions` or other request content. Omit it when the request has no tools or an empty list of tools, or when the SDK cannot serialize them.',
-      'Compare values only between spans from the same SDK with the same `gen_ai.provider.name`. SDKs in different languages can serialize the same value differently, for example key order or floating-point numbers.',
-      'Use it with `gen_ai.system_instructions.hash` and `gen_ai.request.model`. When all three match the previous call and cache reads still drop, the provider cache likely expired. Other changes that invalidate a provider cache, such as a different `tool_choice`, thinking settings, or images in the messages, do not change this value.',
+      'Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.system_instructions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.',
+      'Value: the first 16 hex characters of the SHA-256 of the `tools` request parameter, serialized as compact JSON the way the provider client sends it. Key order and `cache_control` breakpoints are part of the input. The example is the hash of `[{"name":"get_weather","description":"Get the weather for a location","input_schema":{"type":"object","properties":{"location":{"type":"string"}},"required":["location"]}}]`.',
+      'SDKs set it even when they do not record `gen_ai.tool.definitions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
     ],
   },
   'gen_ai.tool.description': {

@@ -9647,7 +9647,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'gen_ai.system_instructions.hash': {
     canonicalName: 'gen_ai.system_instructions.hash',
     type: 'string',
-    brief: 'A short hash of the system instructions in the request, to tell whether they changed between calls.',
+    brief: 'A hash of the system instructions in the request. Compare it between calls to see whether they changed.',
     deprecationChain: ['gen_ai.system_instructions.hash'],
   },
   'gen_ai.tool.call.arguments': {
@@ -9685,7 +9685,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'gen_ai.tool.definitions.hash': {
     canonicalName: 'gen_ai.tool.definitions.hash',
     type: 'string',
-    brief: 'A short hash of the tool definitions in the request, to tell whether they changed between calls.',
+    brief: 'A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.',
     deprecationChain: ['gen_ai.tool.definitions.hash'],
   },
   'gen_ai.tool.description': {
