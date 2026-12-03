@@ -2141,6 +2141,16 @@ export const SEARCH_GEN_AI__FUNCTION_ID = 'gen_ai.function_id';
 export const SEARCH_GEN_AI__INPUT__MESSAGES = 'gen_ai.input.messages';
 
 /**
+ * Search name for {@link attributes.GEN_AI_INPUT_MESSAGES_HASH}. `gen_ai.input.messages.hash`
+ */
+export const SEARCH_GEN_AI__INPUT__MESSAGES__HASH = 'gen_ai.input.messages.hash';
+
+/**
+ * Search name for {@link attributes.GEN_AI_INPUT_MESSAGES_PREFIX_HASH}. `gen_ai.input.messages.prefix_hash`
+ */
+export const SEARCH_GEN_AI__INPUT__MESSAGES__PREFIX_HASH = 'gen_ai.input.messages.prefix_hash';
+
+/**
  * Search name for {@link attributes.GEN_AI_MEMORY_QUERY_TEXT}. `gen_ai.memory.query.text`
  */
 export const SEARCH_GEN_AI__MEMORY__QUERY__TEXT = 'gen_ai.memory.query.text';
@@ -6242,6 +6252,8 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__EMBEDDINGS__INPUT
   | typeof SEARCH_GEN_AI__FUNCTION_ID
   | typeof SEARCH_GEN_AI__INPUT__MESSAGES
+  | typeof SEARCH_GEN_AI__INPUT__MESSAGES__HASH
+  | typeof SEARCH_GEN_AI__INPUT__MESSAGES__PREFIX_HASH
   | typeof SEARCH_GEN_AI__MEMORY__QUERY__TEXT
   | typeof SEARCH_GEN_AI__MEMORY__RECORD__COUNT
   | typeof SEARCH_GEN_AI__MEMORY__RECORD__ID
@@ -9344,6 +9356,20 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.prompt',
       'gen_ai.request.messages',
     ],
+  },
+  'gen_ai.input.messages.hash': {
+    canonicalName: 'gen_ai.input.messages.hash',
+    type: 'string',
+    brief:
+      'A hash of the input messages in the request. Compare `gen_ai.input.messages.prefix_hash` of the next call with it to see whether the conversation history only grew.',
+    deprecationChain: ['gen_ai.input.messages.hash'],
+  },
+  'gen_ai.input.messages.prefix_hash': {
+    canonicalName: 'gen_ai.input.messages.prefix_hash',
+    type: 'string',
+    brief:
+      "A hash of the input messages before the model's latest turn. Compare it with `gen_ai.input.messages.hash` of the previous call to see whether the conversation history only grew.",
+    deprecationChain: ['gen_ai.input.messages.prefix_hash'],
   },
   'gen_ai.memory.query.text': {
     canonicalName: 'gen_ai.memory.query.text',
