@@ -5362,7 +5362,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     """A hash of the system instructions in the request. Compare it between calls to see whether they changed.
 
     Type: str
-    Apply Scrubbing: manual
+    Apply Scrubbing: never
     Defined in OTEL: No
     Visibility: public
     Example: "776e84186ddaa3b9"
@@ -5422,7 +5422,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     """A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.
 
     Type: str
-    Apply Scrubbing: manual
+    Apply Scrubbing: never
     Defined in OTEL: No
     Visibility: public
     Example: "d02cb9adda84be28"
@@ -20901,7 +20901,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         brief="A hash of the system instructions in the request. Compare it between calls to see whether they changed.",
         type=AttributeType.STRING,
         keys=("gen_ai.system_instructions.hash",),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.NEVER),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="776e84186ddaa3b9",
@@ -21023,7 +21023,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         brief="A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.",
         type=AttributeType.STRING,
         keys=("gen_ai.tool.definitions.hash",),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.NEVER),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="d02cb9adda84be28",

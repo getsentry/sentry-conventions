@@ -3,7 +3,7 @@
   "brief": "A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.",
   "type": "string",
   "apply_scrubbing": {
-    "key": "manual"
+    "key": "never"
   },
   "is_in_otel": false,
   "visibility": "public",
