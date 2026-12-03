@@ -20982,7 +20982,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
         additional_context=[
             "Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.tool.definitions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.",
-            'Value: the first 16 hex characters of the SHA-256 of the system instructions, serialized as compact JSON the way the provider client sends them. The input is the `system` or `instructions` parameter when the request sets it, else the array of leading `system` and `developer` messages. Key order and `cache_control` breakpoints are part of the input. The examples are the hashes of `"You are a helpful assistant."` and `[{"type":"text","text":"You are a helpful assistant."}]`.',
+            'Value: the first 16 hex characters of the SHA-256 of the system instructions, serialized as compact JSON the way the provider client sends them. The input is the `system` or `instructions` parameter when the request sets it, else the array of leading `system` and `developer` messages. When the request sets `instructions` and its input also starts with such messages, the input is an array of the `instructions` string followed by those messages. Key order and `cache_control` breakpoints are part of the input. The examples are the hashes of `"You are a helpful assistant."` and `[{"type":"text","text":"You are a helpful assistant."}]`.',
             "SDKs set it even when they do not record `gen_ai.system_instructions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`.",
         ],
     ),
