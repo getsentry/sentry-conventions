@@ -14595,6 +14595,30 @@ export const MESSAGING_MESSAGE_RETRY_COUNT = 'messaging.message.retry.count';
  */
 export type MESSAGING_MESSAGE_RETRY_COUNT_TYPE = number;
 
+// Path: model/attributes/messaging/messaging__message__system.json
+
+/**
+ * The messaging system as identified by the client instrumentation. `messaging.message.system`
+ *
+ * Attribute Value Type: `string` {@link MESSAGING_MESSAGE_SYSTEM_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_SYSTEM} `messaging.system`
+ *
+ * @deprecated Use {@link MESSAGING_SYSTEM} (messaging.system) instead - The correct name of this attribute is messaging.system
+ * @example "huey"
+ */
+export const MESSAGING_MESSAGE_SYSTEM = 'messaging.message.system';
+
+/**
+ * Type for {@link MESSAGING_MESSAGE_SYSTEM} messaging.message.system
+ */
+export type MESSAGING_MESSAGE_SYSTEM_TYPE = string;
+
 // Path: model/attributes/messaging/messaging__operation.json
 
 /**
@@ -14769,6 +14793,8 @@ export type MESSAGING_RABBITMQ_ROUTING_KEY_TYPE = string;
  *
  * Attribute defined in OTEL: Yes
  * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_MESSAGE_SYSTEM} `messaging.message.system`
  *
  * @example "activemq"
  */
@@ -23549,6 +23575,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'messaging.message_id': 'string',
   'messaging.message.receive.latency': 'integer',
   'messaging.message.retry.count': 'integer',
+  'messaging.message.system': 'string',
   'messaging.operation': 'string',
   'messaging.operation.name': 'string',
   'messaging.operation.type': 'string',
@@ -24559,6 +24586,7 @@ export type AttributeName =
   | typeof _MESSAGING_MESSAGE_ID
   | typeof MESSAGING_MESSAGE_RECEIVE_LATENCY
   | typeof MESSAGING_MESSAGE_RETRY_COUNT
+  | typeof MESSAGING_MESSAGE_SYSTEM
   | typeof MESSAGING_OPERATION
   | typeof MESSAGING_OPERATION_NAME
   | typeof MESSAGING_OPERATION_TYPE
@@ -36132,6 +36160,31 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 2,
     changelog: [{ version: '0.4.0', prs: [228] }, { version: '0.0.0' }],
   },
+  'messaging.message.system': {
+    brief: 'The messaging system as identified by the client instrumentation.',
+    type: 'string',
+    keys: ['messaging.system', 'messaging.message.system'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'huey',
+    examples: ['huey'],
+    deprecation: {
+      replacement: 'messaging.system',
+      reason: 'The correct name of this attribute is messaging.system',
+      status: 'backfill',
+    },
+    aliases: ['messaging.system'],
+    changelog: [
+      {
+        version: 'next',
+        prs: [841],
+        description: 'Added messaging.message.system attribute, deprecated in favor of messaging.system',
+      },
+    ],
+  },
   'messaging.operation': {
     brief: 'The name of the messaging operation being performed.',
     type: 'string',
@@ -36258,14 +36311,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'messaging.system': {
     brief: 'The messaging system as identified by the client instrumentation.',
     type: 'string',
-    keys: ['messaging.system'],
+    keys: ['messaging.system', 'messaging.message.system'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'activemq',
-    changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+    aliases: ['messaging.message.system'],
+    changelog: [
+      { version: 'next', prs: [841], description: 'Added messaging.message.system as an alias' },
+      { version: '0.1.0', prs: [127] },
+      { version: '0.0.0' },
+    ],
   },
   'messaging.url': {
     brief: 'The connection string of the messaging broker.',
@@ -42854,6 +42912,7 @@ export type Attributes = {
   [_MESSAGING_MESSAGE_ID]?: _MESSAGING_MESSAGE_ID_TYPE;
   [MESSAGING_MESSAGE_RECEIVE_LATENCY]?: MESSAGING_MESSAGE_RECEIVE_LATENCY_TYPE;
   [MESSAGING_MESSAGE_RETRY_COUNT]?: MESSAGING_MESSAGE_RETRY_COUNT_TYPE;
+  [MESSAGING_MESSAGE_SYSTEM]?: MESSAGING_MESSAGE_SYSTEM_TYPE;
   [MESSAGING_OPERATION]?: MESSAGING_OPERATION_TYPE;
   [MESSAGING_OPERATION_NAME]?: MESSAGING_OPERATION_NAME_TYPE;
   [MESSAGING_OPERATION_TYPE]?: MESSAGING_OPERATION_TYPE_TYPE;

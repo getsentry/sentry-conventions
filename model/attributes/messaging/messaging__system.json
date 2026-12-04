@@ -7,8 +7,14 @@
   },
   "is_in_otel": true,
   "example": "activemq",
+  "alias": ["messaging.message.system"],
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [841],
+      "description": "Added messaging.message.system as an alias"
+    },
     {
       "version": "0.1.0",
       "prs": [127]
