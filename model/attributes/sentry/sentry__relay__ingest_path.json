@@ -7,10 +7,7 @@
   },
   "is_in_otel": false,
   "visibility": "internal",
-  "examples": [
-    ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"],
-    ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]
-  ],
+  "examples": [["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"], ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]],
   "changelog": [
     {
       "version": "next",
