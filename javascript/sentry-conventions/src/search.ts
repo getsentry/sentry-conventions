@@ -5110,6 +5110,13 @@ export const SEARCH_SERVER__EXT__TYPE = 'server.ext.type';
 export const SEARCH_SERVER__PORT = 'server.port';
 
 /**
+ * Search name for {@link attributes.SERVER_SOCKET_ADDRESS}. `server.socket.address`
+ *
+ * @deprecated Use {@link SEARCH_NETWORK__PEER__ADDRESS} (`network.peer.address`) instead
+ */
+export const SEARCH_SERVER__SOCKET__ADDRESS = 'server.socket.address';
+
+/**
  * Search name for {@link attributes.SERVER_NAME}. `server_name`
  *
  * @deprecated Use {@link SEARCH_SERVER__ADDRESS} (`server.address`) instead
@@ -6755,6 +6762,7 @@ export type AttributeSearchName =
   | typeof SEARCH_SERVER__ADDRESS
   | typeof SEARCH_SERVER__EXT__TYPE
   | typeof SEARCH_SERVER__PORT
+  | typeof SEARCH_SERVER__SOCKET__ADDRESS
   | typeof SEARCH_SERVER_NAME
   | typeof SEARCH_SERVER_SAMPLE_RATE
   | typeof SEARCH_SERVICE__NAME
@@ -11386,7 +11394,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.peer.name': {
     canonicalName: 'server.address',
@@ -11443,7 +11451,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.sock.peer.name': {
     canonicalName: 'net.sock.peer.name',
@@ -11498,7 +11506,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'network.peer.port': {
     canonicalName: 'network.peer.port',
@@ -12595,6 +12603,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'integer',
     brief: 'Server port number.',
     deprecationChain: ['server.port', 'net.host.port', 'port', 'net.peer.port'],
+  },
+  'server.socket.address': {
+    canonicalName: 'network.peer.address',
+    type: 'string',
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   server_name: {
     canonicalName: 'server.address',

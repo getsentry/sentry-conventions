@@ -301,6 +301,7 @@ class _AttributeNamesMeta(type):
         "SENTRY_USER_IP",
         "SENTRY_USER_USERNAME",
         "SERVER_EXT_TYPE",
+        "SERVER_SOCKET_ADDRESS",
         "SERVER_NAME",
         "STALL_PERCENTAGE",
         "STALL_TOTAL_TIME",
@@ -8412,7 +8413,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.sock.peer.addr
+    Aliases: network.peer.address, net.sock.peer.addr, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8514,7 +8515,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.peer.ip
+    Aliases: network.peer.address, net.peer.ip, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8626,7 +8627,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: net.peer.ip, net.sock.peer.addr
+    Aliases: net.peer.ip, net.sock.peer.addr, server.socket.address
     Example: "10.1.2.80"
     """
 
@@ -11099,6 +11100,19 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Visibility: public
     Aliases: net.host.port, port
     Example: 1337
+    """
+
+    # Path: model/attributes/server/server__socket__address.json
+    SERVER_SOCKET_ADDRESS = "server.socket.address"
+    """Server address of the socket connection - IP address or Unix domain socket name.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: network.peer.address, net.peer.ip, net.sock.peer.addr
+    DEPRECATED: Use network.peer.address instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+    Example: "/var/run/mysqld/mysqld.sock"
     """
 
     # Path: model/attributes/server_name.json
@@ -26313,8 +26327,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.sock.peer.addr"],
+        aliases=["network.peer.address", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26507,8 +26526,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.peer.ip"],
+        aliases=["network.peer.address", "net.peer.ip", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26693,8 +26717,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="10.1.2.80",
-        aliases=["net.peer.ip", "net.sock.peer.addr"],
+        aliases=["net.peer.ip", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -30554,6 +30583,28 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.0.0"),
+        ],
+    ),
+    "server.socket.address": AttributeMetadata(
+        brief="Server address of the socket connection - IP address or Unix domain socket name.",
+        type=AttributeType.STRING,
+        keys=("server.socket.address",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="/var/run/mysqld/mysqld.sock",
+        examples=["/var/run/mysqld/mysqld.sock"],
+        deprecation=DeprecationInfo(
+            replacement="network.peer.address",
+            reason="Deprecated, use network.peer.address on client spans and network.local.address on server spans.",
+        ),
+        aliases=["network.peer.address", "net.peer.ip", "net.sock.peer.addr"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address attribute, deprecated in favor of network.peer.address",
+            ),
         ],
     ),
     "server_name": AttributeMetadata(

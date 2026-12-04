@@ -15207,7 +15207,7 @@ export type NETWORK_LOCAL_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @example "10.1.2.80"
  */
@@ -15415,7 +15415,7 @@ export type NET_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -15603,7 +15603,7 @@ export type NET_SOCK_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -20190,6 +20190,30 @@ export const SERVER_PORT = 'server.port';
  */
 export type SERVER_PORT_TYPE = number;
 
+// Path: model/attributes/server/server__socket__address.json
+
+/**
+ * Server address of the socket connection - IP address or Unix domain socket name. `server.socket.address`
+ *
+ * Attribute Value Type: `string` {@link SERVER_SOCKET_ADDRESS_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ *
+ * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+ * @example "/var/run/mysqld/mysqld.sock"
+ */
+export const SERVER_SOCKET_ADDRESS = 'server.socket.address';
+
+/**
+ * Type for {@link SERVER_SOCKET_ADDRESS} server.socket.address
+ */
+export type SERVER_SOCKET_ADDRESS_TYPE = string;
+
 // Path: model/attributes/service/service__name.json
 
 /**
@@ -23816,6 +23840,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'server.ext.type': 'string',
   server_name: 'string',
   'server.port': 'integer',
+  'server.socket.address': 'string',
   'service.name': 'string',
   'service.version': 'string',
   'session.id': 'string',
@@ -24827,6 +24852,7 @@ export type AttributeName =
   | typeof SERVER_EXT_TYPE
   | typeof SERVER_NAME
   | typeof SERVER_PORT
+  | typeof SERVER_SOCKET_ADDRESS
   | typeof SERVICE_NAME
   | typeof SERVICE_VERSION
   | typeof SESSION_ID
@@ -36650,8 +36676,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: '10.1.2.80',
-    aliases: ['net.peer.ip', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [108, 127] }, { version: '0.0.0' }],
+    aliases: ['net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'network.peer.port': {
     brief: 'Peer port number of the network connection.',
@@ -36813,8 +36843,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.peer.name': {
     brief:
@@ -36963,8 +36997,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.peer.ip'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.peer.ip', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.sock.peer.name': {
     brief: 'Peer address of the network connection - Unix domain socket name',
@@ -40383,6 +40421,30 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       { version: '0.0.0' },
     ],
   },
+  'server.socket.address': {
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    type: 'string',
+    keys: ['server.socket.address'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '/var/run/mysqld/mysqld.sock',
+    examples: ['/var/run/mysqld/mysqld.sock'],
+    deprecation: {
+      replacement: 'network.peer.address',
+      reason: 'Deprecated, use network.peer.address on client spans and network.local.address on server spans.',
+    },
+    aliases: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    changelog: [
+      {
+        version: 'next',
+        prs: [840],
+        description: 'Added server.socket.address attribute, deprecated in favor of network.peer.address',
+      },
+    ],
+  },
   'service.name': {
     brief: 'Logical name of the service.',
     type: 'string',
@@ -43153,6 +43215,7 @@ export type Attributes = {
   [SERVER_EXT_TYPE]?: SERVER_EXT_TYPE_TYPE;
   [SERVER_NAME]?: SERVER_NAME_TYPE;
   [SERVER_PORT]?: SERVER_PORT_TYPE;
+  [SERVER_SOCKET_ADDRESS]?: SERVER_SOCKET_ADDRESS_TYPE;
   [SERVICE_NAME]?: SERVICE_NAME_TYPE;
   [SERVICE_VERSION]?: SERVICE_VERSION_TYPE;
   [SESSION_ID]?: SESSION_ID_TYPE;
