@@ -203,6 +203,7 @@ class _AttributeNamesMeta(type):
         "MESSAGING_CONVERSATION_ID",
         "MESSAGING_DESTINATION",
         "MESSAGING_DESTINATION_KIND",
+        "MESSAGING_MESSAGE_SYSTEM",
         "_MESSAGING_MESSAGE_ID",
         "MESSAGING_OPERATION",
         "MESSAGING_PROTOCOL",
@@ -8092,6 +8093,19 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Example: 2
     """
 
+    # Path: model/attributes/messaging/messaging__message__system.json
+    MESSAGING_MESSAGE_SYSTEM = "messaging.message.system"
+    """The messaging system as identified by the client instrumentation.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: messaging.system
+    DEPRECATED: Use messaging.system instead - The correct name of this attribute is messaging.system
+    Example: "huey"
+    """
+
     # Path: model/attributes/messaging/messaging__message_id.json
     _MESSAGING_MESSAGE_ID = "messaging.message_id"
     """A value used by the messaging system as an identifier for the message, represented as a string.
@@ -8202,6 +8216,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
+    Aliases: messaging.message.system
     Example: "activemq"
     """
 
@@ -25659,6 +25674,32 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.0.0"),
         ],
     ),
+    "messaging.message.system": AttributeMetadata(
+        brief="The messaging system as identified by the client instrumentation.",
+        type=AttributeType.STRING,
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="huey",
+        examples=["huey"],
+        deprecation=DeprecationInfo(
+            replacement="messaging.system",
+            reason="The correct name of this attribute is messaging.system",
+            status=DeprecationStatus.BACKFILL,
+        ),
+        aliases=["messaging.system"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[841],
+                description="Added messaging.message.system attribute, deprecated in favor of messaging.system",
+            ),
+        ],
+    ),
     "messaging.message_id": AttributeMetadata(
         brief="A value used by the messaging system as an identifier for the message, represented as a string.",
         type=AttributeType.STRING,
@@ -25868,12 +25909,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "messaging.system": AttributeMetadata(
         brief="The messaging system as identified by the client instrumentation.",
         type=AttributeType.STRING,
-        keys=("messaging.system",),
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="activemq",
+        aliases=["messaging.message.system"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[841],
+                description="Added messaging.message.system as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[127]),
             ChangelogEntry(version="0.0.0"),
         ],

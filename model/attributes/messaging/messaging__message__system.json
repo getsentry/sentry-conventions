@@ -1,0 +1,24 @@
+{
+  "key": "messaging.message.system",
+  "brief": "The messaging system as identified by the client instrumentation.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["huey"],
+  "alias": ["messaging.system"],
+  "deprecation": {
+    "replacement": "messaging.system",
+    "reason": "The correct name of this attribute is messaging.system",
+    "_status": "backfill"
+  },
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [841],
+      "description": "Added messaging.message.system attribute, deprecated in favor of messaging.system"
+    }
+  ]
+}
