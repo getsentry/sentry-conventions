@@ -1,0 +1,17 @@
+{
+  "key": "sentry.relay.ingest_path",
+  "brief": "An internal descriptor of the Relay path that an EAP item took through ingest.",
+  "type": "string[]",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "internal",
+  "examples": [["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"], ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]],
+  "changelog": [
+    {
+      "version": "next",
+      "description": "Added sentry.relay.ingest_path attribute"
+    }
+  ]
+}
