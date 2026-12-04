@@ -1,0 +1,15 @@
+{
+  "key": "react_native.long_task.duration",
+  "brief": "The duration of a JavaScript task that blocked the JS thread of a React Native app for at least the minimum duration (200 ms by default).",
+  "instrument": "distribution",
+  "unit": "millisecond",
+  "is_in_otel": false,
+  "requirement_level": "opt_in",
+  "attributes": [
+    "router.navigation.route.id",
+    "app.in_foreground",
+    "app.start_phase",
+    "sentry.segment.name",
+    "sentry.segment.op"
+  ]
+}

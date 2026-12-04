@@ -1,0 +1,29 @@
+{
+  "key": "app.start_phase",
+  "brief": "Whether the app was still starting or had finished starting when the data was recorded.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["app_start", "steady_state"],
+  "enum_values": [
+    {
+      "value": "app_start",
+      "brief": "The data was recorded before the app start ended. The SDK uses the same app start end as its app start measurement."
+    },
+    {
+      "value": "steady_state",
+      "brief": "The data was recorded after the app start ended."
+    }
+  ],
+  "additional_context": ["Not set when the SDK does not know the app start end."],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [842],
+      "description": "Added app.start_phase attribute"
+    }
+  ]
+}
