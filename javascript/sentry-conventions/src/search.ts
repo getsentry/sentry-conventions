@@ -4848,6 +4848,11 @@ export const SEARCH_SENTRY__PROFILE_ID = 'sentry.profile_id';
 export const SEARCH_SENTRY__PROFILER_ID = 'sentry.profiler_id';
 
 /**
+ * Search name for {@link attributes.SENTRY_RELAY_INGEST_PATH}. `sentry.relay.ingest_path`
+ */
+export const SEARCH_SENTRY__RELAY__INGEST_PATH = 'sentry.relay.ingest_path';
+
+/**
  * Search name for {@link attributes.SENTRY_RELAY_INGRESS}. `sentry.relay.ingress`
  */
 export const SEARCH_SENTRY__RELAY__INGRESS = 'sentry.relay.ingress';
@@ -6708,6 +6713,7 @@ export type AttributeSearchName =
   | typeof SEARCH_SENTRY__PLATFORM
   | typeof SEARCH_SENTRY__PROFILE_ID
   | typeof SEARCH_SENTRY__PROFILER_ID
+  | typeof SEARCH_SENTRY__RELAY__INGEST_PATH
   | typeof SEARCH_SENTRY__RELAY__INGRESS
   | typeof SEARCH_SENTRY__RELAY__PIPELINE
   | typeof SEARCH_SENTRY__RELEASE
@@ -12428,6 +12434,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'The id of the pageload span, set by web vital spans and metrics',
     deprecationChain: ['sentry.pageload.span_id'],
+  },
+  'sentry.relay.ingest_path': {
+    canonicalName: 'sentry.relay.ingest_path',
+    type: 'string[]',
+    brief: 'An internal descriptor of the Relay path that an EAP item took through ingest.',
+    internal: true,
+    deprecationChain: ['sentry.relay.ingest_path'],
   },
   'sentry.relay.ingress': {
     canonicalName: 'sentry.relay.ingress',

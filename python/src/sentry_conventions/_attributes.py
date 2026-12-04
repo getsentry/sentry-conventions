@@ -10464,6 +10464,18 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Example: "18779b64dd35d1a538e7ce2dd2d3fad3"
     """
 
+    # Path: model/attributes/sentry/sentry__relay__ingest_path.json
+    SENTRY_RELAY_INGEST_PATH = "sentry.relay.ingest_path"
+    """An internal descriptor of the Relay path that an EAP item took through ingest.
+
+    Type: List[str]
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: internal
+    Example: ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"]
+    Example: ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]
+    """
+
     # Path: model/attributes/sentry/sentry__relay__ingress.json
     SENTRY_RELAY_INGRESS = "sentry.relay.ingress"
     """How an item (span, log, &c.) entered Relay.
@@ -29528,6 +29540,24 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.4.0", prs=[242]),
         ],
         search_alias=SearchAlias(name="profiler.id"),
+    ),
+    "sentry.relay.ingest_path": AttributeMetadata(
+        brief="An internal descriptor of the Relay path that an EAP item took through ingest.",
+        type=AttributeType.STRING_ARRAY,
+        keys=("sentry.relay.ingest_path",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.INTERNAL,
+        example=["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"],
+        examples=[
+            ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"],
+            ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"],
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next", description="Added sentry.relay.ingest_path attribute"
+            ),
+        ],
     ),
     "sentry.relay.ingress": AttributeMetadata(
         brief="How an item (span, log, &c.) entered Relay.",
