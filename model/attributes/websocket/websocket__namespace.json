@@ -10,7 +10,7 @@
   "examples": ["/", "/chat"],
   "changelog": [
     {
-      "version": "next",
+      "version": "0.38.0",
       "prs": [836],
       "description": "Added websocket.namespace attribute"
     }

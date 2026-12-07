@@ -16,7 +16,7 @@
   },
   "changelog": [
     {
-      "version": "next",
+      "version": "0.38.0",
       "prs": [840],
       "description": "Added server.socket.address attribute, deprecated in favor of network.peer.address"
     }
