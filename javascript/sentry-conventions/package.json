@@ -57,6 +57,7 @@
   },
   "homepage": "https://github.com/getsentry/sentry-conventions#readme",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
