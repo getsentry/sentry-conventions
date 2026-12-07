@@ -5,7 +5,7 @@ version: 2
 registries:
   sfw-npm:
     type: npm-registry
-    url: https://sfw.security.sentry.io/npm/
+    url: https://sfw.security.sentry.io/npm
     replaces-base: true
   sfw-pypi:
     type: python-index
