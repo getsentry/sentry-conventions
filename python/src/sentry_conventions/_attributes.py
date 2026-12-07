@@ -1110,9 +1110,9 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Defined in OTEL: No
     Visibility: public
     Well-defined Values:
-    - `app_start` - The data was recorded before the app start ended. The SDK uses the same app start end as its app start measurement.
+    - `starting` - The data was recorded before the app start ended.
     - `steady_state` - The data was recorded after the app start ended.
-    Example: "app_start"
+    Example: "starting"
     Example: "steady_state"
     """
 
@@ -10683,19 +10683,6 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Example: "url"
     """
 
-    # Path: model/attributes/sentry/sentry__segment__op.json
-    SENTRY_SEGMENT_OP = "sentry.segment.op"
-    """The operation of the segment (root span) that was active when the data was recorded. Lets a non-span signal, such as a metric, be grouped by the kind of segment.
-
-    Type: str
-    Apply Scrubbing: manual
-    Defined in OTEL: No
-    Visibility: public
-    Example: "navigation"
-    Example: "ui.load"
-    Example: "app.start"
-    """
-
     # Path: model/attributes/sentry/sentry__segment_id.json
     _SENTRY_SEGMENT_ID = "sentry.segment_id"
     """The segment ID of a span
@@ -13890,8 +13877,8 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
-        example="app_start",
-        examples=["app_start", "steady_state"],
+        example="starting",
+        examples=["starting", "steady_state"],
         changelog=[
             ChangelogEntry(
                 version="next", prs=[842], description="Added app.start_phase attribute"
@@ -29941,23 +29928,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         additional_context=[
             "This attribute is the replacement for `transaction_info.source` on transactions.",
             "Should we bring back clustering for segment names (like we do for transaction names), this attribute will be used to determine if a segment name should be clustered.",
-        ],
-    ),
-    "sentry.segment.op": AttributeMetadata(
-        brief="The operation of the segment (root span) that was active when the data was recorded. Lets a non-span signal, such as a metric, be grouped by the kind of segment.",
-        type=AttributeType.STRING,
-        keys=("sentry.segment.op",),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
-        is_in_otel=False,
-        visibility=Visibility.PUBLIC,
-        example="navigation",
-        examples=["navigation", "ui.load", "app.start"],
-        changelog=[
-            ChangelogEntry(
-                version="next",
-                prs=[842],
-                description="Added sentry.segment.op attribute",
-            ),
         ],
     ),
     "sentry.segment_id": AttributeMetadata(

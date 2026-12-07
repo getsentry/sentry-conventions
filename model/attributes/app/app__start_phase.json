@@ -7,11 +7,11 @@
   },
   "is_in_otel": false,
   "visibility": "public",
-  "examples": ["app_start", "steady_state"],
+  "examples": ["starting", "steady_state"],
   "enum_values": [
     {
-      "value": "app_start",
-      "brief": "The data was recorded before the app start ended. The SDK uses the same app start end as its app start measurement."
+      "value": "starting",
+      "brief": "The data was recorded before the app start ended."
     },
     {
       "value": "steady_state",

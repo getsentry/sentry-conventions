@@ -250,7 +250,7 @@ export const PROCESS_RUNTIME_ELIXIR_SCHEDULER_UTILIZATION = 'process.runtime.eli
  *
  * Instrument: distribution
  * Unit: millisecond
- * Attributes: `router.navigation.route.id`, `app.in_foreground`, `app.start_phase`, `sentry.segment.name`, `sentry.segment.op`
+ * Attributes: `router.navigation.route.id`, `app.in_foreground`, `app.start_phase`, `sentry.segment.name`
  */
 export const REACT_NATIVE_LONG_TASK_DURATION = 'react_native.long_task.duration';
 

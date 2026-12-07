@@ -203,7 +203,7 @@ pub const PROCESS_RUNTIME_ELIXIR_SCHEDULER_UTILIZATION: &str = "process.runtime.
 ///
 /// Instrument: distribution
 /// Unit: millisecond
-/// Attributes: `router.navigation.route.id`, `app.in_foreground`, `app.start_phase`, `sentry.segment.name`, `sentry.segment.op`
+/// Attributes: `router.navigation.route.id`, `app.in_foreground`, `app.start_phase`, `sentry.segment.name`
 pub const REACT_NATIVE_LONG_TASK_DURATION: &str = "react_native.long_task.duration";
 
 // Path: model/metrics/ui/ui__element__load_time.json

@@ -4953,11 +4953,6 @@ export const SEARCH_SENTRY__SEGMENT__NAME = 'sentry.segment.name';
 export const SEARCH_SENTRY__SEGMENT__NAME__SOURCE = 'sentry.segment.name.source';
 
 /**
- * Search name for {@link attributes.SENTRY_SEGMENT_OP}. `sentry.segment.op`
- */
-export const SEARCH_SENTRY__SEGMENT__OP = 'sentry.segment.op';
-
-/**
  * Search name for {@link attributes._SENTRY_SEGMENT_ID}. `sentry.segment_id`
  *
  * @deprecated Use {@link SEARCH_TRANSACTION__SPAN_ID} (`transaction.span_id`) instead
@@ -6749,7 +6744,6 @@ export type AttributeSearchName =
   | typeof SEARCH_SENTRY__SEGMENT__ID
   | typeof SEARCH_SENTRY__SEGMENT__NAME
   | typeof SEARCH_SENTRY__SEGMENT__NAME__SOURCE
-  | typeof SEARCH_SENTRY__SEGMENT__OP
   | typeof SEARCH_SENTRY__SEGMENT_ID
   | typeof SEARCH_SENTRY__SERVER_SAMPLE_RATE
   | typeof SEARCH_SENTRY__SEVERITY_NUMBER
@@ -12534,13 +12528,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The source of the segment span name. Should only be set on segment spans.',
     internal: true,
     deprecationChain: ['sentry.segment.name.source'],
-  },
-  'sentry.segment.op': {
-    canonicalName: 'sentry.segment.op',
-    type: 'string',
-    brief:
-      'The operation of the segment (root span) that was active when the data was recorded. Lets a non-span signal, such as a metric, be grouped by the kind of segment.',
-    deprecationChain: ['sentry.segment.op'],
   },
   'sentry.source': {
     canonicalName: 'sentry.source',
