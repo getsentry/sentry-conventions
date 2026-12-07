@@ -25370,7 +25370,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["messaging.system"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[841],
                 description="Added messaging.message.system attribute, deprecated in favor of messaging.system",
             ),
@@ -25596,7 +25596,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["messaging.message.system"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[841],
                 description="Added messaging.message.system as an alias",
             ),
@@ -26006,7 +26006,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["network.peer.address", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[840],
                 description="Added server.socket.address as an alias",
             ),
@@ -26205,7 +26205,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["network.peer.address", "net.peer.ip", "server.socket.address"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[840],
                 description="Added server.socket.address as an alias",
             ),
@@ -26396,7 +26396,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["net.peer.ip", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[840],
                 description="Added server.socket.address as an alias",
             ),
@@ -29627,7 +29627,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=[9, 13, 17],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[831],
                 description="Added sentry.severity_number attribute",
             ),
@@ -29652,7 +29652,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["info", "warn", "error"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[831],
                 description="Added sentry.severity_text attribute",
             ),
@@ -30277,7 +30277,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["network.peer.address", "net.peer.ip", "net.sock.peer.addr"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[840],
                 description="Added server.socket.address attribute, deprecated in favor of network.peer.address",
             ),
@@ -32414,7 +32414,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["message", "joinRoom", "chat:typing"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[836],
                 description="Added websocket.event.name attribute",
             ),
@@ -32431,7 +32431,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["/", "/chat"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[836],
                 description="Added websocket.namespace attribute",
             ),
