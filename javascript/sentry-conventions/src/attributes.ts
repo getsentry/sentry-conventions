@@ -14595,6 +14595,30 @@ export const MESSAGING_MESSAGE_RETRY_COUNT = 'messaging.message.retry.count';
  */
 export type MESSAGING_MESSAGE_RETRY_COUNT_TYPE = number;
 
+// Path: model/attributes/messaging/messaging__message__system.json
+
+/**
+ * The messaging system as identified by the client instrumentation. `messaging.message.system`
+ *
+ * Attribute Value Type: `string` {@link MESSAGING_MESSAGE_SYSTEM_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_SYSTEM} `messaging.system`
+ *
+ * @deprecated Use {@link MESSAGING_SYSTEM} (messaging.system) instead - The correct name of this attribute is messaging.system
+ * @example "huey"
+ */
+export const MESSAGING_MESSAGE_SYSTEM = 'messaging.message.system';
+
+/**
+ * Type for {@link MESSAGING_MESSAGE_SYSTEM} messaging.message.system
+ */
+export type MESSAGING_MESSAGE_SYSTEM_TYPE = string;
+
 // Path: model/attributes/messaging/messaging__operation.json
 
 /**
@@ -14769,6 +14793,8 @@ export type MESSAGING_RABBITMQ_ROUTING_KEY_TYPE = string;
  *
  * Attribute defined in OTEL: Yes
  * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_MESSAGE_SYSTEM} `messaging.message.system`
  *
  * @example "activemq"
  */
@@ -15181,7 +15207,7 @@ export type NETWORK_LOCAL_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @example "10.1.2.80"
  */
@@ -15389,7 +15415,7 @@ export type NET_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -15577,7 +15603,7 @@ export type NET_SOCK_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -19410,6 +19436,60 @@ export const SENTRY_SERVER_SAMPLE_RATE = 'sentry.server_sample_rate';
  */
 export type SENTRY_SERVER_SAMPLE_RATE_TYPE = number;
 
+// Path: model/attributes/sentry/sentry__severity_number.json
+
+/**
+ * The severity of a log, as an OpenTelemetry severity number from 1 to 24. Higher numbers are more severe. `sentry.severity_number`
+ *
+ * Attribute Value Type: `number` {@link SENTRY_SEVERITY_NUMBER_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example 9
+ * @example 13
+ * @example 17
+ */
+export const SENTRY_SEVERITY_NUMBER = 'sentry.severity_number';
+
+/**
+ * Type for {@link SENTRY_SEVERITY_NUMBER} sentry.severity_number
+ */
+export type SENTRY_SEVERITY_NUMBER_TYPE = number;
+
+// Path: model/attributes/sentry/sentry__severity_text.json
+
+/**
+ * The severity level of a log, as text. `sentry.severity_text`
+ *
+ * Attribute Value Type: `string` {@link SENTRY_SEVERITY_TEXT_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Well-defined Values:
+ * - `trace`
+ * - `debug`
+ * - `info`
+ * - `warn`
+ * - `error`
+ * - `fatal`
+ *
+ * @example "info"
+ * @example "warn"
+ * @example "error"
+ */
+export const SENTRY_SEVERITY_TEXT = 'sentry.severity_text';
+
+/**
+ * Type for {@link SENTRY_SEVERITY_TEXT} sentry.severity_text
+ */
+export type SENTRY_SEVERITY_TEXT_TYPE = string;
+
 // Path: model/attributes/sentry/sentry__source.json
 
 /**
@@ -20109,6 +20189,30 @@ export const SERVER_PORT = 'server.port';
  * Type for {@link SERVER_PORT} server.port
  */
 export type SERVER_PORT_TYPE = number;
+
+// Path: model/attributes/server/server__socket__address.json
+
+/**
+ * Server address of the socket connection - IP address or Unix domain socket name. `server.socket.address`
+ *
+ * Attribute Value Type: `string` {@link SERVER_SOCKET_ADDRESS_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ *
+ * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+ * @example "/var/run/mysqld/mysqld.sock"
+ */
+export const SERVER_SOCKET_ADDRESS = 'server.socket.address';
+
+/**
+ * Type for {@link SERVER_SOCKET_ADDRESS} server.socket.address
+ */
+export type SERVER_SOCKET_ADDRESS_TYPE = string;
 
 // Path: model/attributes/service/service__name.json
 
@@ -22704,6 +22808,51 @@ export const VERCEL_STATUS_CODE = 'vercel.status_code';
  */
 export type VERCEL_STATUS_CODE_TYPE = number;
 
+// Path: model/attributes/websocket/websocket__event__name.json
+
+/**
+ * The name of the event a WebSocket message is dispatched on. `websocket.event.name`
+ *
+ * Attribute Value Type: `string` {@link WEBSOCKET_EVENT_NAME_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "message"
+ * @example "joinRoom"
+ * @example "chat:typing"
+ */
+export const WEBSOCKET_EVENT_NAME = 'websocket.event.name';
+
+/**
+ * Type for {@link WEBSOCKET_EVENT_NAME} websocket.event.name
+ */
+export type WEBSOCKET_EVENT_NAME_TYPE = string;
+
+// Path: model/attributes/websocket/websocket__namespace.json
+
+/**
+ * The namespace a WebSocket message is received on, for protocols that support namespaces, such as Socket.IO. `websocket.namespace`
+ *
+ * Attribute Value Type: `string` {@link WEBSOCKET_NAMESPACE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "/"
+ * @example "/chat"
+ */
+export const WEBSOCKET_NAMESPACE = 'websocket.namespace';
+
+/**
+ * Type for {@link WEBSOCKET_NAMESPACE} websocket.namespace
+ */
+export type WEBSOCKET_NAMESPACE_TYPE = string;
+
 export type AttributeType =
   | 'string'
   | 'boolean'
@@ -23450,6 +23599,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'messaging.message_id': 'string',
   'messaging.message.receive.latency': 'integer',
   'messaging.message.retry.count': 'integer',
+  'messaging.message.system': 'string',
   'messaging.operation': 'string',
   'messaging.operation.name': 'string',
   'messaging.operation.type': 'string',
@@ -23659,6 +23809,8 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'sentry.segment.name': 'string',
   'sentry.segment.name.source': 'string',
   'sentry.server_sample_rate': 'double',
+  'sentry.severity_number': 'integer',
+  'sentry.severity_text': 'string',
   'sentry.source': 'string',
   'sentry.span.source': 'string',
   'sentry.status': 'string',
@@ -23688,6 +23840,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'server.ext.type': 'string',
   server_name: 'string',
   'server.port': 'integer',
+  'server.socket.address': 'string',
   'service.name': 'string',
   'service.version': 'string',
   'session.id': 'string',
@@ -23803,6 +23956,8 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'vercel.request_id': 'string',
   'vercel.source': 'string',
   'vercel.status_code': 'integer',
+  'websocket.event.name': 'string',
+  'websocket.namespace': 'string',
 };
 
 export type AttributeName =
@@ -24456,6 +24611,7 @@ export type AttributeName =
   | typeof _MESSAGING_MESSAGE_ID
   | typeof MESSAGING_MESSAGE_RECEIVE_LATENCY
   | typeof MESSAGING_MESSAGE_RETRY_COUNT
+  | typeof MESSAGING_MESSAGE_SYSTEM
   | typeof MESSAGING_OPERATION
   | typeof MESSAGING_OPERATION_NAME
   | typeof MESSAGING_OPERATION_TYPE
@@ -24665,6 +24821,8 @@ export type AttributeName =
   | typeof SENTRY_SEGMENT_NAME
   | typeof SENTRY_SEGMENT_NAME_SOURCE
   | typeof SENTRY_SERVER_SAMPLE_RATE
+  | typeof SENTRY_SEVERITY_NUMBER
+  | typeof SENTRY_SEVERITY_TEXT
   | typeof SENTRY_SOURCE
   | typeof SENTRY_SPAN_SOURCE
   | typeof SENTRY_STATUS
@@ -24694,6 +24852,7 @@ export type AttributeName =
   | typeof SERVER_EXT_TYPE
   | typeof SERVER_NAME
   | typeof SERVER_PORT
+  | typeof SERVER_SOCKET_ADDRESS
   | typeof SERVICE_NAME
   | typeof SERVICE_VERSION
   | typeof SESSION_ID
@@ -24808,7 +24967,9 @@ export type AttributeName =
   | typeof VERCEL_PROXY_WAF_RULE_ID
   | typeof VERCEL_REQUEST_ID
   | typeof VERCEL_SOURCE
-  | typeof VERCEL_STATUS_CODE;
+  | typeof VERCEL_STATUS_CODE
+  | typeof WEBSOCKET_EVENT_NAME
+  | typeof WEBSOCKET_NAMESPACE;
 
 export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   address: {
@@ -29161,7 +29322,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 10,
     examples: [10],
-    changelog: [{ version: 'next', prs: [826], description: 'Added db.response.returned_rows attribute' }],
+    changelog: [{ version: '0.37.0', prs: [826], description: 'Added db.response.returned_rows attribute' }],
   },
   'db.response.status_code': {
     brief:
@@ -31015,7 +31176,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['ai.texts', 'ai.prompt.messages', 'gen_ai.prompt', 'ai.prompt'],
     changelog: [
       {
-        version: 'next',
+        version: '0.37.0',
         prs: [832, 833],
         description: 'Remove informal format descriptions to prevent duplication with the structured schema.',
       },
@@ -31171,7 +31332,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['ai.response.toolCalls', 'ai.response.text'],
     changelog: [
       {
-        version: 'next',
+        version: '0.37.0',
         prs: [834, 835],
         description: 'Remove informal format descriptions to prevent duplication with the structured schema.',
       },
@@ -33401,7 +33562,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'cache',
     examples: ['cache', 'navigational-prefetch', ''],
     aliases: ['http.response_delivery_type'],
-    changelog: [{ version: 'next', prs: [825], description: 'Added http.response.delivery_type attribute' }],
+    changelog: [{ version: '0.37.0', prs: [825], description: 'Added http.response.delivery_type attribute' }],
     additionalContext: ['Browsers may add more values later.'],
   },
   'http.response_delivery_type': {
@@ -33424,7 +33585,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['http.response.delivery_type'],
     changelog: [
       {
-        version: 'next',
+        version: '0.37.0',
         prs: [825],
         description: 'Added http.response_delivery_type attribute, deprecated in favor of http.response.delivery_type',
       },
@@ -36025,6 +36186,31 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 2,
     changelog: [{ version: '0.4.0', prs: [228] }, { version: '0.0.0' }],
   },
+  'messaging.message.system': {
+    brief: 'The messaging system as identified by the client instrumentation.',
+    type: 'string',
+    keys: ['messaging.system', 'messaging.message.system'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'huey',
+    examples: ['huey'],
+    deprecation: {
+      replacement: 'messaging.system',
+      reason: 'The correct name of this attribute is messaging.system',
+      status: 'backfill',
+    },
+    aliases: ['messaging.system'],
+    changelog: [
+      {
+        version: 'next',
+        prs: [841],
+        description: 'Added messaging.message.system attribute, deprecated in favor of messaging.system',
+      },
+    ],
+  },
   'messaging.operation': {
     brief: 'The name of the messaging operation being performed.',
     type: 'string',
@@ -36151,14 +36337,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'messaging.system': {
     brief: 'The messaging system as identified by the client instrumentation.',
     type: 'string',
-    keys: ['messaging.system'],
+    keys: ['messaging.system', 'messaging.message.system'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'activemq',
-    changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+    aliases: ['messaging.message.system'],
+    changelog: [
+      { version: 'next', prs: [841], description: 'Added messaging.message.system as an alias' },
+      { version: '0.1.0', prs: [127] },
+      { version: '0.0.0' },
+    ],
   },
   'messaging.url': {
     brief: 'The connection string of the messaging broker.',
@@ -36485,8 +36676,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: '10.1.2.80',
-    aliases: ['net.peer.ip', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [108, 127] }, { version: '0.0.0' }],
+    aliases: ['net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'network.peer.port': {
     brief: 'Peer port number of the network connection.',
@@ -36648,8 +36843,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.peer.name': {
     brief:
@@ -36798,8 +36997,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.peer.ip'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.peer.ip', 'server.socket.address'],
+    changelog: [
+      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.sock.peer.name': {
     brief: 'Peer address of the network connection - Unix domain socket name',
@@ -39616,6 +39819,40 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       name: 'server_sample_rate',
     },
   },
+  'sentry.severity_number': {
+    brief: 'The severity of a log, as an OpenTelemetry severity number from 1 to 24. Higher numbers are more severe.',
+    type: 'integer',
+    keys: ['sentry.severity_number', 'severity_number', 'log.severity_number'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 9,
+    examples: [9, 13, 17],
+    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_number attribute' }],
+    searchAlias: {
+      name: 'severity_number',
+      deprecatedAliases: ['log.severity_number'],
+    },
+  },
+  'sentry.severity_text': {
+    brief: 'The severity level of a log, as text.',
+    type: 'string',
+    keys: ['sentry.severity_text', 'severity', 'severity_text', 'log.severity_text'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'info',
+    examples: ['info', 'warn', 'error'],
+    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_text attribute' }],
+    searchAlias: {
+      name: 'severity',
+      deprecatedAliases: ['severity_text', 'log.severity_text'],
+    },
+  },
   'sentry.source': {
     brief: 'The source of a span, also referred to as transaction source.',
     type: 'string',
@@ -40182,6 +40419,30 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       { version: '0.19.0', prs: [532], description: 'Added port as an alias' },
       { version: '0.4.0', prs: [228] },
       { version: '0.0.0' },
+    ],
+  },
+  'server.socket.address': {
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    type: 'string',
+    keys: ['server.socket.address'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '/var/run/mysqld/mysqld.sock',
+    examples: ['/var/run/mysqld/mysqld.sock'],
+    deprecation: {
+      replacement: 'network.peer.address',
+      reason: 'Deprecated, use network.peer.address on client spans and network.local.address on server spans.',
+    },
+    aliases: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    changelog: [
+      {
+        version: 'next',
+        prs: [840],
+        description: 'Added server.socket.address attribute, deprecated in favor of network.peer.address',
+      },
     ],
   },
   'service.name': {
@@ -42031,6 +42292,33 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       { version: '0.2.0', prs: [163] },
     ],
   },
+  'websocket.event.name': {
+    brief: 'The name of the event a WebSocket message is dispatched on.',
+    type: 'string',
+    keys: ['websocket.event.name'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'message',
+    examples: ['message', 'joinRoom', 'chat:typing'],
+    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.event.name attribute' }],
+  },
+  'websocket.namespace': {
+    brief:
+      'The namespace a WebSocket message is received on, for protocols that support namespaces, such as Socket.IO.',
+    type: 'string',
+    keys: ['websocket.namespace'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '/',
+    examples: ['/', '/chat'],
+    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.namespace attribute' }],
+  },
 };
 
 export type AttributeValue = string | number | boolean | Array<string> | Array<number> | Array<boolean>;
@@ -42686,6 +42974,7 @@ export type Attributes = {
   [_MESSAGING_MESSAGE_ID]?: _MESSAGING_MESSAGE_ID_TYPE;
   [MESSAGING_MESSAGE_RECEIVE_LATENCY]?: MESSAGING_MESSAGE_RECEIVE_LATENCY_TYPE;
   [MESSAGING_MESSAGE_RETRY_COUNT]?: MESSAGING_MESSAGE_RETRY_COUNT_TYPE;
+  [MESSAGING_MESSAGE_SYSTEM]?: MESSAGING_MESSAGE_SYSTEM_TYPE;
   [MESSAGING_OPERATION]?: MESSAGING_OPERATION_TYPE;
   [MESSAGING_OPERATION_NAME]?: MESSAGING_OPERATION_NAME_TYPE;
   [MESSAGING_OPERATION_TYPE]?: MESSAGING_OPERATION_TYPE_TYPE;
@@ -42895,6 +43184,8 @@ export type Attributes = {
   [SENTRY_SEGMENT_NAME]?: SENTRY_SEGMENT_NAME_TYPE;
   [SENTRY_SEGMENT_NAME_SOURCE]?: SENTRY_SEGMENT_NAME_SOURCE_TYPE;
   [SENTRY_SERVER_SAMPLE_RATE]?: SENTRY_SERVER_SAMPLE_RATE_TYPE;
+  [SENTRY_SEVERITY_NUMBER]?: SENTRY_SEVERITY_NUMBER_TYPE;
+  [SENTRY_SEVERITY_TEXT]?: SENTRY_SEVERITY_TEXT_TYPE;
   [SENTRY_SOURCE]?: SENTRY_SOURCE_TYPE;
   [SENTRY_SPAN_SOURCE]?: SENTRY_SPAN_SOURCE_TYPE;
   [SENTRY_STATUS]?: SENTRY_STATUS_TYPE;
@@ -42924,6 +43215,7 @@ export type Attributes = {
   [SERVER_EXT_TYPE]?: SERVER_EXT_TYPE_TYPE;
   [SERVER_NAME]?: SERVER_NAME_TYPE;
   [SERVER_PORT]?: SERVER_PORT_TYPE;
+  [SERVER_SOCKET_ADDRESS]?: SERVER_SOCKET_ADDRESS_TYPE;
   [SERVICE_NAME]?: SERVICE_NAME_TYPE;
   [SERVICE_VERSION]?: SERVICE_VERSION_TYPE;
   [SESSION_ID]?: SESSION_ID_TYPE;
@@ -43039,4 +43331,6 @@ export type Attributes = {
   [VERCEL_REQUEST_ID]?: VERCEL_REQUEST_ID_TYPE;
   [VERCEL_SOURCE]?: VERCEL_SOURCE_TYPE;
   [VERCEL_STATUS_CODE]?: VERCEL_STATUS_CODE_TYPE;
+  [WEBSOCKET_EVENT_NAME]?: WEBSOCKET_EVENT_NAME_TYPE;
+  [WEBSOCKET_NAMESPACE]?: WEBSOCKET_NAMESPACE_TYPE;
 } & Record<string, AttributeValue | undefined>;

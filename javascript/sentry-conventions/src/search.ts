@@ -3107,6 +3107,20 @@ export const SEARCH_LINK__TYPE = 'link.type';
 export const SEARCH_LITESTAR__MIDDLEWARE_NAME = 'litestar.middleware_name';
 
 /**
+ * Search name for {@link attributes.SENTRY_SEVERITY_NUMBER}. `log.severity_number`
+ *
+ * @deprecated Use {@link SEARCH_SEVERITY_NUMBER} (`severity_number`) instead
+ */
+export const SEARCH_LOG__SEVERITY_NUMBER = 'log.severity_number';
+
+/**
+ * Search name for {@link attributes.SENTRY_SEVERITY_TEXT}. `log.severity_text`
+ *
+ * @deprecated Use {@link SEARCH_SEVERITY} (`severity`) instead
+ */
+export const SEARCH_LOG__SEVERITY_TEXT = 'log.severity_text';
+
+/**
  * Search name for {@link attributes.LOGGER_NAME}. `logger.name`
  */
 export const SEARCH_LOGGER__NAME = 'logger.name';
@@ -3649,6 +3663,13 @@ export const SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY = 'messaging.message.re
  * Search name for {@link attributes.MESSAGING_MESSAGE_RETRY_COUNT}. `messaging.message.retry.count`
  */
 export const SEARCH_MESSAGING__MESSAGE__RETRY__COUNT = 'messaging.message.retry.count';
+
+/**
+ * Search name for {@link attributes.MESSAGING_MESSAGE_SYSTEM}. `messaging.message.system`
+ *
+ * @deprecated Use {@link SEARCH_MESSAGING__SYSTEM} (`messaging.system`) instead
+ */
+export const SEARCH_MESSAGING__MESSAGE__SYSTEM = 'messaging.message.system';
 
 /**
  * Search name for {@link attributes._MESSAGING_MESSAGE_ID}. `messaging.message_id`
@@ -4941,6 +4962,20 @@ export const SEARCH_SENTRY__SEGMENT_ID = 'sentry.segment_id';
 export const SEARCH_SENTRY__SERVER_SAMPLE_RATE = 'sentry.server_sample_rate';
 
 /**
+ * Search name for {@link attributes.SENTRY_SEVERITY_NUMBER}. `sentry.severity_number`
+ *
+ * @deprecated Use {@link SEARCH_SEVERITY_NUMBER} (`severity_number`) instead
+ */
+export const SEARCH_SENTRY__SEVERITY_NUMBER = 'sentry.severity_number';
+
+/**
+ * Search name for {@link attributes.SENTRY_SEVERITY_TEXT}. `sentry.severity_text`
+ *
+ * @deprecated Use {@link SEARCH_SEVERITY} (`severity`) instead
+ */
+export const SEARCH_SENTRY__SEVERITY_TEXT = 'sentry.severity_text';
+
+/**
  * Search name for {@link attributes.SENTRY_SOURCE}. `sentry.source`
  *
  * @deprecated
@@ -5075,6 +5110,13 @@ export const SEARCH_SERVER__EXT__TYPE = 'server.ext.type';
 export const SEARCH_SERVER__PORT = 'server.port';
 
 /**
+ * Search name for {@link attributes.SERVER_SOCKET_ADDRESS}. `server.socket.address`
+ *
+ * @deprecated Use {@link SEARCH_NETWORK__PEER__ADDRESS} (`network.peer.address`) instead
+ */
+export const SEARCH_SERVER__SOCKET__ADDRESS = 'server.socket.address';
+
+/**
  * Search name for {@link attributes.SERVER_NAME}. `server_name`
  *
  * @deprecated Use {@link SEARCH_SERVER__ADDRESS} (`server.address`) instead
@@ -5102,6 +5144,23 @@ export const SEARCH_SERVICE__VERSION = 'service.version';
  * Search name for {@link attributes.SESSION_ID}. `session.id`
  */
 export const SEARCH_SESSION__ID = 'session.id';
+
+/**
+ * Search name for {@link attributes.SENTRY_SEVERITY_TEXT}. `severity`
+ */
+export const SEARCH_SEVERITY = 'severity';
+
+/**
+ * Search name for {@link attributes.SENTRY_SEVERITY_NUMBER}. `severity_number`
+ */
+export const SEARCH_SEVERITY_NUMBER = 'severity_number';
+
+/**
+ * Search name for {@link attributes.SENTRY_SEVERITY_TEXT}. `severity_text`
+ *
+ * @deprecated Use {@link SEARCH_SEVERITY} (`severity`) instead
+ */
+export const SEARCH_SEVERITY_TEXT = 'severity_text';
 
 /**
  * Search name for {@link attributes.SENTRY_ACTION}. `span.action`
@@ -5795,6 +5854,16 @@ export const SEARCH_VERCEL__SOURCE = 'vercel.source';
  */
 export const SEARCH_VERCEL__STATUS_CODE = 'vercel.status_code';
 
+/**
+ * Search name for {@link attributes.WEBSOCKET_EVENT_NAME}. `websocket.event.name`
+ */
+export const SEARCH_WEBSOCKET__EVENT__NAME = 'websocket.event.name';
+
+/**
+ * Search name for {@link attributes.WEBSOCKET_NAMESPACE}. `websocket.namespace`
+ */
+export const SEARCH_WEBSOCKET__NAMESPACE = 'websocket.namespace';
+
 export type AttributeSearchName =
   | typeof SEARCH_ADDRESS
   | typeof SEARCH_AI__CITATIONS
@@ -6349,6 +6418,8 @@ export type AttributeSearchName =
   | typeof SEARCH_LCP__URL
   | typeof SEARCH_LINK__TYPE
   | typeof SEARCH_LITESTAR__MIDDLEWARE_NAME
+  | typeof SEARCH_LOG__SEVERITY_NUMBER
+  | typeof SEARCH_LOG__SEVERITY_TEXT
   | typeof SEARCH_LOGGER__NAME
   | typeof SEARCH_MCP__AUTH__CLIENT__NAME
   | typeof SEARCH_MCP__CANCELLED__REASON
@@ -6448,6 +6519,7 @@ export type AttributeSearchName =
   | typeof SEARCH_MESSAGING__MESSAGE__ID
   | typeof SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY
   | typeof SEARCH_MESSAGING__MESSAGE__RETRY__COUNT
+  | typeof SEARCH_MESSAGING__MESSAGE__SYSTEM
   | typeof SEARCH_MESSAGING__MESSAGE_ID
   | typeof SEARCH_MESSAGING__OPERATION
   | typeof SEARCH_MESSAGING__OPERATION__NAME
@@ -6668,6 +6740,8 @@ export type AttributeSearchName =
   | typeof SEARCH_SENTRY__SEGMENT__NAME__SOURCE
   | typeof SEARCH_SENTRY__SEGMENT_ID
   | typeof SEARCH_SENTRY__SERVER_SAMPLE_RATE
+  | typeof SEARCH_SENTRY__SEVERITY_NUMBER
+  | typeof SEARCH_SENTRY__SEVERITY_TEXT
   | typeof SEARCH_SENTRY__SOURCE
   | typeof SEARCH_SENTRY__SPAN__SOURCE
   | typeof SEARCH_SENTRY__STATUS
@@ -6688,11 +6762,15 @@ export type AttributeSearchName =
   | typeof SEARCH_SERVER__ADDRESS
   | typeof SEARCH_SERVER__EXT__TYPE
   | typeof SEARCH_SERVER__PORT
+  | typeof SEARCH_SERVER__SOCKET__ADDRESS
   | typeof SEARCH_SERVER_NAME
   | typeof SEARCH_SERVER_SAMPLE_RATE
   | typeof SEARCH_SERVICE__NAME
   | typeof SEARCH_SERVICE__VERSION
   | typeof SEARCH_SESSION__ID
+  | typeof SEARCH_SEVERITY
+  | typeof SEARCH_SEVERITY_NUMBER
+  | typeof SEARCH_SEVERITY_TEXT
   | typeof SEARCH_SPAN__ACTION
   | typeof SEARCH_SPAN__CATEGORY
   | typeof SEARCH_SPAN__DOMAIN
@@ -6820,7 +6898,9 @@ export type AttributeSearchName =
   | typeof SEARCH_VERCEL__PROXY__WAF_RULE_ID
   | typeof SEARCH_VERCEL__REQUEST_ID
   | typeof SEARCH_VERCEL__SOURCE
-  | typeof SEARCH_VERCEL__STATUS_CODE;
+  | typeof SEARCH_VERCEL__STATUS_CODE
+  | typeof SEARCH_WEBSOCKET__EVENT__NAME
+  | typeof SEARCH_WEBSOCKET__NAMESPACE;
 
 export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> = {
   address: {
@@ -11112,6 +11192,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The amount of attempts to send the message.',
     deprecationChain: ['messaging.message.retry.count'],
   },
+  'messaging.message.system': {
+    canonicalName: 'messaging.system',
+    type: 'string',
+    brief: 'The messaging system as identified by the client instrumentation.',
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
+  },
   'messaging.message_id': {
     canonicalName: 'messaging.message.id',
     type: 'string',
@@ -11164,7 +11250,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'messaging.system',
     type: 'string',
     brief: 'The messaging system as identified by the client instrumentation.',
-    deprecationChain: ['messaging.system'],
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
   },
   'messaging.url': {
     canonicalName: 'url.full',
@@ -11308,7 +11394,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.peer.name': {
     canonicalName: 'server.address',
@@ -11365,7 +11451,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.sock.peer.name': {
     canonicalName: 'net.sock.peer.name',
@@ -11420,7 +11506,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'network.peer.port': {
     canonicalName: 'network.peer.port',
@@ -12518,6 +12604,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'Server port number.',
     deprecationChain: ['server.port', 'net.host.port', 'port', 'net.peer.port'],
   },
+  'server.socket.address': {
+    canonicalName: 'network.peer.address',
+    type: 'string',
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
+  },
   server_name: {
     canonicalName: 'server.address',
     type: 'string',
@@ -12555,6 +12647,18 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'A unique id identifying the active session at the time of setting this attribute',
     deprecationChain: ['session.id'],
+  },
+  severity: {
+    canonicalName: 'sentry.severity_text',
+    type: 'string',
+    brief: 'The severity level of a log, as text.',
+    deprecationChain: ['severity', 'sentry.severity_text', 'severity_text', 'log.severity_text'],
+  },
+  severity_number: {
+    canonicalName: 'sentry.severity_number',
+    type: 'integer',
+    brief: 'The severity of a log, as an OpenTelemetry severity number from 1 to 24. Higher numbers are more severe.',
+    deprecationChain: ['severity_number', 'sentry.severity_number', 'log.severity_number'],
   },
   'span.action': {
     canonicalName: 'sentry.action',
@@ -13392,5 +13496,18 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'integer',
     brief: 'HTTP status code of the request (-1 means no response returned and the lambda crashed)',
     deprecationChain: ['vercel.status_code'],
+  },
+  'websocket.event.name': {
+    canonicalName: 'websocket.event.name',
+    type: 'string',
+    brief: 'The name of the event a WebSocket message is dispatched on.',
+    deprecationChain: ['websocket.event.name'],
+  },
+  'websocket.namespace': {
+    canonicalName: 'websocket.namespace',
+    type: 'string',
+    brief:
+      'The namespace a WebSocket message is received on, for protocols that support namespaces, such as Socket.IO.',
+    deprecationChain: ['websocket.namespace'],
   },
 };

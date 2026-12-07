@@ -7767,6 +7767,19 @@ class ATTRIBUTE:
     Example: 2
     """
 
+    # Path: model/attributes/messaging/messaging__message__system.json
+    MESSAGING_MESSAGE_SYSTEM = "messaging.message.system"
+    """The messaging system as identified by the client instrumentation.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: messaging.system
+    DEPRECATED: Use messaging.system instead - The correct name of this attribute is messaging.system
+    Example: "huey"
+    """
+
     # Path: model/attributes/messaging/messaging__message_id.json
     _MESSAGING_MESSAGE_ID = "messaging.message_id"
     """A value used by the messaging system as an identifier for the message, represented as a string.
@@ -7877,6 +7890,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
+    Aliases: messaging.message.system
     Example: "activemq"
     """
 
@@ -8073,7 +8087,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.sock.peer.addr
+    Aliases: network.peer.address, net.sock.peer.addr, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8175,7 +8189,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.peer.ip
+    Aliases: network.peer.address, net.peer.ip, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8287,7 +8301,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: net.peer.ip, net.sock.peer.addr
+    Aliases: net.peer.ip, net.sock.peer.addr, server.socket.address
     Example: "10.1.2.80"
     """
 
@@ -10352,6 +10366,39 @@ class ATTRIBUTE:
     Example: 0.5
     """
 
+    # Path: model/attributes/sentry/sentry__severity_number.json
+    SENTRY_SEVERITY_NUMBER = "sentry.severity_number"
+    """The severity of a log, as an OpenTelemetry severity number from 1 to 24. Higher numbers are more severe.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: 9
+    Example: 13
+    Example: 17
+    """
+
+    # Path: model/attributes/sentry/sentry__severity_text.json
+    SENTRY_SEVERITY_TEXT = "sentry.severity_text"
+    """The severity level of a log, as text.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Well-defined Values:
+    - `trace`
+    - `debug`
+    - `info`
+    - `warn`
+    - `error`
+    - `fatal`
+    Example: "info"
+    Example: "warn"
+    Example: "error"
+    """
+
     # Path: model/attributes/sentry/sentry__source.json
     SENTRY_SOURCE = "sentry.source"
     """The source of a span, also referred to as transaction source.
@@ -10727,6 +10774,19 @@ class ATTRIBUTE:
     Visibility: public
     Aliases: net.host.port, port
     Example: 1337
+    """
+
+    # Path: model/attributes/server/server__socket__address.json
+    SERVER_SOCKET_ADDRESS = "server.socket.address"
+    """Server address of the socket connection - IP address or Unix domain socket name.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: network.peer.address, net.peer.ip, net.sock.peer.addr
+    DEPRECATED: Use network.peer.address instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+    Example: "/var/run/mysqld/mysqld.sock"
     """
 
     # Path: model/attributes/server_name.json
@@ -12109,6 +12169,31 @@ class ATTRIBUTE:
     Defined in OTEL: No
     Visibility: public
     Example: 200
+    """
+
+    # Path: model/attributes/websocket/websocket__event__name.json
+    WEBSOCKET_EVENT_NAME = "websocket.event.name"
+    """The name of the event a WebSocket message is dispatched on.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "message"
+    Example: "joinRoom"
+    Example: "chat:typing"
+    """
+
+    # Path: model/attributes/websocket/websocket__namespace.json
+    WEBSOCKET_NAMESPACE = "websocket.namespace"
+    """The namespace a WebSocket message is received on, for protocols that support namespaces, such as Socket.IO.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "/"
+    Example: "/chat"
     """
 
 
@@ -17361,7 +17446,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=[10],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.37.0",
                 prs=[826],
                 description="Added db.response.returned_rows attribute",
             ),
@@ -19605,7 +19690,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.texts", "ai.prompt.messages", "gen_ai.prompt", "ai.prompt"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.37.0",
                 prs=[832, 833],
                 description="Remove informal format descriptions to prevent duplication with the structured schema.",
             ),
@@ -19776,7 +19861,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.response.toolCalls", "ai.response.text"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.37.0",
                 prs=[834, 835],
                 description="Remove informal format descriptions to prevent duplication with the structured schema.",
             ),
@@ -22359,7 +22444,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["http.response_delivery_type"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.37.0",
                 prs=[825],
                 description="Added http.response.delivery_type attribute",
             ),
@@ -22538,7 +22623,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["http.response.delivery_type"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.37.0",
                 prs=[825],
                 description="Added http.response_delivery_type attribute, deprecated in favor of http.response.delivery_type",
             ),
@@ -25265,6 +25350,32 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.0.0"),
         ],
     ),
+    "messaging.message.system": AttributeMetadata(
+        brief="The messaging system as identified by the client instrumentation.",
+        type=AttributeType.STRING,
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="huey",
+        examples=["huey"],
+        deprecation=DeprecationInfo(
+            replacement="messaging.system",
+            reason="The correct name of this attribute is messaging.system",
+            status=DeprecationStatus.BACKFILL,
+        ),
+        aliases=["messaging.system"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[841],
+                description="Added messaging.message.system attribute, deprecated in favor of messaging.system",
+            ),
+        ],
+    ),
     "messaging.message_id": AttributeMetadata(
         brief="A value used by the messaging system as an identifier for the message, represented as a string.",
         type=AttributeType.STRING,
@@ -25474,12 +25585,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "messaging.system": AttributeMetadata(
         brief="The messaging system as identified by the client instrumentation.",
         type=AttributeType.STRING,
-        keys=("messaging.system",),
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="activemq",
+        aliases=["messaging.message.system"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[841],
+                description="Added messaging.message.system as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -25883,8 +26003,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.sock.peer.addr"],
+        aliases=["network.peer.address", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26077,8 +26202,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.peer.ip"],
+        aliases=["network.peer.address", "net.peer.ip", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26263,8 +26393,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="10.1.2.80",
-        aliases=["net.peer.ip", "net.sock.peer.addr"],
+        aliases=["net.peer.ip", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -29477,6 +29612,55 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
         search_alias=SearchAlias(name="server_sample_rate"),
     ),
+    "sentry.severity_number": AttributeMetadata(
+        brief="The severity of a log, as an OpenTelemetry severity number from 1 to 24. Higher numbers are more severe.",
+        type=AttributeType.INTEGER,
+        keys=(
+            "sentry.severity_number",
+            "severity_number",
+            "log.severity_number",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=9,
+        examples=[9, 13, 17],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[831],
+                description="Added sentry.severity_number attribute",
+            ),
+        ],
+        search_alias=SearchAlias(
+            name="severity_number", deprecated_aliases=["log.severity_number"]
+        ),
+    ),
+    "sentry.severity_text": AttributeMetadata(
+        brief="The severity level of a log, as text.",
+        type=AttributeType.STRING,
+        keys=(
+            "sentry.severity_text",
+            "severity",
+            "severity_text",
+            "log.severity_text",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="info",
+        examples=["info", "warn", "error"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[831],
+                description="Added sentry.severity_text attribute",
+            ),
+        ],
+        search_alias=SearchAlias(
+            name="severity", deprecated_aliases=["severity_text", "log.severity_text"]
+        ),
+    ),
     "sentry.source": AttributeMetadata(
         brief="The source of a span, also referred to as transaction source.",
         type=AttributeType.STRING,
@@ -30075,6 +30259,28 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.0.0"),
+        ],
+    ),
+    "server.socket.address": AttributeMetadata(
+        brief="Server address of the socket connection - IP address or Unix domain socket name.",
+        type=AttributeType.STRING,
+        keys=("server.socket.address",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="/var/run/mysqld/mysqld.sock",
+        examples=["/var/run/mysqld/mysqld.sock"],
+        deprecation=DeprecationInfo(
+            replacement="network.peer.address",
+            reason="Deprecated, use network.peer.address on client spans and network.local.address on server spans.",
+        ),
+        aliases=["network.peer.address", "net.peer.ip", "net.sock.peer.addr"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[840],
+                description="Added server.socket.address attribute, deprecated in favor of network.peer.address",
+            ),
         ],
     ),
     "server_name": AttributeMetadata(
@@ -32195,6 +32401,40 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.2.0", prs=[163]),
+        ],
+    ),
+    "websocket.event.name": AttributeMetadata(
+        brief="The name of the event a WebSocket message is dispatched on.",
+        type=AttributeType.STRING,
+        keys=("websocket.event.name",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="message",
+        examples=["message", "joinRoom", "chat:typing"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[836],
+                description="Added websocket.event.name attribute",
+            ),
+        ],
+    ),
+    "websocket.namespace": AttributeMetadata(
+        brief="The namespace a WebSocket message is received on, for protocols that support namespaces, such as Socket.IO.",
+        type=AttributeType.STRING,
+        keys=("websocket.namespace",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="/",
+        examples=["/", "/chat"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[836],
+                description="Added websocket.namespace attribute",
+            ),
         ],
     ),
 }

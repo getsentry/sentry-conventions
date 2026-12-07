@@ -7,13 +7,18 @@
   },
   "is_in_otel": true,
   "example": "192.168.0.1",
-  "alias": ["network.peer.address", "net.peer.ip"],
+  "alias": ["network.peer.address", "net.peer.ip", "server.socket.address"],
   "deprecation": {
     "_status": "backfill",
     "replacement": "network.peer.address"
   },
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [840],
+      "description": "Added server.socket.address as an alias"
+    },
     {
       "version": "0.1.0",
       "prs": [61, 108, 127]
