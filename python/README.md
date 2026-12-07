@@ -21,7 +21,7 @@
 
 The package exports:
 
-- `attributes.ATTRIBUTE_NAMES`: contains constants for all attribute names and their types, as defined in the Sentry semantic conventions
+- `attributes.ATTRIBUTE`: contains constants for all attribute names and their types, as defined in the Sentry semantic conventions. `attributes.ATTRIBUTE_NAMES` is a deprecated alias.
 - `attributes.ATTRIBUTE_METADATA`: provides metadata about attributes, such as their type, scrubbing definition, deprecation info, and lookup keys
 
 ## Attribute Key Chains
@@ -29,9 +29,9 @@ The package exports:
 An attribute's value may be readable under several keys: its own, the names Sentry search exposes it as, and the deprecated attributes it replaces. `ATTRIBUTE_METADATA[key].keys` lists all of them, most preferred first:
 
 ```python
-from sentry_conventions.attributes import ATTRIBUTE_METADATA, ATTRIBUTE_NAMES
+from sentry_conventions.attributes import ATTRIBUTE, ATTRIBUTE_METADATA
 
-ATTRIBUTE_METADATA[ATTRIBUTE_NAMES.HTTP_REQUEST_METHOD].keys
+ATTRIBUTE_METADATA[ATTRIBUTE.HTTP_REQUEST_METHOD].keys
 # ("http.request.method", "http.method", "http.request_method", "method")
 ```
 

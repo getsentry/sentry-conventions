@@ -17,7 +17,7 @@ from ._metadata_types import (
 )
 
 
-class ATTRIBUTE_NAMES:
+class ATTRIBUTE:
     """Contains all attribute names as class attributes with their documentation."""
 
     # Path: model/attributes/address.json
@@ -12111,6 +12111,8 @@ class ATTRIBUTE_NAMES:
     Example: 200
     """
 
+
+ATTRIBUTE_NAMES = ATTRIBUTE
 
 ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "address": AttributeMetadata(

@@ -590,8 +590,8 @@ function writeToPython(parsedAttributes: ParsedAttribute[], outputFilePath: stri
   assertUniqueSearchAliases(allAttributes);
   const attributeKeyChains = deriveAttributeKeyChains(allAttributes);
 
-  // Generate ATTRIBUTE_NAMES class
-  content += 'class ATTRIBUTE_NAMES:\n';
+  // Generate ATTRIBUTE class
+  content += 'class ATTRIBUTE:\n';
   content += '    """Contains all attribute names as class attributes with their documentation."""\n\n';
 
   // Generate class attributes instead of top-level constants
@@ -748,8 +748,11 @@ function writeToPython(parsedAttributes: ParsedAttribute[], outputFilePath: stri
     metadataDict += '    ),\n';
   }
 
-  // All attribute constants are now defined in the ATTRIBUTE_NAMES class
+  // All attribute constants are now defined in the ATTRIBUTE class
   content += '\n';
+
+  // Keep the old class name, so that existing code keeps working
+  content += 'ATTRIBUTE_NAMES = ATTRIBUTE\n\n';
 
   // Add metadata dictionary
   content += 'ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {\n';
