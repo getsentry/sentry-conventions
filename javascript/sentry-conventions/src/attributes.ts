@@ -111,7 +111,7 @@ export type AI_CITATIONS_TYPE = Array<string>;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_OUTPUT_TOKENS} `gen_ai.usage.output_tokens`, {@link GEN_AI_USAGE_COMPLETION_TOKENS} `gen_ai.usage.completion_tokens`
+ * Aliases: {@link GEN_AI_USAGE_OUTPUT_TOKENS} `gen_ai.usage.output_tokens`, {@link GEN_AI_USAGE_COMPLETION_TOKENS} `gen_ai.usage.completion_tokens`, {@link OUTPUT_TOKENS} `output_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_OUTPUT_TOKENS} (gen_ai.usage.output_tokens) instead
  * @example 10
@@ -4407,6 +4407,30 @@ export const BROWSER_WEB_VITAL_TTFB_VALUE = 'browser.web_vital.ttfb.value';
  */
 export type BROWSER_WEB_VITAL_TTFB_VALUE_TYPE = number;
 
+// Path: model/attributes/cache_creation_tokens.json
+
+/**
+ * The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `cache_creation_tokens`
+ *
+ * Attribute Value Type: `number` {@link CACHE_CREATION_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ *
+ * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead
+ * @example 20
+ */
+export const CACHE_CREATION_TOKENS = 'cache_creation_tokens';
+
+/**
+ * Type for {@link CACHE_CREATION_TOKENS} cache_creation_tokens
+ */
+export type CACHE_CREATION_TOKENS_TYPE = number;
+
 // Path: model/attributes/cache/cache__hit.json
 
 /**
@@ -4514,6 +4538,30 @@ export const CACHE_OPERATION = 'cache.operation';
  * Type for {@link CACHE_OPERATION} cache.operation
  */
 export type CACHE_OPERATION_TYPE = string;
+
+// Path: model/attributes/cache_read_tokens.json
+
+/**
+ * The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `cache_read_tokens`
+ *
+ * Attribute Value Type: `number` {@link CACHE_READ_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHED} `gen_ai.usage.input_tokens.cached`, {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read_input_tokens`
+ *
+ * @deprecated Use {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} (gen_ai.usage.cache_read.input_tokens) instead
+ * @example 50
+ */
+export const CACHE_READ_TOKENS = 'cache_read_tokens';
+
+/**
+ * Type for {@link CACHE_READ_TOKENS} cache_read_tokens
+ */
+export type CACHE_READ_TOKENS_TYPE = number;
 
 // Path: model/attributes/cache/cache__tags.json
 
@@ -7098,6 +7146,31 @@ export const EFFECTIVECONNECTIONTYPE = 'effectiveConnectionType';
  */
 export type EFFECTIVECONNECTIONTYPE_TYPE = string;
 
+// Path: model/attributes/effort.json
+
+/**
+ * The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `effort`
+ *
+ * Attribute Value Type: `string` {@link EFFORT_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_REQUEST_REASONING_LEVEL} `gen_ai.request.reasoning.level`
+ *
+ * @deprecated Use {@link GEN_AI_REQUEST_REASONING_LEVEL} (gen_ai.request.reasoning.level) instead
+ * @example "high"
+ * @example "xhigh"
+ */
+export const EFFORT = 'effort';
+
+/**
+ * Type for {@link EFFORT} effort
+ */
+export type EFFORT_TYPE = string;
+
 // Path: model/attributes/environment.json
 
 /**
@@ -8996,6 +9069,8 @@ export type GEN_AI_REQUEST_PRESENCE_PENALTY_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
+ * Aliases: {@link EFFORT} `effort`
+ *
  * @example "high"
  */
 export const GEN_AI_REQUEST_REASONING_LEVEL = 'gen_ai.request.reasoning.level';
@@ -9631,7 +9706,7 @@ export type GEN_AI_TOOL_MESSAGE_TYPE = string;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link AI_FUNCTION_CALL} `ai.function_call`, {@link MCP_TOOL_NAME} `mcp.tool.name`
+ * Aliases: {@link AI_FUNCTION_CALL} `ai.function_call`, {@link MCP_TOOL_NAME} `mcp.tool.name`, {@link TOOL_NAME} `tool_name`
  *
  * @example "Flights"
  */
@@ -9700,7 +9775,7 @@ export type GEN_AI_TOOL_TYPE_TYPE = string;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`, {@link CACHE_CREATION_TOKENS} `cache_creation_tokens`
  *
  * @example 20
  */
@@ -9723,7 +9798,7 @@ export type GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link CACHE_CREATION_TOKENS} `cache_creation_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead - This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.
  * @example 100
@@ -9747,7 +9822,7 @@ export type _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHED} `gen_ai.usage.input_tokens.cached`, {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHED} `gen_ai.usage.input_tokens.cached`, {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read_input_tokens`, {@link CACHE_READ_TOKENS} `cache_read_tokens`
  *
  * @example 50
  */
@@ -9770,7 +9845,7 @@ export type GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHED} `gen_ai.usage.input_tokens.cached`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHED} `gen_ai.usage.input_tokens.cached`, {@link CACHE_READ_TOKENS} `cache_read_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} (gen_ai.usage.cache_read.input_tokens) instead - This attribute is being deprecated in favor of gen_ai.usage.cache_read.input_tokens.
  * @example 50
@@ -9794,7 +9869,7 @@ export type _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link AI_COMPLETION_TOKENS_USED} `ai.completion_tokens.used`, {@link GEN_AI_USAGE_OUTPUT_TOKENS} `gen_ai.usage.output_tokens`
+ * Aliases: {@link AI_COMPLETION_TOKENS_USED} `ai.completion_tokens.used`, {@link GEN_AI_USAGE_OUTPUT_TOKENS} `gen_ai.usage.output_tokens`, {@link OUTPUT_TOKENS} `output_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_OUTPUT_TOKENS} (gen_ai.usage.output_tokens) instead
  * @example 10
@@ -9841,7 +9916,7 @@ export type GEN_AI_USAGE_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read.input_tokens`, {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read.input_tokens`, {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} `gen_ai.usage.cache_read_input_tokens`, {@link CACHE_READ_TOKENS} `cache_read_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} (gen_ai.usage.cache_read.input_tokens) instead
  * @example 50
@@ -9865,7 +9940,7 @@ export type GEN_AI_USAGE_INPUT_TOKENS_CACHED_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`, {@link CACHE_CREATION_TOKENS} `cache_creation_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead
  * @example 100
@@ -9889,7 +9964,7 @@ export type GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link AI_COMPLETION_TOKENS_USED} `ai.completion_tokens.used`, {@link GEN_AI_USAGE_COMPLETION_TOKENS} `gen_ai.usage.completion_tokens`
+ * Aliases: {@link AI_COMPLETION_TOKENS_USED} `ai.completion_tokens.used`, {@link GEN_AI_USAGE_COMPLETION_TOKENS} `gen_ai.usage.completion_tokens`, {@link OUTPUT_TOKENS} `output_tokens`
  *
  * @example 130
  */
@@ -11902,6 +11977,28 @@ export const INP = 'inp';
  * Type for {@link INP} inp
  */
 export type INP_TYPE = number;
+
+// Path: model/attributes/input_tokens.json
+
+/**
+ * The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache. `input_tokens`
+ *
+ * Attribute Value Type: `number` {@link INPUT_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @deprecated Use {@link GEN_AI_USAGE_INPUT_TOKENS} (gen_ai.usage.input_tokens) instead - Claude Code reports input tokens without cached tokens. gen_ai.usage.input_tokens includes them, so the value is the sum of input_tokens, cache_read_tokens, and cache_creation_tokens.
+ * @example 100
+ */
+export const INPUT_TOKENS = 'input_tokens';
+
+/**
+ * Type for {@link INPUT_TOKENS} input_tokens
+ */
+export type INPUT_TOKENS_TYPE = number;
 
 // Path: model/attributes/integrity/integrity__blocked_url.json
 
@@ -16011,6 +16108,30 @@ export const OTEL_STATUS_DESCRIPTION = 'otel.status_description';
  * Type for {@link OTEL_STATUS_DESCRIPTION} otel.status_description
  */
 export type OTEL_STATUS_DESCRIPTION_TYPE = string;
+
+// Path: model/attributes/output_tokens.json
+
+/**
+ * The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `output_tokens`
+ *
+ * Attribute Value Type: `number` {@link OUTPUT_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_USAGE_OUTPUT_TOKENS} `gen_ai.usage.output_tokens`, {@link AI_COMPLETION_TOKENS_USED} `ai.completion_tokens.used`, {@link GEN_AI_USAGE_COMPLETION_TOKENS} `gen_ai.usage.completion_tokens`
+ *
+ * @deprecated Use {@link GEN_AI_USAGE_OUTPUT_TOKENS} (gen_ai.usage.output_tokens) instead
+ * @example 130
+ */
+export const OUTPUT_TOKENS = 'output_tokens';
+
+/**
+ * Type for {@link OUTPUT_TOKENS} output_tokens
+ */
+export type OUTPUT_TOKENS_TYPE = number;
 
 // Path: model/attributes/page/page__server_rendering__age.json
 
@@ -20665,6 +20786,31 @@ export const TLS_PROTOCOL_VERSION = 'tls.protocol.version';
  */
 export type TLS_PROTOCOL_VERSION_TYPE = string;
 
+// Path: model/attributes/tool_name.json
+
+/**
+ * Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans. `tool_name`
+ *
+ * Attribute Value Type: `string` {@link TOOL_NAME_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_TOOL_NAME} `gen_ai.tool.name`
+ *
+ * @deprecated Use {@link GEN_AI_TOOL_NAME} (gen_ai.tool.name) instead
+ * @example "Bash"
+ * @example "Read"
+ */
+export const TOOL_NAME = 'tool_name';
+
+/**
+ * Type for {@link TOOL_NAME} tool_name
+ */
+export type TOOL_NAME_TYPE = string;
+
 // Path: model/attributes/transaction.json
 
 /**
@@ -20778,6 +20924,28 @@ export const TTFB_REQUESTTIME = 'ttfb.requestTime';
  * Type for {@link TTFB_REQUESTTIME} ttfb.requestTime
  */
 export type TTFB_REQUESTTIME_TYPE = number;
+
+// Path: model/attributes/ttft_ms.json
+
+/**
+ * Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `ttft_ms`
+ *
+ * Attribute Value Type: `number` {@link TTFT_MS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @deprecated Use {@link GEN_AI_RESPONSE_TIME_TO_FIRST_CHUNK} (gen_ai.response.time_to_first_chunk) instead - gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.
+ * @example 685
+ */
+export const TTFT_MS = 'ttft_ms';
+
+/**
+ * Type for {@link TTFT_MS} ttft_ms
+ */
+export type TTFT_MS_TYPE = number;
 
 // Path: model/attributes/turbo_modules/turbo_modules__total_call_count.json
 
@@ -23143,11 +23311,13 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'browser.web_vital.lcp.value': 'double',
   'browser.web_vital.ttfb.request_time': 'double',
   'browser.web_vital.ttfb.value': 'double',
+  cache_creation_tokens: 'integer',
   'cache.hit': 'boolean',
   'cache.item_age': 'integer',
   'cache.item_size': 'integer',
   'cache.key': 'string[]',
   'cache.operation': 'string',
+  cache_read_tokens: 'integer',
   'cache.tags': 'string[]',
   'cache.ttl': 'integer',
   'cache.write': 'boolean',
@@ -23264,6 +23434,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'django.function_name': 'string',
   'django.middleware_name': 'string',
   effectiveConnectionType: 'string',
+  effort: 'string',
   environment: 'string',
   'error.type': 'string',
   'event.id': 'integer',
@@ -23476,6 +23647,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'http.user_agent': 'string',
   id: 'string',
   inp: 'double',
+  input_tokens: 'integer',
   'integrity.blocked_url': 'string',
   'integrity.destination': 'string',
   'integrity.document_url': 'string',
@@ -23661,6 +23833,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'otel.scope.version': 'string',
   'otel.status_code': 'string',
   'otel.status_description': 'string',
+  output_tokens: 'integer',
   'page.server_rendering.age': 'integer',
   'page.server_rendering.type': 'string',
   'params.<key>': 'string',
@@ -23861,11 +24034,13 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   time_to_initial_display: 'double',
   'tls.protocol.name': 'string',
   'tls.protocol.version': 'string',
+  tool_name: 'string',
   transaction: 'string',
   'trpc.procedure_path': 'string',
   'trpc.procedure_type': 'string',
   ttfb: 'double',
   'ttfb.requestTime': 'double',
+  ttft_ms: 'integer',
   'turbo_modules.total_call_count': 'integer',
   'turbo_modules.total_duration_ms': 'double',
   'turbo_modules.total_error_count': 'integer',
@@ -24155,11 +24330,13 @@ export type AttributeName =
   | typeof BROWSER_WEB_VITAL_LCP_VALUE
   | typeof BROWSER_WEB_VITAL_TTFB_REQUEST_TIME
   | typeof BROWSER_WEB_VITAL_TTFB_VALUE
+  | typeof CACHE_CREATION_TOKENS
   | typeof CACHE_HIT
   | typeof CACHE_ITEM_AGE
   | typeof CACHE_ITEM_SIZE
   | typeof CACHE_KEY
   | typeof CACHE_OPERATION
+  | typeof CACHE_READ_TOKENS
   | typeof CACHE_TAGS
   | typeof CACHE_TTL
   | typeof CACHE_WRITE
@@ -24276,6 +24453,7 @@ export type AttributeName =
   | typeof DJANGO_FUNCTION_NAME
   | typeof DJANGO_MIDDLEWARE_NAME
   | typeof EFFECTIVECONNECTIONTYPE
+  | typeof EFFORT
   | typeof ENVIRONMENT
   | typeof ERROR_TYPE
   | typeof EVENT_ID
@@ -24488,6 +24666,7 @@ export type AttributeName =
   | typeof HTTP_USER_AGENT
   | typeof ID
   | typeof INP
+  | typeof INPUT_TOKENS
   | typeof INTEGRITY_BLOCKED_URL
   | typeof INTEGRITY_DESTINATION
   | typeof INTEGRITY_DOCUMENT_URL
@@ -24673,6 +24852,7 @@ export type AttributeName =
   | typeof OTEL_SCOPE_VERSION
   | typeof OTEL_STATUS_CODE
   | typeof OTEL_STATUS_DESCRIPTION
+  | typeof OUTPUT_TOKENS
   | typeof PAGE_SERVER_RENDERING_AGE
   | typeof PAGE_SERVER_RENDERING_TYPE
   | typeof PARAMS_KEY
@@ -24873,11 +25053,13 @@ export type AttributeName =
   | typeof TIME_TO_INITIAL_DISPLAY
   | typeof TLS_PROTOCOL_NAME
   | typeof TLS_PROTOCOL_VERSION
+  | typeof TOOL_NAME
   | typeof TRANSACTION
   | typeof TRPC_PROCEDURE_PATH
   | typeof TRPC_PROCEDURE_TYPE
   | typeof TTFB
   | typeof TTFB_REQUESTTIME
+  | typeof TTFT_MS
   | typeof TURBO_MODULES_TOTAL_CALL_COUNT
   | typeof TURBO_MODULES_TOTAL_DURATION_MS
   | typeof TURBO_MODULES_TOTAL_ERROR_COUNT
@@ -25014,7 +25196,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'ai.completion_tokens.used': {
     brief: 'The number of tokens used to respond to the message.',
     type: 'integer',
-    keys: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    keys: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
     applyScrubbing: {
       key: 'manual',
     },
@@ -25025,8 +25212,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.usage.output_tokens',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.output_tokens', 'gen_ai.usage.completion_tokens'],
-    changelog: [{ version: '0.4.0', prs: [228] }, { version: '0.1.0', prs: [57, 61] }, { version: '0.0.0' }],
+    aliases: ['gen_ai.usage.output_tokens', 'gen_ai.usage.completion_tokens', 'output_tokens'],
+    changelog: [
+      { version: 'next', prs: [854], description: 'Added output_tokens as an alias' },
+      { version: '0.4.0', prs: [228] },
+      { version: '0.1.0', prs: [57, 61] },
+      { version: '0.0.0' },
+    ],
   },
   'ai.documents': {
     brief: 'Documents or content chunks used as context for the AI model.',
@@ -25086,7 +25278,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     brief:
       'For an AI model call, the function that was called. This is deprecated for OpenAI, and replaced by tool_calls',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -28253,6 +28445,30 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       type: 'millisecond',
     },
   },
+  cache_creation_tokens: {
+    brief:
+      "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['cache_creation_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 20,
+    examples: [20],
+    deprecation: {
+      replacement: 'gen_ai.usage.cache_creation.input_tokens',
+      status: 'transform',
+      transformation: 'claude_code_token_usage_to_gen_ai_usage',
+    },
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+      'gen_ai.usage.cache_creation_input_tokens',
+    ],
+    changelog: [{ version: 'next', prs: [854], description: 'Added cache_creation_tokens attribute' }],
+  },
   'cache.hit': {
     brief: 'If the cache was hit during this span.',
     type: 'boolean',
@@ -28327,6 +28543,30 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'get',
     examples: ['get', 'put', 'remove'],
     changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+  },
+  cache_read_tokens: {
+    brief:
+      "The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['cache_read_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 50,
+    examples: [50],
+    deprecation: {
+      replacement: 'gen_ai.usage.cache_read.input_tokens',
+      status: 'transform',
+      transformation: 'claude_code_token_usage_to_gen_ai_usage',
+    },
+    aliases: [
+      'gen_ai.usage.cache_read.input_tokens',
+      'gen_ai.usage.input_tokens.cached',
+      'gen_ai.usage.cache_read_input_tokens',
+    ],
+    changelog: [{ version: 'next', prs: [854], description: 'Added cache_read_tokens attribute' }],
   },
   'cache.tags': {
     brief: 'The tags attached to the cache entry. Tags group entries so a cache can invalidate them together.',
@@ -30106,6 +30346,25 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       },
     ],
   },
+  effort: {
+    brief:
+      "The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'string',
+    keys: ['gen_ai.request.reasoning.level', 'effort'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'high',
+    examples: ['high', 'xhigh'],
+    deprecation: {
+      replacement: 'gen_ai.request.reasoning.level',
+      status: 'backfill',
+    },
+    aliases: ['gen_ai.request.reasoning.level'],
+    changelog: [{ version: 'next', prs: [854], description: 'Added effort attribute' }],
+  },
   environment: {
     brief: 'The sentry environment.',
     type: 'string',
@@ -31566,14 +31825,18 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.request.reasoning.level': {
     brief: 'The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.',
     type: 'string',
-    keys: ['gen_ai.request.reasoning.level'],
+    keys: ['gen_ai.request.reasoning.level', 'effort'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'high',
-    changelog: [{ version: '0.17.0', prs: [502], description: 'Added gen_ai.request.reasoning.level attribute' }],
+    aliases: ['effort'],
+    changelog: [
+      { version: 'next', prs: [854], description: 'Added effort as an alias' },
+      { version: '0.17.0', prs: [502], description: 'Added gen_ai.request.reasoning.level attribute' },
+    ],
   },
   'gen_ai.request.schema': {
     brief: 'The stringified JSON schema the model output must conform to.',
@@ -32112,15 +32375,18 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.tool.name': {
     brief: 'Name of the tool utilized by the agent.',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'Flights',
-    aliases: ['ai.function_call', 'mcp.tool.name'],
-    changelog: [{ version: '0.1.0', prs: [57, 127] }],
+    aliases: ['ai.function_call', 'mcp.tool.name', 'tool_name'],
+    changelog: [
+      { version: 'next', prs: [854], description: 'Added tool_name as an alias' },
+      { version: '0.1.0', prs: [57, 127] },
+    ],
   },
   'gen_ai.tool.output': {
     brief: 'The output of the tool being used. It has to be a stringified version of the output of the tool.',
@@ -32184,8 +32450,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: 20,
-    aliases: ['gen_ai.usage.input_tokens.cache_write', 'gen_ai.usage.cache_creation_input_tokens'],
+    aliases: [
+      'gen_ai.usage.input_tokens.cache_write',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'cache_creation_tokens',
+    ],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_creation_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Added gen_ai.usage.cache_creation.input_tokens attribute' },
     ],
@@ -32213,8 +32484,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       reason: 'This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_creation.input_tokens', 'gen_ai.usage.input_tokens.cache_write'],
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+      'cache_creation_tokens',
+    ],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_creation_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens attribute' },
     ],
   },
@@ -32232,8 +32508,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: 50,
-    aliases: ['gen_ai.usage.input_tokens.cached', 'gen_ai.usage.cache_read_input_tokens'],
+    aliases: ['gen_ai.usage.input_tokens.cached', 'gen_ai.usage.cache_read_input_tokens', 'cache_read_tokens'],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_read_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_read_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Added gen_ai.usage.cache_read.input_tokens attribute' },
     ],
@@ -32262,13 +32539,21 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       reason: 'This attribute is being deprecated in favor of gen_ai.usage.cache_read.input_tokens.',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_read.input_tokens', 'gen_ai.usage.input_tokens.cached'],
-    changelog: [{ version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_read_input_tokens attribute' }],
+    aliases: ['gen_ai.usage.cache_read.input_tokens', 'gen_ai.usage.input_tokens.cached', 'cache_read_tokens'],
+    changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_read_tokens as an alias' },
+      { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_read_input_tokens attribute' },
+    ],
   },
   'gen_ai.usage.completion_tokens': {
     brief: 'The number of tokens used in the GenAI response (completion).',
     type: 'integer',
-    keys: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    keys: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
     applyScrubbing: {
       key: 'manual',
     },
@@ -32279,8 +32564,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.usage.output_tokens',
       status: 'backfill',
     },
-    aliases: ['ai.completion_tokens.used', 'gen_ai.usage.output_tokens'],
+    aliases: ['ai.completion_tokens.used', 'gen_ai.usage.output_tokens', 'output_tokens'],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added output_tokens as an alias' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
       { version: '0.4.0', prs: [228] },
       { version: '0.1.0', prs: [61] },
@@ -32336,8 +32622,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.usage.cache_read.input_tokens',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_read.input_tokens', 'gen_ai.usage.cache_read_input_tokens'],
+    aliases: ['gen_ai.usage.cache_read.input_tokens', 'gen_ai.usage.cache_read_input_tokens', 'cache_read_tokens'],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_read_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_read_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Deprecate in favor of gen_ai.usage.cache_read.input_tokens' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
@@ -32367,8 +32654,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.usage.cache_creation.input_tokens',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_creation.input_tokens', 'gen_ai.usage.cache_creation_input_tokens'],
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'cache_creation_tokens',
+    ],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added cache_creation_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Deprecate in favor of gen_ai.usage.cache_creation.input_tokens' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
@@ -32381,15 +32673,21 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.usage.output_tokens': {
     brief: 'The number of tokens used for creating the AI output (including reasoning tokens).',
     type: 'integer',
-    keys: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    keys: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 130,
-    aliases: ['ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    aliases: ['ai.completion_tokens.used', 'gen_ai.usage.completion_tokens', 'output_tokens'],
     changelog: [
+      { version: 'next', prs: [854], description: 'Added output_tokens as an alias' },
       {
         version: '0.11.0',
         prs: [418],
@@ -33916,6 +34214,27 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       },
     ],
   },
+  input_tokens: {
+    brief:
+      "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+    type: 'integer',
+    keys: ['input_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 100,
+    examples: [100],
+    deprecation: {
+      replacement: 'gen_ai.usage.input_tokens',
+      reason:
+        'Claude Code reports input tokens without cached tokens. gen_ai.usage.input_tokens includes them, so the value is the sum of input_tokens, cache_read_tokens, and cache_creation_tokens.',
+      status: 'transform',
+      transformation: 'claude_code_token_usage_to_gen_ai_usage',
+    },
+    changelog: [{ version: 'next', prs: [854], description: 'Added input_tokens attribute' }],
+  },
   'integrity.blocked_url': {
     brief: 'The URL of the resource blocked by the integrity policy.',
     type: 'string',
@@ -34906,7 +35225,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'mcp.tool.name': {
     brief: 'Name of the MCP tool being called.',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -37278,6 +37597,29 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'resource not found',
     changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+  },
+  output_tokens: {
+    brief: "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 130,
+    examples: [130],
+    deprecation: {
+      replacement: 'gen_ai.usage.output_tokens',
+      status: 'backfill',
+    },
+    aliases: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    changelog: [{ version: 'next', prs: [854], description: 'Added output_tokens attribute' }],
   },
   'page.server_rendering.age': {
     brief:
@@ -40800,6 +41142,24 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       'Extract only the numeric version from the negotiated SSL/TLS version string. For example, TLSv1.3 becomes 1.3 and SSLv3 becomes 3. Do not include the protocol name or the v prefix.',
     ],
   },
+  tool_name: {
+    brief: "Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
+    type: 'string',
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'Bash',
+    examples: ['Bash', 'Read'],
+    deprecation: {
+      replacement: 'gen_ai.tool.name',
+      status: 'backfill',
+    },
+    aliases: ['gen_ai.tool.name'],
+    changelog: [{ version: 'next', prs: [854], description: 'Added tool_name attribute' }],
+  },
   transaction: {
     brief: 'The sentry transaction (segment name).',
     type: 'string',
@@ -40886,6 +41246,26 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['browser.web_vital.ttfb.request_time'],
     changelog: [{ version: '0.5.0', prs: [235] }],
+  },
+  ttft_ms: {
+    brief:
+      "Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['ttft_ms'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 685,
+    examples: [685],
+    deprecation: {
+      replacement: 'gen_ai.response.time_to_first_chunk',
+      reason: 'gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.',
+      status: 'transform',
+      transformation: 'ttft_ms_to_gen_ai_response_time_to_first_chunk',
+    },
+    changelog: [{ version: 'next', prs: [854], description: 'Added ttft_ms attribute' }],
   },
   'turbo_modules.total_call_count': {
     brief: 'The number of native module calls in the flushed call aggregate. Only applies to React Native.',
@@ -42518,11 +42898,13 @@ export type Attributes = {
   [BROWSER_WEB_VITAL_LCP_VALUE]?: BROWSER_WEB_VITAL_LCP_VALUE_TYPE;
   [BROWSER_WEB_VITAL_TTFB_REQUEST_TIME]?: BROWSER_WEB_VITAL_TTFB_REQUEST_TIME_TYPE;
   [BROWSER_WEB_VITAL_TTFB_VALUE]?: BROWSER_WEB_VITAL_TTFB_VALUE_TYPE;
+  [CACHE_CREATION_TOKENS]?: CACHE_CREATION_TOKENS_TYPE;
   [CACHE_HIT]?: CACHE_HIT_TYPE;
   [CACHE_ITEM_AGE]?: CACHE_ITEM_AGE_TYPE;
   [CACHE_ITEM_SIZE]?: CACHE_ITEM_SIZE_TYPE;
   [CACHE_KEY]?: CACHE_KEY_TYPE;
   [CACHE_OPERATION]?: CACHE_OPERATION_TYPE;
+  [CACHE_READ_TOKENS]?: CACHE_READ_TOKENS_TYPE;
   [CACHE_TAGS]?: CACHE_TAGS_TYPE;
   [CACHE_TTL]?: CACHE_TTL_TYPE;
   [CACHE_WRITE]?: CACHE_WRITE_TYPE;
@@ -42639,6 +43021,7 @@ export type Attributes = {
   [DJANGO_FUNCTION_NAME]?: DJANGO_FUNCTION_NAME_TYPE;
   [DJANGO_MIDDLEWARE_NAME]?: DJANGO_MIDDLEWARE_NAME_TYPE;
   [EFFECTIVECONNECTIONTYPE]?: EFFECTIVECONNECTIONTYPE_TYPE;
+  [EFFORT]?: EFFORT_TYPE;
   [ENVIRONMENT]?: ENVIRONMENT_TYPE;
   [ERROR_TYPE]?: ERROR_TYPE_TYPE;
   [EVENT_ID]?: EVENT_ID_TYPE;
@@ -42851,6 +43234,7 @@ export type Attributes = {
   [HTTP_USER_AGENT]?: HTTP_USER_AGENT_TYPE;
   [ID]?: ID_TYPE;
   [INP]?: INP_TYPE;
+  [INPUT_TOKENS]?: INPUT_TOKENS_TYPE;
   [INTEGRITY_BLOCKED_URL]?: INTEGRITY_BLOCKED_URL_TYPE;
   [INTEGRITY_DESTINATION]?: INTEGRITY_DESTINATION_TYPE;
   [INTEGRITY_DOCUMENT_URL]?: INTEGRITY_DOCUMENT_URL_TYPE;
@@ -43036,6 +43420,7 @@ export type Attributes = {
   [OTEL_SCOPE_VERSION]?: OTEL_SCOPE_VERSION_TYPE;
   [OTEL_STATUS_CODE]?: OTEL_STATUS_CODE_TYPE;
   [OTEL_STATUS_DESCRIPTION]?: OTEL_STATUS_DESCRIPTION_TYPE;
+  [OUTPUT_TOKENS]?: OUTPUT_TOKENS_TYPE;
   [PAGE_SERVER_RENDERING_AGE]?: PAGE_SERVER_RENDERING_AGE_TYPE;
   [PAGE_SERVER_RENDERING_TYPE]?: PAGE_SERVER_RENDERING_TYPE_TYPE;
   [PARAMS_KEY]?: PARAMS_KEY_TYPE;
@@ -43236,11 +43621,13 @@ export type Attributes = {
   [TIME_TO_INITIAL_DISPLAY]?: TIME_TO_INITIAL_DISPLAY_TYPE;
   [TLS_PROTOCOL_NAME]?: TLS_PROTOCOL_NAME_TYPE;
   [TLS_PROTOCOL_VERSION]?: TLS_PROTOCOL_VERSION_TYPE;
+  [TOOL_NAME]?: TOOL_NAME_TYPE;
   [TRANSACTION]?: TRANSACTION_TYPE;
   [TRPC_PROCEDURE_PATH]?: TRPC_PROCEDURE_PATH_TYPE;
   [TRPC_PROCEDURE_TYPE]?: TRPC_PROCEDURE_TYPE_TYPE;
   [TTFB]?: TTFB_TYPE;
   [TTFB_REQUESTTIME]?: TTFB_REQUESTTIME_TYPE;
+  [TTFT_MS]?: TTFT_MS_TYPE;
   [TURBO_MODULES_TOTAL_CALL_COUNT]?: TURBO_MODULES_TOTAL_CALL_COUNT_TYPE;
   [TURBO_MODULES_TOTAL_DURATION_MS]?: TURBO_MODULES_TOTAL_DURATION_MS_TYPE;
   [TURBO_MODULES_TOTAL_ERROR_COUNT]?: TURBO_MODULES_TOTAL_ERROR_COUNT_TYPE;

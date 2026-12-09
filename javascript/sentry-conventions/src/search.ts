@@ -1179,6 +1179,20 @@ export const SEARCH_CACHE__TTL = 'cache.ttl';
 export const SEARCH_CACHE__WRITE = 'cache.write';
 
 /**
+ * Search name for {@link attributes.CACHE_CREATION_TOKENS}. `cache_creation_tokens`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__USAGE__CACHE_CREATION__INPUT_TOKENS} (`gen_ai.usage.cache_creation.input_tokens`) instead
+ */
+export const SEARCH_CACHE_CREATION_TOKENS = 'cache_creation_tokens';
+
+/**
+ * Search name for {@link attributes.CACHE_READ_TOKENS}. `cache_read_tokens`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__USAGE__CACHE_READ__INPUT_TOKENS} (`gen_ai.usage.cache_read.input_tokens`) instead
+ */
+export const SEARCH_CACHE_READ_TOKENS = 'cache_read_tokens';
+
+/**
  * Search name for {@link attributes.CHANNEL}. `channel`
  */
 export const SEARCH_CHANNEL = 'channel';
@@ -1790,6 +1804,13 @@ export const SEARCH_DJANGO__MIDDLEWARE_NAME = 'django.middleware_name';
  * @deprecated Use {@link SEARCH_NETWORK__CONNECTION__EFFECTIVE_TYPE} (`network.connection.effective_type`) instead
  */
 export const SEARCH_EFFECTIVECONNECTIONTYPE = 'effectiveConnectionType';
+
+/**
+ * Search name for {@link attributes.EFFORT}. `effort`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__REQUEST__REASONING__LEVEL} (`gen_ai.request.reasoning.level`) instead
+ */
+export const SEARCH_EFFORT = 'effort';
 
 /**
  * Search name for {@link attributes.SENTRY_ENVIRONMENT}. `environment`
@@ -2967,6 +2988,13 @@ export const SEARCH_ID = 'id';
 export const SEARCH_INP = 'inp';
 
 /**
+ * Search name for {@link attributes.INPUT_TOKENS}. `input_tokens`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__USAGE__INPUT_TOKENS} (`gen_ai.usage.input_tokens`) instead
+ */
+export const SEARCH_INPUT_TOKENS = 'input_tokens';
+
+/**
  * Search name for {@link attributes.INTEGRITY_BLOCKED_URL}. `integrity.blocked_url`
  */
 export const SEARCH_INTEGRITY__BLOCKED_URL = 'integrity.blocked_url';
@@ -4061,6 +4089,13 @@ export const SEARCH_OTEL__STATUS_CODE = 'otel.status_code';
  * Search name for {@link attributes.OTEL_STATUS_DESCRIPTION}. `otel.status_description`
  */
 export const SEARCH_OTEL__STATUS_DESCRIPTION = 'otel.status_description';
+
+/**
+ * Search name for {@link attributes.OUTPUT_TOKENS}. `output_tokens`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__USAGE__OUTPUT_TOKENS} (`gen_ai.usage.output_tokens`) instead
+ */
+export const SEARCH_OUTPUT_TOKENS = 'output_tokens';
 
 /**
  * Search name for {@link attributes.PAGE_SERVER_RENDERING_AGE}. `page.server_rendering.age`
@@ -5314,6 +5349,13 @@ export const SEARCH_TLS__PROTOCOL__NAME = 'tls.protocol.name';
 export const SEARCH_TLS__PROTOCOL__VERSION = 'tls.protocol.version';
 
 /**
+ * Search name for {@link attributes.TOOL_NAME}. `tool_name`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__TOOL__NAME} (`gen_ai.tool.name`) instead
+ */
+export const SEARCH_TOOL_NAME = 'tool_name';
+
+/**
  * Search name for {@link attributes.SENTRY_TRACE_STATUS}. `trace.status`
  */
 export const SEARCH_TRACE__STATUS = 'trace.status';
@@ -5356,6 +5398,13 @@ export const SEARCH_TTFB = 'ttfb';
  * @deprecated Use {@link SEARCH_BROWSER__WEB_VITAL__TTFB__REQUEST_TIME} (`browser.web_vital.ttfb.request_time`) instead
  */
 export const SEARCH_TTFB__REQUESTTIME = 'ttfb.requestTime';
+
+/**
+ * Search name for {@link attributes.TTFT_MS}. `ttft_ms`
+ *
+ * @deprecated Use {@link SEARCH_GEN_AI__RESPONSE__TIME_TO_FIRST_CHUNK} (`gen_ai.response.time_to_first_chunk`) instead
+ */
+export const SEARCH_TTFT_MS = 'ttft_ms';
 
 /**
  * Search name for {@link attributes.TURBO_MODULE_ARCH}. `turbo_module.arch`
@@ -6067,6 +6116,8 @@ export type AttributeSearchName =
   | typeof SEARCH_CACHE__TAGS
   | typeof SEARCH_CACHE__TTL
   | typeof SEARCH_CACHE__WRITE
+  | typeof SEARCH_CACHE_CREATION_TOKENS
+  | typeof SEARCH_CACHE_READ_TOKENS
   | typeof SEARCH_CHANNEL
   | typeof SEARCH_CLIENT__ADDRESS
   | typeof SEARCH_CLIENT__AS__NUMBER
@@ -6181,6 +6232,7 @@ export type AttributeSearchName =
   | typeof SEARCH_DJANGO__FUNCTION_NAME
   | typeof SEARCH_DJANGO__MIDDLEWARE_NAME
   | typeof SEARCH_EFFECTIVECONNECTIONTYPE
+  | typeof SEARCH_EFFORT
   | typeof SEARCH_ENVIRONMENT
   | typeof SEARCH_ERROR__TYPE
   | typeof SEARCH_EVENT__ID
@@ -6394,6 +6446,7 @@ export type AttributeSearchName =
   | typeof SEARCH_HTTP__USER_AGENT
   | typeof SEARCH_ID
   | typeof SEARCH_INP
+  | typeof SEARCH_INPUT_TOKENS
   | typeof SEARCH_INTEGRITY__BLOCKED_URL
   | typeof SEARCH_INTEGRITY__DESTINATION
   | typeof SEARCH_INTEGRITY__DOCUMENT_URL
@@ -6587,6 +6640,7 @@ export type AttributeSearchName =
   | typeof SEARCH_OTEL__SCOPE__VERSION
   | typeof SEARCH_OTEL__STATUS_CODE
   | typeof SEARCH_OTEL__STATUS_DESCRIPTION
+  | typeof SEARCH_OUTPUT_TOKENS
   | typeof SEARCH_PAGE__SERVER_RENDERING__AGE
   | typeof SEARCH_PAGE__SERVER_RENDERING__TYPE
   | typeof SEARCH_PARAMS__KEY
@@ -6798,6 +6852,7 @@ export type AttributeSearchName =
   | typeof SEARCH_TIME_TO_INITIAL_DISPLAY
   | typeof SEARCH_TLS__PROTOCOL__NAME
   | typeof SEARCH_TLS__PROTOCOL__VERSION
+  | typeof SEARCH_TOOL_NAME
   | typeof SEARCH_TRACE__STATUS
   | typeof SEARCH_TRACE_LIFECYCLE
   | typeof SEARCH_TRANSACTION
@@ -6806,6 +6861,7 @@ export type AttributeSearchName =
   | typeof SEARCH_TRPC__PROCEDURE_TYPE
   | typeof SEARCH_TTFB
   | typeof SEARCH_TTFB__REQUESTTIME
+  | typeof SEARCH_TTFT_MS
   | typeof SEARCH_TURBO_MODULE__ARCH
   | typeof SEARCH_TURBO_MODULE__METHOD
   | typeof SEARCH_TURBO_MODULE__NAME
@@ -6928,7 +6984,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used to respond to the message.',
-    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
   },
   'ai.documents': {
     canonicalName: 'ai.documents',
@@ -6955,7 +7016,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief:
       'For an AI model call, the function that was called. This is deprecated for OpenAI, and replaced by tool_calls',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
   },
   'ai.generation_id': {
     canonicalName: 'gen_ai.response.id',
@@ -7067,7 +7128,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used to process just the prompt.',
-    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.input_tokens',
+      'ai.prompt_tokens.used',
+      'gen_ai.usage.prompt_tokens',
+      'input_tokens',
+    ],
   },
   'ai.raw_prompting': {
     canonicalName: 'ai.raw_prompting',
@@ -8252,6 +8318,30 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'If the cache operation resulted in a write to the cache.',
     deprecationChain: ['cache.write'],
   },
+  cache_creation_tokens: {
+    canonicalName: 'gen_ai.usage.cache_creation.input_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+      'cache_creation_tokens',
+    ],
+  },
+  cache_read_tokens: {
+    canonicalName: 'gen_ai.usage.cache_read.input_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: [
+      'gen_ai.usage.cache_read.input_tokens',
+      'gen_ai.usage.cache_read_input_tokens',
+      'gen_ai.usage.input_tokens.cached',
+      'cache_read_tokens',
+    ],
+  },
   channel: {
     canonicalName: 'channel',
     type: 'string',
@@ -8958,6 +9048,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'Specifies the estimated effective type of the current connection (e.g. slow-2g, 2g, 3g, 4g).',
     deprecationChain: ['network.connection.effective_type', 'effectiveConnectionType'],
   },
+  effort: {
+    canonicalName: 'gen_ai.request.reasoning.level',
+    type: 'string',
+    brief:
+      "The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: ['gen_ai.request.reasoning.level', 'effort'],
+  },
   environment: {
     canonicalName: 'sentry.environment',
     type: 'string',
@@ -9502,7 +9599,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.request.reasoning.level',
     type: 'string',
     brief: 'The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.',
-    deprecationChain: ['gen_ai.request.reasoning.level'],
+    deprecationChain: ['gen_ai.request.reasoning.level', 'effort'],
   },
   'gen_ai.request.schema': {
     canonicalName: 'gen_ai.request.schema',
@@ -9601,14 +9698,14 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'double',
     brief:
       'Time from the start of a logical inference operation to the first chunk in its streaming response, in seconds.',
-    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token'],
+    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
   },
   'gen_ai.response.time_to_first_token': {
     canonicalName: 'gen_ai.response.time_to_first_chunk',
     type: 'double',
     brief:
       'Time from the start of a logical inference operation to the first chunk in its streaming response, in seconds.',
-    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token'],
+    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
   },
   'gen_ai.response.tokens_per_second': {
     canonicalName: 'gen_ai.response.tokens_per_second',
@@ -9709,7 +9806,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.tool.name',
     type: 'string',
     brief: 'Name of the tool utilized by the agent.',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
   },
   'gen_ai.tool.output': {
     canonicalName: 'gen_ai.tool.call.result',
@@ -9739,6 +9836,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
+      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.cache_creation_input_tokens': {
@@ -9749,6 +9847,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
+      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.cache_read.input_tokens': {
@@ -9759,6 +9858,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
+      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.cache_read_input_tokens': {
@@ -9769,19 +9869,30 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
+      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.completion_tokens': {
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used in the GenAI response (completion).',
-    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
   },
   'gen_ai.usage.input_tokens': {
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used to process the AI input (prompt) including cached input tokens.',
-    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.input_tokens',
+      'ai.prompt_tokens.used',
+      'gen_ai.usage.prompt_tokens',
+      'input_tokens',
+    ],
   },
   'gen_ai.usage.input_tokens.cache_write': {
     canonicalName: 'gen_ai.usage.cache_creation.input_tokens',
@@ -9791,6 +9902,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
+      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.input_tokens.cached': {
@@ -9801,13 +9913,19 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
+      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.output_tokens': {
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used for creating the AI output (including reasoning tokens).',
-    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
   },
   'gen_ai.usage.output_tokens.reasoning': {
     canonicalName: 'gen_ai.usage.reasoning.output_tokens',
@@ -9819,7 +9937,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used in the GenAI input (prompt).',
-    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
+    deprecationChain: [
+      'gen_ai.usage.input_tokens',
+      'ai.prompt_tokens.used',
+      'gen_ai.usage.prompt_tokens',
+      'input_tokens',
+    ],
   },
   'gen_ai.usage.reasoning.output_tokens': {
     canonicalName: 'gen_ai.usage.reasoning.output_tokens',
@@ -10409,6 +10532,18 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The value of the recorded Interaction to Next Paint (INP) web vital',
     deprecationChain: ['browser.web_vital.inp.value', 'inp'],
   },
+  input_tokens: {
+    canonicalName: 'gen_ai.usage.input_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+    deprecationChain: [
+      'gen_ai.usage.input_tokens',
+      'ai.prompt_tokens.used',
+      'gen_ai.usage.prompt_tokens',
+      'input_tokens',
+    ],
+  },
   'integrity.blocked_url': {
     canonicalName: 'integrity.blocked_url',
     type: 'string',
@@ -10791,7 +10926,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.tool.name',
     type: 'string',
     brief: 'Name of the MCP tool being called.',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
   },
   'mcp.tool.result.<key>.content': {
     canonicalName: 'mcp.tool.result.<key>.content',
@@ -11636,6 +11771,17 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'Description of the Status if it has a value, otherwise not set.',
     deprecationChain: ['otel.status_description'],
+  },
+  output_tokens: {
+    canonicalName: 'gen_ai.usage.output_tokens',
+    type: 'integer',
+    brief: "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: [
+      'gen_ai.usage.output_tokens',
+      'ai.completion_tokens.used',
+      'gen_ai.usage.completion_tokens',
+      'output_tokens',
+    ],
   },
   'page.server_rendering.age': {
     canonicalName: 'page.server_rendering.age',
@@ -12838,6 +12984,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'Numeric part of the version parsed from the negotiated SSL/TLS protocol version',
     deprecationChain: ['tls.protocol.version'],
   },
+  tool_name: {
+    canonicalName: 'gen_ai.tool.name',
+    type: 'string',
+    brief: "Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+  },
   'trace.status': {
     canonicalName: 'sentry.trace.status',
     type: 'string',
@@ -12887,6 +13039,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief:
       "The time it takes for the server to process the initial request and send the first byte of a response to the user's browser",
     deprecationChain: ['browser.web_vital.ttfb.request_time', 'ttfb.requestTime'],
+  },
+  ttft_ms: {
+    canonicalName: 'gen_ai.response.time_to_first_chunk',
+    type: 'integer',
+    brief:
+      "Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
   },
   'turbo_module.arch': {
     canonicalName: 'react_native.architecture',

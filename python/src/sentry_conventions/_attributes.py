@@ -53,7 +53,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.output_tokens, gen_ai.usage.completion_tokens
+    Aliases: gen_ai.usage.output_tokens, gen_ai.usage.completion_tokens, output_tokens
     DEPRECATED: Use gen_ai.usage.output_tokens instead
     Example: 10
     """
@@ -2446,6 +2446,32 @@ class ATTRIBUTE:
     Example: true
     """
 
+    # Path: model/attributes/cache_creation_tokens.json
+    CACHE_CREATION_TOKENS = "cache_creation_tokens"
+    """The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens
+    DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead
+    Example: 20
+    """
+
+    # Path: model/attributes/cache_read_tokens.json
+    CACHE_READ_TOKENS = "cache_read_tokens"
+    """The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.input_tokens.cached, gen_ai.usage.cache_read_input_tokens
+    DEPRECATED: Use gen_ai.usage.cache_read.input_tokens instead
+    Example: 50
+    """
+
     # Path: model/attributes/channel.json
     CHANNEL = "channel"
     """The channel name that is being used.
@@ -3776,6 +3802,20 @@ class ATTRIBUTE:
     Example: "4g"
     """
 
+    # Path: model/attributes/effort.json
+    EFFORT = "effort"
+    """The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.request.reasoning.level
+    DEPRECATED: Use gen_ai.request.reasoning.level instead
+    Example: "high"
+    Example: "xhigh"
+    """
+
     # Path: model/attributes/environment.json
     ENVIRONMENT = "environment"
     """The sentry environment.
@@ -4789,6 +4829,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
+    Aliases: effort
     Example: "high"
     """
 
@@ -5126,7 +5167,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: ai.function_call, mcp.tool.name
+    Aliases: ai.function_call, mcp.tool.name, tool_name
     Example: "Flights"
     """
 
@@ -5165,7 +5206,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens
+    Aliases: gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens, cache_creation_tokens
     Example: 20
     """
 
@@ -5179,7 +5220,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write, cache_creation_tokens
     DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead - This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.
     Example: 100
     """
@@ -5192,7 +5233,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: gen_ai.usage.input_tokens.cached, gen_ai.usage.cache_read_input_tokens
+    Aliases: gen_ai.usage.input_tokens.cached, gen_ai.usage.cache_read_input_tokens, cache_read_tokens
     Example: 50
     """
 
@@ -5204,7 +5245,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.input_tokens.cached
+    Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.input_tokens.cached, cache_read_tokens
     DEPRECATED: Use gen_ai.usage.cache_read.input_tokens instead - This attribute is being deprecated in favor of gen_ai.usage.cache_read.input_tokens.
     Example: 50
     """
@@ -5217,7 +5258,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: ai.completion_tokens.used, gen_ai.usage.output_tokens
+    Aliases: ai.completion_tokens.used, gen_ai.usage.output_tokens, output_tokens
     DEPRECATED: Use gen_ai.usage.output_tokens instead
     Example: 10
     """
@@ -5242,7 +5283,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.cache_creation_input_tokens
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.cache_creation_input_tokens, cache_creation_tokens
     DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead
     Example: 100
     """
@@ -5255,7 +5296,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.cache_read_input_tokens
+    Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.cache_read_input_tokens, cache_read_tokens
     DEPRECATED: Use gen_ai.usage.cache_read.input_tokens instead
     Example: 50
     """
@@ -5268,7 +5309,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: ai.completion_tokens.used, gen_ai.usage.completion_tokens
+    Aliases: ai.completion_tokens.used, gen_ai.usage.completion_tokens, output_tokens
     Example: 130
     """
 
@@ -6340,6 +6381,18 @@ class ATTRIBUTE:
     Aliases: browser.web_vital.inp.value
     DEPRECATED: Use browser.web_vital.inp.value instead - The INP web vital is now recorded as a browser.web_vital.inp.value attribute.
     Example: 200
+    """
+
+    # Path: model/attributes/input_tokens.json
+    INPUT_TOKENS = "input_tokens"
+    """The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    DEPRECATED: Use gen_ai.usage.input_tokens instead - Claude Code reports input tokens without cached tokens. gen_ai.usage.input_tokens includes them, so the value is the sum of input_tokens, cache_read_tokens, and cache_creation_tokens.
+    Example: 100
     """
 
     # Path: model/attributes/integrity/integrity__blocked_url.json
@@ -8534,6 +8587,19 @@ class ATTRIBUTE:
     Defined in OTEL: Yes
     Visibility: public
     Example: "resource not found"
+    """
+
+    # Path: model/attributes/output_tokens.json
+    OUTPUT_TOKENS = "output_tokens"
+    """The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.usage.output_tokens, ai.completion_tokens.used, gen_ai.usage.completion_tokens
+    DEPRECATED: Use gen_ai.usage.output_tokens instead
+    Example: 130
     """
 
     # Path: model/attributes/page/page__server_rendering__age.json
@@ -11043,6 +11109,20 @@ class ATTRIBUTE:
     Example: "3"
     """
 
+    # Path: model/attributes/tool_name.json
+    TOOL_NAME = "tool_name"
+    """Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.tool.name
+    DEPRECATED: Use gen_ai.tool.name instead
+    Example: "Bash"
+    Example: "Read"
+    """
+
     # Path: model/attributes/transaction.json
     TRANSACTION = "transaction"
     """The sentry transaction (segment name).
@@ -11102,6 +11182,18 @@ class ATTRIBUTE:
     Aliases: browser.web_vital.ttfb.value
     DEPRECATED: Use browser.web_vital.ttfb.value instead - This attribute is being deprecated in favor of browser.web_vital.ttfb.value
     Example: 194
+    """
+
+    # Path: model/attributes/ttft_ms.json
+    TTFT_MS = "ttft_ms"
+    """Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    DEPRECATED: Use gen_ai.response.time_to_first_chunk instead - gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.
+    Example: 685
     """
 
     # Path: model/attributes/turbo_module/turbo_module__arch.json
@@ -12263,6 +12355,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.usage.output_tokens",
             "ai.completion_tokens.used",
             "gen_ai.usage.completion_tokens",
+            "output_tokens",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -12271,8 +12364,15 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="gen_ai.usage.output_tokens", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["gen_ai.usage.output_tokens", "gen_ai.usage.completion_tokens"],
+        aliases=[
+            "gen_ai.usage.output_tokens",
+            "gen_ai.usage.completion_tokens",
+            "output_tokens",
+        ],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added output_tokens as an alias"
+            ),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.1.0", prs=[57, 61]),
             ChangelogEntry(version="0.0.0"),
@@ -12341,6 +12441,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
+            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -16318,6 +16419,60 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.5.0"),
         ],
     ),
+    "cache_creation_tokens": AttributeMetadata(
+        brief="The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("cache_creation_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=20,
+        examples=[20],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.usage.cache_creation.input_tokens",
+            status=DeprecationStatus.TRANSFORM,
+            transformation="claude_code_token_usage_to_gen_ai_usage",
+        ),
+        aliases=[
+            "gen_ai.usage.cache_creation.input_tokens",
+            "gen_ai.usage.input_tokens.cache_write",
+            "gen_ai.usage.cache_creation_input_tokens",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_creation_tokens attribute",
+            ),
+        ],
+    ),
+    "cache_read_tokens": AttributeMetadata(
+        brief="The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("cache_read_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=50,
+        examples=[50],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.usage.cache_read.input_tokens",
+            status=DeprecationStatus.TRANSFORM,
+            transformation="claude_code_token_usage_to_gen_ai_usage",
+        ),
+        aliases=[
+            "gen_ai.usage.cache_read.input_tokens",
+            "gen_ai.usage.input_tokens.cached",
+            "gen_ai.usage.cache_read_input_tokens",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_read_tokens attribute",
+            ),
+        ],
+    ),
     "channel": AttributeMetadata(
         brief="The channel name that is being used.",
         type=AttributeType.STRING,
@@ -18460,6 +18615,29 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
         ],
     ),
+    "effort": AttributeMetadata(
+        brief="The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.STRING,
+        keys=(
+            "gen_ai.request.reasoning.level",
+            "effort",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="high",
+        examples=["high", "xhigh"],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.request.reasoning.level",
+            status=DeprecationStatus.BACKFILL,
+        ),
+        aliases=["gen_ai.request.reasoning.level"],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added effort attribute"
+            ),
+        ],
+    ),
     "environment": AttributeMetadata(
         brief="The sentry environment.",
         type=AttributeType.STRING,
@@ -20138,12 +20316,19 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "gen_ai.request.reasoning.level": AttributeMetadata(
         brief="The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.",
         type=AttributeType.STRING,
-        keys=("gen_ai.request.reasoning.level",),
+        keys=(
+            "gen_ai.request.reasoning.level",
+            "effort",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="high",
+        aliases=["effort"],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added effort as an alias"
+            ),
             ChangelogEntry(
                 version="0.17.0",
                 prs=[502],
@@ -20749,13 +20934,17 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
+            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="Flights",
-        aliases=["ai.function_call", "mcp.tool.name"],
+        aliases=["ai.function_call", "mcp.tool.name", "tool_name"],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added tool_name as an alias"
+            ),
             ChangelogEntry(version="0.1.0", prs=[57, 127]),
         ],
     ),
@@ -20819,8 +21008,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.input_tokens.cache_write",
             "gen_ai.usage.cache_creation_input_tokens",
+            "cache_creation_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_creation_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20857,8 +21052,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.input_tokens.cache_write",
+            "cache_creation_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_creation_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20881,8 +21082,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.input_tokens.cached",
             "gen_ai.usage.cache_read_input_tokens",
+            "cache_read_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_read_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20920,8 +21127,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_read.input_tokens",
             "gen_ai.usage.input_tokens.cached",
+            "cache_read_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_read_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20936,6 +21149,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.usage.output_tokens",
             "ai.completion_tokens.used",
             "gen_ai.usage.completion_tokens",
+            "output_tokens",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
@@ -20944,8 +21158,15 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="gen_ai.usage.output_tokens", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["ai.completion_tokens.used", "gen_ai.usage.output_tokens"],
+        aliases=[
+            "ai.completion_tokens.used",
+            "gen_ai.usage.output_tokens",
+            "output_tokens",
+        ],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added output_tokens as an alias"
+            ),
             ChangelogEntry(
                 version="0.9.0", prs=[397], description="Add additional_context"
             ),
@@ -21008,8 +21229,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.cache_creation_input_tokens",
+            "cache_creation_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_creation_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -21048,8 +21275,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_read.input_tokens",
             "gen_ai.usage.cache_read_input_tokens",
+            "cache_read_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_read_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -21078,13 +21311,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.usage.output_tokens",
             "ai.completion_tokens.used",
             "gen_ai.usage.completion_tokens",
+            "output_tokens",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example=130,
-        aliases=["ai.completion_tokens.used", "gen_ai.usage.completion_tokens"],
+        aliases=[
+            "ai.completion_tokens.used",
+            "gen_ai.usage.completion_tokens",
+            "output_tokens",
+        ],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added output_tokens as an alias"
+            ),
             ChangelogEntry(
                 version="0.11.0",
                 prs=[418],
@@ -22912,6 +23153,27 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
         ],
     ),
+    "input_tokens": AttributeMetadata(
+        brief="The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+        type=AttributeType.INTEGER,
+        keys=("input_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=100,
+        examples=[100],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.usage.input_tokens",
+            reason="Claude Code reports input tokens without cached tokens. gen_ai.usage.input_tokens includes them, so the value is the sum of input_tokens, cache_read_tokens, and cache_creation_tokens.",
+            status=DeprecationStatus.TRANSFORM,
+            transformation="claude_code_token_usage_to_gen_ai_usage",
+        ),
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added input_tokens attribute"
+            ),
+        ],
+    ),
     "integrity.blocked_url": AttributeMetadata(
         brief="The URL of the resource blocked by the integrity policy.",
         type=AttributeType.STRING,
@@ -23982,6 +24244,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
+            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -26759,6 +27022,34 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(version="0.1.0", prs=[127]),
             ChangelogEntry(version="0.0.0"),
+        ],
+    ),
+    "output_tokens": AttributeMetadata(
+        brief="The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=(
+            "gen_ai.usage.output_tokens",
+            "ai.completion_tokens.used",
+            "gen_ai.usage.completion_tokens",
+            "output_tokens",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=130,
+        examples=[130],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.usage.output_tokens", status=DeprecationStatus.BACKFILL
+        ),
+        aliases=[
+            "gen_ai.usage.output_tokens",
+            "ai.completion_tokens.used",
+            "gen_ai.usage.completion_tokens",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added output_tokens attribute"
+            ),
         ],
     ),
     "page.server_rendering.age": AttributeMetadata(
@@ -30754,6 +31045,30 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "Extract only the numeric version from the negotiated SSL/TLS version string. For example, TLSv1.3 becomes 1.3 and SSLv3 becomes 3. Do not include the protocol name or the v prefix."
         ],
     ),
+    "tool_name": AttributeMetadata(
+        brief="Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
+        type=AttributeType.STRING,
+        keys=(
+            "gen_ai.tool.name",
+            "ai.function_call",
+            "mcp.tool.name",
+            "tool_name",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="Bash",
+        examples=["Bash", "Read"],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.tool.name", status=DeprecationStatus.BACKFILL
+        ),
+        aliases=["gen_ai.tool.name"],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added tool_name attribute"
+            ),
+        ],
+    ),
     "transaction": AttributeMetadata(
         brief="The sentry transaction (segment name).",
         type=AttributeType.STRING,
@@ -30857,6 +31172,27 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["browser.web_vital.ttfb.value"],
         changelog=[
             ChangelogEntry(version="0.5.0", prs=[235]),
+        ],
+    ),
+    "ttft_ms": AttributeMetadata(
+        brief="Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("ttft_ms",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=685,
+        examples=[685],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.response.time_to_first_chunk",
+            reason="gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.",
+            status=DeprecationStatus.TRANSFORM,
+            transformation="ttft_ms_to_gen_ai_response_time_to_first_chunk",
+        ),
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added ttft_ms attribute"
+            ),
         ],
     ),
     "turbo_module.arch": AttributeMetadata(

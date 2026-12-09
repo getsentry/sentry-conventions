@@ -1,0 +1,28 @@
+{
+  "key": "cache_creation_tokens",
+  "brief": "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "transform",
+    "replacement": "gen_ai.usage.cache_creation.input_tokens",
+    "transformation": "claude_code_token_usage_to_gen_ai_usage"
+  },
+  "visibility": "public",
+  "examples": [20],
+  "alias": [
+    "gen_ai.usage.cache_creation.input_tokens",
+    "gen_ai.usage.input_tokens.cache_write",
+    "gen_ai.usage.cache_creation_input_tokens"
+  ],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added cache_creation_tokens attribute"
+    }
+  ]
+}

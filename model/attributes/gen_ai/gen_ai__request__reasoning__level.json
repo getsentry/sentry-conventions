@@ -10,9 +10,15 @@
   "example": "high",
   "changelog": [
     {
+      "version": "next",
+      "prs": [854],
+      "description": "Added effort as an alias"
+    },
+    {
       "version": "0.17.0",
       "prs": [502],
       "description": "Added gen_ai.request.reasoning.level attribute"
     }
-  ]
+  ],
+  "alias": ["effort"]
 }

@@ -1,0 +1,24 @@
+{
+  "key": "input_tokens",
+  "brief": "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "transform",
+    "replacement": "gen_ai.usage.input_tokens",
+    "transformation": "claude_code_token_usage_to_gen_ai_usage",
+    "reason": "Claude Code reports input tokens without cached tokens. gen_ai.usage.input_tokens includes them, so the value is the sum of input_tokens, cache_read_tokens, and cache_creation_tokens."
+  },
+  "visibility": "public",
+  "examples": [100],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added input_tokens attribute"
+    }
+  ]
+}

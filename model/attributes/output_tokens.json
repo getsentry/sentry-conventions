@@ -1,0 +1,23 @@
+{
+  "key": "output_tokens",
+  "brief": "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "backfill",
+    "replacement": "gen_ai.usage.output_tokens"
+  },
+  "visibility": "public",
+  "examples": [130],
+  "alias": ["gen_ai.usage.output_tokens", "ai.completion_tokens.used", "gen_ai.usage.completion_tokens"],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added output_tokens attribute"
+    }
+  ]
+}

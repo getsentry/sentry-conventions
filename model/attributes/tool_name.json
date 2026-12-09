@@ -1,0 +1,23 @@
+{
+  "key": "tool_name",
+  "brief": "Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "backfill",
+    "replacement": "gen_ai.tool.name"
+  },
+  "visibility": "public",
+  "examples": ["Bash", "Read"],
+  "alias": ["gen_ai.tool.name"],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added tool_name attribute"
+    }
+  ]
+}

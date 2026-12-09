@@ -1,0 +1,24 @@
+{
+  "key": "ttft_ms",
+  "brief": "Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "transform",
+    "replacement": "gen_ai.response.time_to_first_chunk",
+    "transformation": "ttft_ms_to_gen_ai_response_time_to_first_chunk",
+    "reason": "gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000."
+  },
+  "visibility": "public",
+  "examples": [685],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added ttft_ms attribute"
+    }
+  ]
+}

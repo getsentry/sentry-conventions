@@ -1,0 +1,23 @@
+{
+  "key": "effort",
+  "brief": "The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "deprecation": {
+    "_status": "backfill",
+    "replacement": "gen_ai.request.reasoning.level"
+  },
+  "visibility": "public",
+  "examples": ["high", "xhigh"],
+  "alias": ["gen_ai.request.reasoning.level"],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added effort attribute"
+    }
+  ]
+}
