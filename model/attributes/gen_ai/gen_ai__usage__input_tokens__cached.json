@@ -11,18 +11,13 @@
   },
   "is_in_otel": false,
   "example": 50,
-  "alias": ["gen_ai.usage.cache_read.input_tokens", "gen_ai.usage.cache_read_input_tokens", "cache_read_tokens"],
+  "alias": ["gen_ai.usage.cache_read.input_tokens", "gen_ai.usage.cache_read_input_tokens"],
   "deprecation": {
     "_status": "backfill",
     "replacement": "gen_ai.usage.cache_read.input_tokens"
   },
   "visibility": "public",
   "changelog": [
-    {
-      "version": "next",
-      "prs": [854],
-      "description": "Added cache_read_tokens as an alias"
-    },
     {
       "version": "0.24.0",
       "prs": [582],

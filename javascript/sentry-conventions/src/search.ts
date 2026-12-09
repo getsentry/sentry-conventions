@@ -1180,15 +1180,11 @@ export const SEARCH_CACHE__WRITE = 'cache.write';
 
 /**
  * Search name for {@link attributes.CACHE_CREATION_TOKENS}. `cache_creation_tokens`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__USAGE__CACHE_CREATION__INPUT_TOKENS} (`gen_ai.usage.cache_creation.input_tokens`) instead
  */
 export const SEARCH_CACHE_CREATION_TOKENS = 'cache_creation_tokens';
 
 /**
  * Search name for {@link attributes.CACHE_READ_TOKENS}. `cache_read_tokens`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__USAGE__CACHE_READ__INPUT_TOKENS} (`gen_ai.usage.cache_read.input_tokens`) instead
  */
 export const SEARCH_CACHE_READ_TOKENS = 'cache_read_tokens';
 
@@ -2982,8 +2978,6 @@ export const SEARCH_INP = 'inp';
 
 /**
  * Search name for {@link attributes.INPUT_TOKENS}. `input_tokens`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__USAGE__INPUT_TOKENS} (`gen_ai.usage.input_tokens`) instead
  */
 export const SEARCH_INPUT_TOKENS = 'input_tokens';
 
@@ -4085,8 +4079,6 @@ export const SEARCH_OTEL__STATUS_DESCRIPTION = 'otel.status_description';
 
 /**
  * Search name for {@link attributes.OUTPUT_TOKENS}. `output_tokens`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__USAGE__OUTPUT_TOKENS} (`gen_ai.usage.output_tokens`) instead
  */
 export const SEARCH_OUTPUT_TOKENS = 'output_tokens';
 
@@ -6960,12 +6952,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used to respond to the message.',
-    deprecationChain: [
-      'gen_ai.usage.output_tokens',
-      'ai.completion_tokens.used',
-      'gen_ai.usage.completion_tokens',
-      'output_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
   },
   'ai.documents': {
     canonicalName: 'ai.documents',
@@ -7104,12 +7091,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used to process just the prompt.',
-    deprecationChain: [
-      'gen_ai.usage.input_tokens',
-      'ai.prompt_tokens.used',
-      'gen_ai.usage.prompt_tokens',
-      'input_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
   },
   'ai.raw_prompting': {
     canonicalName: 'ai.raw_prompting',
@@ -8295,28 +8277,18 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['cache.write'],
   },
   cache_creation_tokens: {
-    canonicalName: 'gen_ai.usage.cache_creation.input_tokens',
+    canonicalName: 'cache_creation_tokens',
     type: 'integer',
     brief:
       "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    deprecationChain: [
-      'gen_ai.usage.cache_creation.input_tokens',
-      'gen_ai.usage.cache_creation_input_tokens',
-      'gen_ai.usage.input_tokens.cache_write',
-      'cache_creation_tokens',
-    ],
+    deprecationChain: ['cache_creation_tokens'],
   },
   cache_read_tokens: {
-    canonicalName: 'gen_ai.usage.cache_read.input_tokens',
+    canonicalName: 'cache_read_tokens',
     type: 'integer',
     brief:
       "The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    deprecationChain: [
-      'gen_ai.usage.cache_read.input_tokens',
-      'gen_ai.usage.cache_read_input_tokens',
-      'gen_ai.usage.input_tokens.cached',
-      'cache_read_tokens',
-    ],
+    deprecationChain: ['cache_read_tokens'],
   },
   channel: {
     canonicalName: 'channel',
@@ -9805,7 +9777,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
-      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.cache_creation_input_tokens': {
@@ -9816,7 +9787,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
-      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.cache_read.input_tokens': {
@@ -9827,7 +9797,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
-      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.cache_read_input_tokens': {
@@ -9838,30 +9807,19 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
-      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.completion_tokens': {
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used in the GenAI response (completion).',
-    deprecationChain: [
-      'gen_ai.usage.output_tokens',
-      'ai.completion_tokens.used',
-      'gen_ai.usage.completion_tokens',
-      'output_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
   },
   'gen_ai.usage.input_tokens': {
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used to process the AI input (prompt) including cached input tokens.',
-    deprecationChain: [
-      'gen_ai.usage.input_tokens',
-      'ai.prompt_tokens.used',
-      'gen_ai.usage.prompt_tokens',
-      'input_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
   },
   'gen_ai.usage.input_tokens.cache_write': {
     canonicalName: 'gen_ai.usage.cache_creation.input_tokens',
@@ -9871,7 +9829,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
-      'cache_creation_tokens',
     ],
   },
   'gen_ai.usage.input_tokens.cached': {
@@ -9882,19 +9839,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.usage.cache_read.input_tokens',
       'gen_ai.usage.cache_read_input_tokens',
       'gen_ai.usage.input_tokens.cached',
-      'cache_read_tokens',
     ],
   },
   'gen_ai.usage.output_tokens': {
     canonicalName: 'gen_ai.usage.output_tokens',
     type: 'integer',
     brief: 'The number of tokens used for creating the AI output (including reasoning tokens).',
-    deprecationChain: [
-      'gen_ai.usage.output_tokens',
-      'ai.completion_tokens.used',
-      'gen_ai.usage.completion_tokens',
-      'output_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.output_tokens', 'ai.completion_tokens.used', 'gen_ai.usage.completion_tokens'],
   },
   'gen_ai.usage.output_tokens.reasoning': {
     canonicalName: 'gen_ai.usage.reasoning.output_tokens',
@@ -9906,12 +9857,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.usage.input_tokens',
     type: 'integer',
     brief: 'The number of tokens used in the GenAI input (prompt).',
-    deprecationChain: [
-      'gen_ai.usage.input_tokens',
-      'ai.prompt_tokens.used',
-      'gen_ai.usage.prompt_tokens',
-      'input_tokens',
-    ],
+    deprecationChain: ['gen_ai.usage.input_tokens', 'ai.prompt_tokens.used', 'gen_ai.usage.prompt_tokens'],
   },
   'gen_ai.usage.reasoning.output_tokens': {
     canonicalName: 'gen_ai.usage.reasoning.output_tokens',
@@ -10502,16 +10448,11 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['browser.web_vital.inp.value', 'inp'],
   },
   input_tokens: {
-    canonicalName: 'gen_ai.usage.input_tokens',
+    canonicalName: 'input_tokens',
     type: 'integer',
     brief:
       "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
-    deprecationChain: [
-      'gen_ai.usage.input_tokens',
-      'ai.prompt_tokens.used',
-      'gen_ai.usage.prompt_tokens',
-      'input_tokens',
-    ],
+    deprecationChain: ['input_tokens'],
   },
   'integrity.blocked_url': {
     canonicalName: 'integrity.blocked_url',
@@ -11742,15 +11683,10 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['otel.status_description'],
   },
   output_tokens: {
-    canonicalName: 'gen_ai.usage.output_tokens',
+    canonicalName: 'output_tokens',
     type: 'integer',
     brief: "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    deprecationChain: [
-      'gen_ai.usage.output_tokens',
-      'ai.completion_tokens.used',
-      'gen_ai.usage.completion_tokens',
-      'output_tokens',
-    ],
+    deprecationChain: ['output_tokens'],
   },
   'page.server_rendering.age': {
     canonicalName: 'page.server_rendering.age',

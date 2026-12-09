@@ -11,14 +11,9 @@
     "This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans.",
     "This count includes reasoning tokens. gen_ai.usage.reasoning.output_tokens is a subset of this value, not an independent count — do not sum them together."
   ],
-  "alias": ["ai.completion_tokens.used", "gen_ai.usage.completion_tokens", "output_tokens"],
+  "alias": ["ai.completion_tokens.used", "gen_ai.usage.completion_tokens"],
   "visibility": "public",
   "changelog": [
-    {
-      "version": "next",
-      "prs": [854],
-      "description": "Added output_tokens as an alias"
-    },
     {
       "version": "0.11.0",
       "prs": [418],

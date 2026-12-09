@@ -10,18 +10,9 @@
   },
   "is_in_otel": true,
   "example": 20,
-  "alias": [
-    "gen_ai.usage.input_tokens.cache_write",
-    "gen_ai.usage.cache_creation_input_tokens",
-    "cache_creation_tokens"
-  ],
+  "alias": ["gen_ai.usage.input_tokens.cache_write", "gen_ai.usage.cache_creation_input_tokens"],
   "visibility": "public",
   "changelog": [
-    {
-      "version": "next",
-      "prs": [854],
-      "description": "Added cache_creation_tokens as an alias"
-    },
     {
       "version": "0.24.0",
       "prs": [582],
