@@ -3802,20 +3802,6 @@ class ATTRIBUTE:
     Example: "4g"
     """
 
-    # Path: model/attributes/effort.json
-    EFFORT = "effort"
-    """The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
-
-    Type: str
-    Apply Scrubbing: manual
-    Defined in OTEL: No
-    Visibility: public
-    Aliases: gen_ai.request.reasoning.level
-    DEPRECATED: Use gen_ai.request.reasoning.level instead
-    Example: "high"
-    Example: "xhigh"
-    """
-
     # Path: model/attributes/environment.json
     ENVIRONMENT = "environment"
     """The sentry environment.
@@ -4829,7 +4815,6 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: effort
     Example: "high"
     """
 
@@ -5167,7 +5152,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: ai.function_call, mcp.tool.name, tool_name
+    Aliases: ai.function_call, mcp.tool.name
     Example: "Flights"
     """
 
@@ -11109,20 +11094,6 @@ class ATTRIBUTE:
     Example: "3"
     """
 
-    # Path: model/attributes/tool_name.json
-    TOOL_NAME = "tool_name"
-    """Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.
-
-    Type: str
-    Apply Scrubbing: manual
-    Defined in OTEL: No
-    Visibility: public
-    Aliases: gen_ai.tool.name
-    DEPRECATED: Use gen_ai.tool.name instead
-    Example: "Bash"
-    Example: "Read"
-    """
-
     # Path: model/attributes/transaction.json
     TRANSACTION = "transaction"
     """The sentry transaction (segment name).
@@ -11182,18 +11153,6 @@ class ATTRIBUTE:
     Aliases: browser.web_vital.ttfb.value
     DEPRECATED: Use browser.web_vital.ttfb.value instead - This attribute is being deprecated in favor of browser.web_vital.ttfb.value
     Example: 194
-    """
-
-    # Path: model/attributes/ttft_ms.json
-    TTFT_MS = "ttft_ms"
-    """Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
-
-    Type: int
-    Apply Scrubbing: manual
-    Defined in OTEL: No
-    Visibility: public
-    DEPRECATED: Use gen_ai.response.time_to_first_chunk instead - gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.
-    Example: 685
     """
 
     # Path: model/attributes/turbo_module/turbo_module__arch.json
@@ -12441,7 +12400,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
-            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -18615,29 +18573,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
         ],
     ),
-    "effort": AttributeMetadata(
-        brief="The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-        type=AttributeType.STRING,
-        keys=(
-            "gen_ai.request.reasoning.level",
-            "effort",
-        ),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
-        is_in_otel=False,
-        visibility=Visibility.PUBLIC,
-        example="high",
-        examples=["high", "xhigh"],
-        deprecation=DeprecationInfo(
-            replacement="gen_ai.request.reasoning.level",
-            status=DeprecationStatus.BACKFILL,
-        ),
-        aliases=["gen_ai.request.reasoning.level"],
-        changelog=[
-            ChangelogEntry(
-                version="next", prs=[854], description="Added effort attribute"
-            ),
-        ],
-    ),
     "environment": AttributeMetadata(
         brief="The sentry environment.",
         type=AttributeType.STRING,
@@ -20316,19 +20251,12 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "gen_ai.request.reasoning.level": AttributeMetadata(
         brief="The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.",
         type=AttributeType.STRING,
-        keys=(
-            "gen_ai.request.reasoning.level",
-            "effort",
-        ),
+        keys=("gen_ai.request.reasoning.level",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="high",
-        aliases=["effort"],
         changelog=[
-            ChangelogEntry(
-                version="next", prs=[854], description="Added effort as an alias"
-            ),
             ChangelogEntry(
                 version="0.17.0",
                 prs=[502],
@@ -20934,17 +20862,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
-            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="Flights",
-        aliases=["ai.function_call", "mcp.tool.name", "tool_name"],
+        aliases=["ai.function_call", "mcp.tool.name"],
         changelog=[
-            ChangelogEntry(
-                version="next", prs=[854], description="Added tool_name as an alias"
-            ),
             ChangelogEntry(version="0.1.0", prs=[57, 127]),
         ],
     ),
@@ -24244,7 +24168,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "gen_ai.tool.name",
             "ai.function_call",
             "mcp.tool.name",
-            "tool_name",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -31045,30 +30968,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "Extract only the numeric version from the negotiated SSL/TLS version string. For example, TLSv1.3 becomes 1.3 and SSLv3 becomes 3. Do not include the protocol name or the v prefix."
         ],
     ),
-    "tool_name": AttributeMetadata(
-        brief="Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
-        type=AttributeType.STRING,
-        keys=(
-            "gen_ai.tool.name",
-            "ai.function_call",
-            "mcp.tool.name",
-            "tool_name",
-        ),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
-        is_in_otel=False,
-        visibility=Visibility.PUBLIC,
-        example="Bash",
-        examples=["Bash", "Read"],
-        deprecation=DeprecationInfo(
-            replacement="gen_ai.tool.name", status=DeprecationStatus.BACKFILL
-        ),
-        aliases=["gen_ai.tool.name"],
-        changelog=[
-            ChangelogEntry(
-                version="next", prs=[854], description="Added tool_name attribute"
-            ),
-        ],
-    ),
     "transaction": AttributeMetadata(
         brief="The sentry transaction (segment name).",
         type=AttributeType.STRING,
@@ -31172,27 +31071,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["browser.web_vital.ttfb.value"],
         changelog=[
             ChangelogEntry(version="0.5.0", prs=[235]),
-        ],
-    ),
-    "ttft_ms": AttributeMetadata(
-        brief="Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-        type=AttributeType.INTEGER,
-        keys=("ttft_ms",),
-        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
-        is_in_otel=False,
-        visibility=Visibility.PUBLIC,
-        example=685,
-        examples=[685],
-        deprecation=DeprecationInfo(
-            replacement="gen_ai.response.time_to_first_chunk",
-            reason="gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.",
-            status=DeprecationStatus.TRANSFORM,
-            transformation="ttft_ms_to_gen_ai_response_time_to_first_chunk",
-        ),
-        changelog=[
-            ChangelogEntry(
-                version="next", prs=[854], description="Added ttft_ms attribute"
-            ),
         ],
     ),
     "turbo_module.arch": AttributeMetadata(

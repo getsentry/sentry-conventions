@@ -7146,31 +7146,6 @@ export const EFFECTIVECONNECTIONTYPE = 'effectiveConnectionType';
  */
 export type EFFECTIVECONNECTIONTYPE_TYPE = string;
 
-// Path: model/attributes/effort.json
-
-/**
- * The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `effort`
- *
- * Attribute Value Type: `string` {@link EFFORT_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * Aliases: {@link GEN_AI_REQUEST_REASONING_LEVEL} `gen_ai.request.reasoning.level`
- *
- * @deprecated Use {@link GEN_AI_REQUEST_REASONING_LEVEL} (gen_ai.request.reasoning.level) instead
- * @example "high"
- * @example "xhigh"
- */
-export const EFFORT = 'effort';
-
-/**
- * Type for {@link EFFORT} effort
- */
-export type EFFORT_TYPE = string;
-
 // Path: model/attributes/environment.json
 
 /**
@@ -9069,8 +9044,6 @@ export type GEN_AI_REQUEST_PRESENCE_PENALTY_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link EFFORT} `effort`
- *
  * @example "high"
  */
 export const GEN_AI_REQUEST_REASONING_LEVEL = 'gen_ai.request.reasoning.level';
@@ -9706,7 +9679,7 @@ export type GEN_AI_TOOL_MESSAGE_TYPE = string;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link AI_FUNCTION_CALL} `ai.function_call`, {@link MCP_TOOL_NAME} `mcp.tool.name`, {@link TOOL_NAME} `tool_name`
+ * Aliases: {@link AI_FUNCTION_CALL} `ai.function_call`, {@link MCP_TOOL_NAME} `mcp.tool.name`
  *
  * @example "Flights"
  */
@@ -20786,31 +20759,6 @@ export const TLS_PROTOCOL_VERSION = 'tls.protocol.version';
  */
 export type TLS_PROTOCOL_VERSION_TYPE = string;
 
-// Path: model/attributes/tool_name.json
-
-/**
- * Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans. `tool_name`
- *
- * Attribute Value Type: `string` {@link TOOL_NAME_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * Aliases: {@link GEN_AI_TOOL_NAME} `gen_ai.tool.name`
- *
- * @deprecated Use {@link GEN_AI_TOOL_NAME} (gen_ai.tool.name) instead
- * @example "Bash"
- * @example "Read"
- */
-export const TOOL_NAME = 'tool_name';
-
-/**
- * Type for {@link TOOL_NAME} tool_name
- */
-export type TOOL_NAME_TYPE = string;
-
 // Path: model/attributes/transaction.json
 
 /**
@@ -20924,28 +20872,6 @@ export const TTFB_REQUESTTIME = 'ttfb.requestTime';
  * Type for {@link TTFB_REQUESTTIME} ttfb.requestTime
  */
 export type TTFB_REQUESTTIME_TYPE = number;
-
-// Path: model/attributes/ttft_ms.json
-
-/**
- * Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `ttft_ms`
- *
- * Attribute Value Type: `number` {@link TTFT_MS_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @deprecated Use {@link GEN_AI_RESPONSE_TIME_TO_FIRST_CHUNK} (gen_ai.response.time_to_first_chunk) instead - gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.
- * @example 685
- */
-export const TTFT_MS = 'ttft_ms';
-
-/**
- * Type for {@link TTFT_MS} ttft_ms
- */
-export type TTFT_MS_TYPE = number;
 
 // Path: model/attributes/turbo_modules/turbo_modules__total_call_count.json
 
@@ -23434,7 +23360,6 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'django.function_name': 'string',
   'django.middleware_name': 'string',
   effectiveConnectionType: 'string',
-  effort: 'string',
   environment: 'string',
   'error.type': 'string',
   'event.id': 'integer',
@@ -24034,13 +23959,11 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   time_to_initial_display: 'double',
   'tls.protocol.name': 'string',
   'tls.protocol.version': 'string',
-  tool_name: 'string',
   transaction: 'string',
   'trpc.procedure_path': 'string',
   'trpc.procedure_type': 'string',
   ttfb: 'double',
   'ttfb.requestTime': 'double',
-  ttft_ms: 'integer',
   'turbo_modules.total_call_count': 'integer',
   'turbo_modules.total_duration_ms': 'double',
   'turbo_modules.total_error_count': 'integer',
@@ -24453,7 +24376,6 @@ export type AttributeName =
   | typeof DJANGO_FUNCTION_NAME
   | typeof DJANGO_MIDDLEWARE_NAME
   | typeof EFFECTIVECONNECTIONTYPE
-  | typeof EFFORT
   | typeof ENVIRONMENT
   | typeof ERROR_TYPE
   | typeof EVENT_ID
@@ -25053,13 +24975,11 @@ export type AttributeName =
   | typeof TIME_TO_INITIAL_DISPLAY
   | typeof TLS_PROTOCOL_NAME
   | typeof TLS_PROTOCOL_VERSION
-  | typeof TOOL_NAME
   | typeof TRANSACTION
   | typeof TRPC_PROCEDURE_PATH
   | typeof TRPC_PROCEDURE_TYPE
   | typeof TTFB
   | typeof TTFB_REQUESTTIME
-  | typeof TTFT_MS
   | typeof TURBO_MODULES_TOTAL_CALL_COUNT
   | typeof TURBO_MODULES_TOTAL_DURATION_MS
   | typeof TURBO_MODULES_TOTAL_ERROR_COUNT
@@ -25278,7 +25198,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     brief:
       'For an AI model call, the function that was called. This is deprecated for OpenAI, and replaced by tool_calls',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -30346,25 +30266,6 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       },
     ],
   },
-  effort: {
-    brief:
-      "The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    type: 'string',
-    keys: ['gen_ai.request.reasoning.level', 'effort'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'high',
-    examples: ['high', 'xhigh'],
-    deprecation: {
-      replacement: 'gen_ai.request.reasoning.level',
-      status: 'backfill',
-    },
-    aliases: ['gen_ai.request.reasoning.level'],
-    changelog: [{ version: 'next', prs: [854], description: 'Added effort attribute' }],
-  },
   environment: {
     brief: 'The sentry environment.',
     type: 'string',
@@ -31825,18 +31726,14 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.request.reasoning.level': {
     brief: 'The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.',
     type: 'string',
-    keys: ['gen_ai.request.reasoning.level', 'effort'],
+    keys: ['gen_ai.request.reasoning.level'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'high',
-    aliases: ['effort'],
-    changelog: [
-      { version: 'next', prs: [854], description: 'Added effort as an alias' },
-      { version: '0.17.0', prs: [502], description: 'Added gen_ai.request.reasoning.level attribute' },
-    ],
+    changelog: [{ version: '0.17.0', prs: [502], description: 'Added gen_ai.request.reasoning.level attribute' }],
   },
   'gen_ai.request.schema': {
     brief: 'The stringified JSON schema the model output must conform to.',
@@ -32375,18 +32272,15 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.tool.name': {
     brief: 'Name of the tool utilized by the agent.',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'Flights',
-    aliases: ['ai.function_call', 'mcp.tool.name', 'tool_name'],
-    changelog: [
-      { version: 'next', prs: [854], description: 'Added tool_name as an alias' },
-      { version: '0.1.0', prs: [57, 127] },
-    ],
+    aliases: ['ai.function_call', 'mcp.tool.name'],
+    changelog: [{ version: '0.1.0', prs: [57, 127] }],
   },
   'gen_ai.tool.output': {
     brief: 'The output of the tool being used. It has to be a stringified version of the output of the tool.',
@@ -35225,7 +35119,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'mcp.tool.name': {
     brief: 'Name of the MCP tool being called.',
     type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -41142,24 +41036,6 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       'Extract only the numeric version from the negotiated SSL/TLS version string. For example, TLSv1.3 becomes 1.3 and SSLv3 becomes 3. Do not include the protocol name or the v prefix.',
     ],
   },
-  tool_name: {
-    brief: "Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
-    type: 'string',
-    keys: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'Bash',
-    examples: ['Bash', 'Read'],
-    deprecation: {
-      replacement: 'gen_ai.tool.name',
-      status: 'backfill',
-    },
-    aliases: ['gen_ai.tool.name'],
-    changelog: [{ version: 'next', prs: [854], description: 'Added tool_name attribute' }],
-  },
   transaction: {
     brief: 'The sentry transaction (segment name).',
     type: 'string',
@@ -41246,26 +41122,6 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['browser.web_vital.ttfb.request_time'],
     changelog: [{ version: '0.5.0', prs: [235] }],
-  },
-  ttft_ms: {
-    brief:
-      "Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    type: 'integer',
-    keys: ['ttft_ms'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 685,
-    examples: [685],
-    deprecation: {
-      replacement: 'gen_ai.response.time_to_first_chunk',
-      reason: 'gen_ai.response.time_to_first_chunk is in seconds, so the value is divided by 1000.',
-      status: 'transform',
-      transformation: 'ttft_ms_to_gen_ai_response_time_to_first_chunk',
-    },
-    changelog: [{ version: 'next', prs: [854], description: 'Added ttft_ms attribute' }],
   },
   'turbo_modules.total_call_count': {
     brief: 'The number of native module calls in the flushed call aggregate. Only applies to React Native.',
@@ -43021,7 +42877,6 @@ export type Attributes = {
   [DJANGO_FUNCTION_NAME]?: DJANGO_FUNCTION_NAME_TYPE;
   [DJANGO_MIDDLEWARE_NAME]?: DJANGO_MIDDLEWARE_NAME_TYPE;
   [EFFECTIVECONNECTIONTYPE]?: EFFECTIVECONNECTIONTYPE_TYPE;
-  [EFFORT]?: EFFORT_TYPE;
   [ENVIRONMENT]?: ENVIRONMENT_TYPE;
   [ERROR_TYPE]?: ERROR_TYPE_TYPE;
   [EVENT_ID]?: EVENT_ID_TYPE;
@@ -43621,13 +43476,11 @@ export type Attributes = {
   [TIME_TO_INITIAL_DISPLAY]?: TIME_TO_INITIAL_DISPLAY_TYPE;
   [TLS_PROTOCOL_NAME]?: TLS_PROTOCOL_NAME_TYPE;
   [TLS_PROTOCOL_VERSION]?: TLS_PROTOCOL_VERSION_TYPE;
-  [TOOL_NAME]?: TOOL_NAME_TYPE;
   [TRANSACTION]?: TRANSACTION_TYPE;
   [TRPC_PROCEDURE_PATH]?: TRPC_PROCEDURE_PATH_TYPE;
   [TRPC_PROCEDURE_TYPE]?: TRPC_PROCEDURE_TYPE_TYPE;
   [TTFB]?: TTFB_TYPE;
   [TTFB_REQUESTTIME]?: TTFB_REQUESTTIME_TYPE;
-  [TTFT_MS]?: TTFT_MS_TYPE;
   [TURBO_MODULES_TOTAL_CALL_COUNT]?: TURBO_MODULES_TOTAL_CALL_COUNT_TYPE;
   [TURBO_MODULES_TOTAL_DURATION_MS]?: TURBO_MODULES_TOTAL_DURATION_MS_TYPE;
   [TURBO_MODULES_TOTAL_ERROR_COUNT]?: TURBO_MODULES_TOTAL_ERROR_COUNT_TYPE;

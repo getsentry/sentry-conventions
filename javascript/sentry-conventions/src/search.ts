@@ -1806,13 +1806,6 @@ export const SEARCH_DJANGO__MIDDLEWARE_NAME = 'django.middleware_name';
 export const SEARCH_EFFECTIVECONNECTIONTYPE = 'effectiveConnectionType';
 
 /**
- * Search name for {@link attributes.EFFORT}. `effort`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__REQUEST__REASONING__LEVEL} (`gen_ai.request.reasoning.level`) instead
- */
-export const SEARCH_EFFORT = 'effort';
-
-/**
  * Search name for {@link attributes.SENTRY_ENVIRONMENT}. `environment`
  */
 export const SEARCH_ENVIRONMENT = 'environment';
@@ -5349,13 +5342,6 @@ export const SEARCH_TLS__PROTOCOL__NAME = 'tls.protocol.name';
 export const SEARCH_TLS__PROTOCOL__VERSION = 'tls.protocol.version';
 
 /**
- * Search name for {@link attributes.TOOL_NAME}. `tool_name`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__TOOL__NAME} (`gen_ai.tool.name`) instead
- */
-export const SEARCH_TOOL_NAME = 'tool_name';
-
-/**
  * Search name for {@link attributes.SENTRY_TRACE_STATUS}. `trace.status`
  */
 export const SEARCH_TRACE__STATUS = 'trace.status';
@@ -5398,13 +5384,6 @@ export const SEARCH_TTFB = 'ttfb';
  * @deprecated Use {@link SEARCH_BROWSER__WEB_VITAL__TTFB__REQUEST_TIME} (`browser.web_vital.ttfb.request_time`) instead
  */
 export const SEARCH_TTFB__REQUESTTIME = 'ttfb.requestTime';
-
-/**
- * Search name for {@link attributes.TTFT_MS}. `ttft_ms`
- *
- * @deprecated Use {@link SEARCH_GEN_AI__RESPONSE__TIME_TO_FIRST_CHUNK} (`gen_ai.response.time_to_first_chunk`) instead
- */
-export const SEARCH_TTFT_MS = 'ttft_ms';
 
 /**
  * Search name for {@link attributes.TURBO_MODULE_ARCH}. `turbo_module.arch`
@@ -6232,7 +6211,6 @@ export type AttributeSearchName =
   | typeof SEARCH_DJANGO__FUNCTION_NAME
   | typeof SEARCH_DJANGO__MIDDLEWARE_NAME
   | typeof SEARCH_EFFECTIVECONNECTIONTYPE
-  | typeof SEARCH_EFFORT
   | typeof SEARCH_ENVIRONMENT
   | typeof SEARCH_ERROR__TYPE
   | typeof SEARCH_EVENT__ID
@@ -6852,7 +6830,6 @@ export type AttributeSearchName =
   | typeof SEARCH_TIME_TO_INITIAL_DISPLAY
   | typeof SEARCH_TLS__PROTOCOL__NAME
   | typeof SEARCH_TLS__PROTOCOL__VERSION
-  | typeof SEARCH_TOOL_NAME
   | typeof SEARCH_TRACE__STATUS
   | typeof SEARCH_TRACE_LIFECYCLE
   | typeof SEARCH_TRANSACTION
@@ -6861,7 +6838,6 @@ export type AttributeSearchName =
   | typeof SEARCH_TRPC__PROCEDURE_TYPE
   | typeof SEARCH_TTFB
   | typeof SEARCH_TTFB__REQUESTTIME
-  | typeof SEARCH_TTFT_MS
   | typeof SEARCH_TURBO_MODULE__ARCH
   | typeof SEARCH_TURBO_MODULE__METHOD
   | typeof SEARCH_TURBO_MODULE__NAME
@@ -7016,7 +6992,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief:
       'For an AI model call, the function that was called. This is deprecated for OpenAI, and replaced by tool_calls',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
   },
   'ai.generation_id': {
     canonicalName: 'gen_ai.response.id',
@@ -9048,13 +9024,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'Specifies the estimated effective type of the current connection (e.g. slow-2g, 2g, 3g, 4g).',
     deprecationChain: ['network.connection.effective_type', 'effectiveConnectionType'],
   },
-  effort: {
-    canonicalName: 'gen_ai.request.reasoning.level',
-    type: 'string',
-    brief:
-      "The effort level applied to the request, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    deprecationChain: ['gen_ai.request.reasoning.level', 'effort'],
-  },
   environment: {
     canonicalName: 'sentry.environment',
     type: 'string',
@@ -9599,7 +9568,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.request.reasoning.level',
     type: 'string',
     brief: 'The reasoning or thinking effort level requested for a GenAI model. Supported values vary by provider.',
-    deprecationChain: ['gen_ai.request.reasoning.level', 'effort'],
+    deprecationChain: ['gen_ai.request.reasoning.level'],
   },
   'gen_ai.request.schema': {
     canonicalName: 'gen_ai.request.schema',
@@ -9698,14 +9667,14 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'double',
     brief:
       'Time from the start of a logical inference operation to the first chunk in its streaming response, in seconds.',
-    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
+    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token'],
   },
   'gen_ai.response.time_to_first_token': {
     canonicalName: 'gen_ai.response.time_to_first_chunk',
     type: 'double',
     brief:
       'Time from the start of a logical inference operation to the first chunk in its streaming response, in seconds.',
-    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
+    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token'],
   },
   'gen_ai.response.tokens_per_second': {
     canonicalName: 'gen_ai.response.tokens_per_second',
@@ -9806,7 +9775,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.tool.name',
     type: 'string',
     brief: 'Name of the tool utilized by the agent.',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
   },
   'gen_ai.tool.output': {
     canonicalName: 'gen_ai.tool.call.result',
@@ -10926,7 +10895,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.tool.name',
     type: 'string',
     brief: 'Name of the MCP tool being called.',
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
+    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name'],
   },
   'mcp.tool.result.<key>.content': {
     canonicalName: 'mcp.tool.result.<key>.content',
@@ -12984,12 +12953,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'Numeric part of the version parsed from the negotiated SSL/TLS protocol version',
     deprecationChain: ['tls.protocol.version'],
   },
-  tool_name: {
-    canonicalName: 'gen_ai.tool.name',
-    type: 'string',
-    brief: "Name of the tool, reported by Claude Code's OTLP exporter on claude_code.tool spans.",
-    deprecationChain: ['gen_ai.tool.name', 'ai.function_call', 'mcp.tool.name', 'tool_name'],
-  },
   'trace.status': {
     canonicalName: 'sentry.trace.status',
     type: 'string',
@@ -13039,13 +13002,6 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief:
       "The time it takes for the server to process the initial request and send the first byte of a response to the user's browser",
     deprecationChain: ['browser.web_vital.ttfb.request_time', 'ttfb.requestTime'],
-  },
-  ttft_ms: {
-    canonicalName: 'gen_ai.response.time_to_first_chunk',
-    type: 'integer',
-    brief:
-      "Time from the start of the request until the first event of the response stream arrives, in milliseconds, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
-    deprecationChain: ['gen_ai.response.time_to_first_chunk', 'gen_ai.response.time_to_first_token', 'ttft_ms'],
   },
   'turbo_module.arch': {
     canonicalName: 'react_native.architecture',
