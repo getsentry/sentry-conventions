@@ -37,6 +37,10 @@ export type ExtractFieldType =
  */
 export interface DecideRequest {
   /**
+   * Identifies the item as a decide request.
+   */
+  type: 'evaluation';
+  /**
    * The content all questions in this request refer to.
    */
   state?:
@@ -159,6 +163,12 @@ export interface ScoreQuestion {
       }
     | unknown[]
   )[];
+  /**
+   * Descriptions of the score levels, keyed by score value. A level without a description is interpreted by its criteria entry alone.
+   */
+  descriptions?: {
+    [k: string]: string;
+  };
 }
 /**
  * Represents the request of a `gen_ai.extract` operation: the request body as the caller passed it, without the model. Keys that the caller did not set are left out. The array holds exactly one such request.

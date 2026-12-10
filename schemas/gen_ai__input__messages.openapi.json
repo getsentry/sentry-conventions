@@ -42,6 +42,11 @@
         "description": "Represents one or more questions about the content supplied in state.",
         "x-otel-deviation": ["OTel does not define this definition or any of the definitions it references."],
         "properties": {
+          "type": {
+            "const": "evaluation",
+            "description": "Identifies the item as a decide request.",
+            "type": "string"
+          },
           "state": {
             "anyOf": [
               {
@@ -65,6 +70,7 @@
           }
         },
         "additionalProperties": false,
+        "required": ["type"],
         "type": "object"
       },
       "Question": {
@@ -254,6 +260,13 @@
             },
             "description": "Ordered descriptions of the score levels. Each description's position determines its score, starting at zero.",
             "type": "array"
+          },
+          "descriptions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Descriptions of the score levels, keyed by score value. A level without a description is interpreted by its criteria entry alone.",
+            "type": "object"
           }
         },
         "additionalProperties": false,
