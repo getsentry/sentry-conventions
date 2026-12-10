@@ -31176,6 +31176,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['ai.texts', 'ai.prompt.messages', 'gen_ai.prompt', 'ai.prompt'],
     changelog: [
       {
+        version: 'next',
+        prs: [855],
+        description:
+          'Require `type: "evaluation"` on `gen_ai.decide` items, which SDKs already send, and accept score level `descriptions`. Code that builds `DecideRequest` must set `type`.',
+      },
+      {
         version: '0.37.0',
         prs: [832, 833],
         description: 'Remove informal format descriptions to prevent duplication with the structured schema.',
@@ -31331,6 +31337,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     ],
     aliases: ['ai.response.toolCalls', 'ai.response.text'],
     changelog: [
+      {
+        version: 'next',
+        prs: [855],
+        description:
+          'Require `type: "evaluation"` on `gen_ai.decide` items, which SDKs already send. Code that builds `DecideResponse` must set it.',
+      },
       {
         version: '0.37.0',
         prs: [834, 835],

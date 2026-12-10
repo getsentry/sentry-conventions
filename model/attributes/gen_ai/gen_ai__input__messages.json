@@ -15,6 +15,11 @@
   "visibility": "public",
   "changelog": [
     {
+      "version": "next",
+      "prs": [855],
+      "description": "Require `type: \"evaluation\"` on `gen_ai.decide` items, which SDKs already send, and accept score level `descriptions`. Code that builds `DecideRequest` must set `type`."
+    },
+    {
       "version": "0.37.0",
       "prs": [832, 833],
       "description": "Remove informal format descriptions to prevent duplication with the structured schema."

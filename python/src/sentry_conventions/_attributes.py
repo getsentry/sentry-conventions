@@ -19690,6 +19690,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.texts", "ai.prompt.messages", "gen_ai.prompt", "ai.prompt"],
         changelog=[
             ChangelogEntry(
+                version="next",
+                prs=[855],
+                description='Require `type: "evaluation"` on `gen_ai.decide` items, which SDKs already send, and accept score level `descriptions`. Code that builds `DecideRequest` must set `type`.',
+            ),
+            ChangelogEntry(
                 version="0.37.0",
                 prs=[832, 833],
                 description="Remove informal format descriptions to prevent duplication with the structured schema.",
@@ -19860,6 +19865,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
         aliases=["ai.response.toolCalls", "ai.response.text"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[855],
+                description='Require `type: "evaluation"` on `gen_ai.decide` items, which SDKs already send. Code that builds `DecideResponse` must set it.',
+            ),
             ChangelogEntry(
                 version="0.37.0",
                 prs=[834, 835],
