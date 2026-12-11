@@ -9,12 +9,24 @@
   "visibility": "public",
   "examples": ["info", "warn", "error"],
   "enum_values": [
-    { "value": "trace" },
-    { "value": "debug" },
-    { "value": "info" },
-    { "value": "warn" },
-    { "value": "error" },
-    { "value": "fatal" }
+    {
+      "value": "trace"
+    },
+    {
+      "value": "debug"
+    },
+    {
+      "value": "info"
+    },
+    {
+      "value": "warn"
+    },
+    {
+      "value": "error"
+    },
+    {
+      "value": "fatal"
+    }
   ],
   "search_alias": {
     "name": "severity",
@@ -22,7 +34,7 @@
   },
   "changelog": [
     {
-      "version": "next",
+      "version": "0.38.0",
       "prs": [831],
       "description": "Added sentry.severity_text attribute"
     }

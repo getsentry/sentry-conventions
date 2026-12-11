@@ -1,3 +1,32 @@
+## 0.38.0
+
+### New Features ✨
+
+#### Attributes
+
+- Add deprecated server.socket.address attribute by @srothh in [#840](https://github.com/getsentry/sentry-conventions/pull/840)
+- Add deprecated messaging.message.system by @srothh in [#841](https://github.com/getsentry/sentry-conventions/pull/841)
+- Add missing log severity attributes by @srothh in [#831](https://github.com/getsentry/sentry-conventions/pull/831)
+- Add WebSocket span name convention by @chargome and @claude in [#836](https://github.com/getsentry/sentry-conventions/pull/836)
+
+### Bug Fixes 🐛
+
+- (deps) Add token to Dependabot npm registry by @cleptric in [#852](https://github.com/getsentry/sentry-conventions/pull/852)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Install npm packages through Socket Firewall by @cleptric with @sentry-junior in [#851](https://github.com/getsentry/sentry-conventions/pull/851)
+- Bump dompurify from 3.4.17 to 3.5.0 by @Lms24 with @dependabot in [#849](https://github.com/getsentry/sentry-conventions/pull/849)
+- Bump minimatch from 11.0.9 to 11.0.10 by @dependabot in [#850](https://github.com/getsentry/sentry-conventions/pull/850)
+
+#### Other
+
+- (attributes) Add descriptions for attribute namespaces by @Lms24 in [#755](https://github.com/getsentry/sentry-conventions/pull/755)
+- (deps-dev) Bump tar from 7.5.19 to 8.0.2 by @dependabot in [#845](https://github.com/getsentry/sentry-conventions/pull/845)
+- (python) Remove runtime deprecation warnings by @srothh in [#838](https://github.com/getsentry/sentry-conventions/pull/838)
+
 ## 0.37.0
 
 ### New Features ✨

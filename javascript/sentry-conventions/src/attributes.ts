@@ -36247,7 +36247,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['messaging.system'],
     changelog: [
       {
-        version: 'next',
+        version: '0.38.0',
         prs: [841],
         description: 'Added messaging.message.system attribute, deprecated in favor of messaging.system',
       },
@@ -36388,7 +36388,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'activemq',
     aliases: ['messaging.message.system'],
     changelog: [
-      { version: 'next', prs: [841], description: 'Added messaging.message.system as an alias' },
+      { version: '0.38.0', prs: [841], description: 'Added messaging.message.system as an alias' },
       { version: '0.1.0', prs: [127] },
       { version: '0.0.0' },
     ],
@@ -36720,7 +36720,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: '10.1.2.80',
     aliases: ['net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [108, 127] },
       { version: '0.0.0' },
     ],
@@ -36887,7 +36887,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['network.peer.address', 'net.sock.peer.addr', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [61, 108, 127] },
       { version: '0.0.0' },
     ],
@@ -37041,7 +37041,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['network.peer.address', 'net.peer.ip', 'server.socket.address'],
     changelog: [
-      { version: 'next', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
       { version: '0.1.0', prs: [61, 108, 127] },
       { version: '0.0.0' },
     ],
@@ -39872,7 +39872,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 9,
     examples: [9, 13, 17],
-    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_number attribute' }],
+    changelog: [{ version: '0.38.0', prs: [831], description: 'Added sentry.severity_number attribute' }],
     searchAlias: {
       name: 'severity_number',
       deprecatedAliases: ['log.severity_number'],
@@ -39889,7 +39889,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'info',
     examples: ['info', 'warn', 'error'],
-    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_text attribute' }],
+    changelog: [{ version: '0.38.0', prs: [831], description: 'Added sentry.severity_text attribute' }],
     searchAlias: {
       name: 'severity',
       deprecatedAliases: ['severity_text', 'log.severity_text'],
@@ -40481,7 +40481,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
     changelog: [
       {
-        version: 'next',
+        version: '0.38.0',
         prs: [840],
         description: 'Added server.socket.address attribute, deprecated in favor of network.peer.address',
       },
@@ -42345,7 +42345,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'message',
     examples: ['message', 'joinRoom', 'chat:typing'],
-    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.event.name attribute' }],
+    changelog: [{ version: '0.38.0', prs: [836], description: 'Added websocket.event.name attribute' }],
   },
   'websocket.namespace': {
     brief:
@@ -42359,7 +42359,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: '/',
     examples: ['/', '/chat'],
-    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.namespace attribute' }],
+    changelog: [{ version: '0.38.0', prs: [836], description: 'Added websocket.namespace attribute' }],
   },
 };
 

@@ -1,0 +1,38 @@
+version: 2
+
+# Dependabot only reaches hosts declared here. A registry set only in .npmrc or
+# pyproject.toml is blocked, even when it allows anonymous access.
+registries:
+  sfw-npm:
+    type: npm-registry
+    url: https://sfw.security.sentry.io/npm/
+    # Dependabot's schema requires credentials for npm-registry, unlike
+    # python-index. The firewall allows anonymous access and accepts any
+    # token, so the secret holds a placeholder.
+    token: ${{secrets.SFW_NPM_TOKEN}}
+    replaces-base: true
+  sfw-pypi:
+    type: python-index
+    url: https://sfw.security.sentry.io/pypi/simple
+    replaces-base: true
+
+# open-pull-requests-limit: 0 keeps version updates off. These entries only
+# give security updates access to the registries above.
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /docs
+    registries:
+      - sfw-npm
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: uv
+    directory: /python
+    registries:
+      - sfw-pypi
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
