@@ -7,6 +7,17 @@
       "ops": ["handler"],
       "templates": ["{{http.route}}", "{{url.path}}"],
       "examples": ["/users/:id", "/users/123"]
+    },
+    {
+      "name": "Middleware",
+      "brief": "Processing of an incoming request by a middleware, or by a proxy that runs before the request is routed.",
+      "ops": ["middleware"],
+      "templates": [
+        "{{middleware.name}}",
+        "middleware {{http.request.method}} {{url.template}}",
+        "middleware {{http.request.method}}"
+      ],
+      "examples": ["AuthenticationMiddleware", "middleware GET /users/[id]", "middleware GET"]
     }
   ]
 }

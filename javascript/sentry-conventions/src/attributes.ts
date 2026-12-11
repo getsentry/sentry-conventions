@@ -41640,6 +41640,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: '/users/{id}',
     examples: ['/users/{id}', '/users/:id', '/about'],
     changelog: [
+      { version: 'next', prs: [856], description: 'Allowed proxies and middleware that run before routing to set it' },
       {
         version: '0.19.0',
         prs: [505, 521],
@@ -41651,6 +41652,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     additionalContext: [
       'This attribute should primarily be set by client-side routing instrumentation, or `http.client` spans (if applicable).',
       'Use `http.route` for server-side instrumentation that captures the framework route of an incoming request.',
+      'A proxy or middleware that runs before the request is routed can set it to the route it expects the request to match, since the route that handles the request is not known yet.',
     ],
   },
   'user_agent.original': {
