@@ -19071,6 +19071,28 @@ export const SENTRY_PROFILE_ID = 'sentry.profile_id';
  */
 export type SENTRY_PROFILE_ID_TYPE = string;
 
+// Path: model/attributes/sentry/sentry__relay__ingest_path.json
+
+/**
+ * An internal descriptor of the Relay path that an EAP item took through ingest. `sentry.relay.ingest_path`
+ *
+ * Attribute Value Type: `Array<string>` {@link SENTRY_RELAY_INGEST_PATH_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: internal
+ *
+ * @example ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"]
+ * @example ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]
+ */
+export const SENTRY_RELAY_INGEST_PATH = 'sentry.relay.ingest_path';
+
+/**
+ * Type for {@link SENTRY_RELAY_INGEST_PATH} sentry.relay.ingest_path
+ */
+export type SENTRY_RELAY_INGEST_PATH_TYPE = Array<string>;
+
 // Path: model/attributes/sentry/sentry__relay__ingress.json
 
 /**
@@ -23819,6 +23841,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'sentry.platform': 'string',
   'sentry.profiler_id': 'string',
   'sentry.profile_id': 'string',
+  'sentry.relay.ingest_path': 'string[]',
   'sentry.relay.ingress': 'string',
   'sentry.relay.pipeline': 'string',
   'sentry.release': 'string',
@@ -24832,6 +24855,7 @@ export type AttributeName =
   | typeof SENTRY_PLATFORM
   | typeof SENTRY_PROFILER_ID
   | typeof SENTRY_PROFILE_ID
+  | typeof SENTRY_RELAY_INGEST_PATH
   | typeof SENTRY_RELAY_INGRESS
   | typeof SENTRY_RELAY_PIPELINE
   | typeof SENTRY_RELEASE
@@ -39571,6 +39595,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       name: 'profile.id',
     },
   },
+  'sentry.relay.ingest_path': {
+    brief: 'An internal descriptor of the Relay path that an EAP item took through ingest.',
+    type: 'string[]',
+    keys: ['sentry.relay.ingest_path'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'internal',
+    example: ['26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2'],
+    examples: [['26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2'], ['26.8.0:4c79f60c11214eb38604f4ae0781bfb2']],
+    changelog: [{ version: 'next', description: 'Added sentry.relay.ingest_path attribute' }],
+  },
   'sentry.relay.ingress': {
     brief: 'How an item (span, log, &c.) entered Relay.',
     type: 'string',
@@ -43210,6 +43247,7 @@ export type Attributes = {
   [SENTRY_PLATFORM]?: SENTRY_PLATFORM_TYPE;
   [SENTRY_PROFILER_ID]?: SENTRY_PROFILER_ID_TYPE;
   [SENTRY_PROFILE_ID]?: SENTRY_PROFILE_ID_TYPE;
+  [SENTRY_RELAY_INGEST_PATH]?: SENTRY_RELAY_INGEST_PATH_TYPE;
   [SENTRY_RELAY_INGRESS]?: SENTRY_RELAY_INGRESS_TYPE;
   [SENTRY_RELAY_PIPELINE]?: SENTRY_RELAY_PIPELINE_TYPE;
   [SENTRY_RELEASE]?: SENTRY_RELEASE_TYPE;
