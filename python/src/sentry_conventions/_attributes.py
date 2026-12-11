@@ -2461,6 +2461,28 @@ class ATTRIBUTE:
     Example: true
     """
 
+    # Path: model/attributes/cache_creation_tokens.json
+    CACHE_CREATION_TOKENS = "cache_creation_tokens"
+    """The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: 20
+    """
+
+    # Path: model/attributes/cache_read_tokens.json
+    CACHE_READ_TOKENS = "cache_read_tokens"
+    """The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: 50
+    """
+
     # Path: model/attributes/channel.json
     CHANNEL = "channel"
     """The channel name that is being used.
@@ -6357,6 +6379,17 @@ class ATTRIBUTE:
     Example: 200
     """
 
+    # Path: model/attributes/input_tokens.json
+    INPUT_TOKENS = "input_tokens"
+    """The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: 100
+    """
+
     # Path: model/attributes/integrity/integrity__blocked_url.json
     INTEGRITY_BLOCKED_URL = "integrity.blocked_url"
     """The URL of the resource blocked by the integrity policy.
@@ -8549,6 +8582,17 @@ class ATTRIBUTE:
     Defined in OTEL: Yes
     Visibility: public
     Example: "resource not found"
+    """
+
+    # Path: model/attributes/output_tokens.json
+    OUTPUT_TOKENS = "output_tokens"
+    """The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: 130
     """
 
     # Path: model/attributes/page/page__server_rendering__age.json
@@ -16349,6 +16393,40 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.5.0"),
         ],
     ),
+    "cache_creation_tokens": AttributeMetadata(
+        brief="The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("cache_creation_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=20,
+        examples=[20],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_creation_tokens attribute",
+            ),
+        ],
+    ),
+    "cache_read_tokens": AttributeMetadata(
+        brief="The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("cache_read_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=50,
+        examples=[50],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[854],
+                description="Added cache_read_tokens attribute",
+            ),
+        ],
+    ),
     "channel": AttributeMetadata(
         brief="The channel name that is being used.",
         type=AttributeType.STRING,
@@ -22943,6 +23021,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
         ],
     ),
+    "input_tokens": AttributeMetadata(
+        brief="The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+        type=AttributeType.INTEGER,
+        keys=("input_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=100,
+        examples=[100],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added input_tokens attribute"
+            ),
+        ],
+    ),
     "integrity.blocked_url": AttributeMetadata(
         brief="The URL of the resource blocked by the integrity policy.",
         type=AttributeType.STRING,
@@ -26790,6 +26883,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(version="0.1.0", prs=[127]),
             ChangelogEntry(version="0.0.0"),
+        ],
+    ),
+    "output_tokens": AttributeMetadata(
+        brief="The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+        type=AttributeType.INTEGER,
+        keys=("output_tokens",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=130,
+        examples=[130],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[854], description="Added output_tokens attribute"
+            ),
         ],
     ),
     "page.server_rendering.age": AttributeMetadata(

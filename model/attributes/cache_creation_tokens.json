@@ -1,0 +1,18 @@
+{
+  "key": "cache_creation_tokens",
+  "brief": "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": [20],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added cache_creation_tokens attribute"
+    }
+  ]
+}
