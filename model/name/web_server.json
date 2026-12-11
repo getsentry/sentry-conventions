@@ -8,6 +8,19 @@
       "ops": ["handler"],
       "templates": ["{{http.route}}", "Request handler"],
       "examples": ["/users/:id", "Request handler"]
+    },
+    {
+      "name": "Middleware",
+      "brief": "Processing of an incoming request by a middleware, or by a proxy that runs before the request is routed.",
+      "is_in_otel": false,
+      "ops": ["middleware"],
+      "templates": [
+        "{{middleware.name}}",
+        "middleware {{http.request.method}} {{url.template}}",
+        "middleware {{http.request.method}}",
+        "Middleware"
+      ],
+      "examples": ["AuthenticationMiddleware", "middleware GET /users/[id]", "middleware GET", "Middleware"]
     }
   ]
 }

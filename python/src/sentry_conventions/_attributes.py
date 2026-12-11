@@ -31667,6 +31667,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         additional_context=[
             "This attribute should primarily be set by client-side routing instrumentation, or `http.client` spans (if applicable).",
             "Use `http.route` for server-side instrumentation that captures the framework route of an incoming request.",
+            "A proxy or middleware that runs before the request is routed can set it to the route it expects the request to match, since the route that handles the request is not known yet.",
         ],
     ),
     "url": AttributeMetadata(
