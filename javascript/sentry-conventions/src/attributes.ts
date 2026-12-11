@@ -8548,6 +8548,49 @@ export const GEN_AI_INPUT_MESSAGES = 'gen_ai.input.messages';
  */
 export type GEN_AI_INPUT_MESSAGES_TYPE = string;
 
+// Path: model/attributes/gen_ai/gen_ai__input__messages__hash.json
+
+/**
+ * A hash of the input messages in the request. Compare `gen_ai.input.messages.prefix_hash` of the next call with it to see whether the conversation history only grew. `gen_ai.input.messages.hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_INPUT_MESSAGES_HASH_TYPE}
+ *
+ * Apply Scrubbing: never
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "e90e3dfa5a89f8b8"
+ * @example "ab4421050b8cec9e"
+ */
+export const GEN_AI_INPUT_MESSAGES_HASH = 'gen_ai.input.messages.hash';
+
+/**
+ * Type for {@link GEN_AI_INPUT_MESSAGES_HASH} gen_ai.input.messages.hash
+ */
+export type GEN_AI_INPUT_MESSAGES_HASH_TYPE = string;
+
+// Path: model/attributes/gen_ai/gen_ai__input__messages__prefix_hash.json
+
+/**
+ * A hash of the input messages before the model's latest turn. Compare it with `gen_ai.input.messages.hash` of the previous call to see whether the conversation history only grew. `gen_ai.input.messages.prefix_hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_INPUT_MESSAGES_PREFIX_HASH_TYPE}
+ *
+ * Apply Scrubbing: never
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "e90e3dfa5a89f8b8"
+ */
+export const GEN_AI_INPUT_MESSAGES_PREFIX_HASH = 'gen_ai.input.messages.prefix_hash';
+
+/**
+ * Type for {@link GEN_AI_INPUT_MESSAGES_PREFIX_HASH} gen_ai.input.messages.prefix_hash
+ */
+export type GEN_AI_INPUT_MESSAGES_PREFIX_HASH_TYPE = string;
+
 // Path: model/attributes/gen_ai/gen_ai__memory__query__text.json
 
 /**
@@ -9463,6 +9506,28 @@ export const GEN_AI_SYSTEM_INSTRUCTIONS = 'gen_ai.system_instructions';
  */
 export type GEN_AI_SYSTEM_INSTRUCTIONS_TYPE = string;
 
+// Path: model/attributes/gen_ai/gen_ai__system_instructions__hash.json
+
+/**
+ * A hash of the system instructions in the request. Compare it between calls to see whether they changed. `gen_ai.system_instructions.hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE}
+ *
+ * Apply Scrubbing: never
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "776e84186ddaa3b9"
+ * @example "474a1bd4591d8c2d"
+ */
+export const GEN_AI_SYSTEM_INSTRUCTIONS_HASH = 'gen_ai.system_instructions.hash';
+
+/**
+ * Type for {@link GEN_AI_SYSTEM_INSTRUCTIONS_HASH} gen_ai.system_instructions.hash
+ */
+export type GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE = string;
+
 // Path: model/attributes/gen_ai/gen_ai__system__message.json
 
 /**
@@ -9575,6 +9640,27 @@ export const GEN_AI_TOOL_DEFINITIONS = 'gen_ai.tool.definitions';
  * Type for {@link GEN_AI_TOOL_DEFINITIONS} gen_ai.tool.definitions
  */
 export type GEN_AI_TOOL_DEFINITIONS_TYPE = string;
+
+// Path: model/attributes/gen_ai/gen_ai__tool__definitions__hash.json
+
+/**
+ * A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed. `gen_ai.tool.definitions.hash`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_TOOL_DEFINITIONS_HASH_TYPE}
+ *
+ * Apply Scrubbing: never
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "d02cb9adda84be28"
+ */
+export const GEN_AI_TOOL_DEFINITIONS_HASH = 'gen_ai.tool.definitions.hash';
+
+/**
+ * Type for {@link GEN_AI_TOOL_DEFINITIONS_HASH} gen_ai.tool.definitions.hash
+ */
+export type GEN_AI_TOOL_DEFINITIONS_HASH_TYPE = string;
 
 // Path: model/attributes/gen_ai/gen_ai__tool__description.json
 
@@ -23356,6 +23442,8 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.embeddings.input': 'string',
   'gen_ai.function_id': 'string',
   'gen_ai.input.messages': 'string',
+  'gen_ai.input.messages.hash': 'string',
+  'gen_ai.input.messages.prefix_hash': 'string',
   'gen_ai.memory.query.text': 'string',
   'gen_ai.memory.records': 'string',
   'gen_ai.memory.record.count': 'integer',
@@ -23395,11 +23483,13 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.response.tool_calls': 'string',
   'gen_ai.system': 'string',
   'gen_ai.system_instructions': 'string',
+  'gen_ai.system_instructions.hash': 'string',
   'gen_ai.system.message': 'string',
   'gen_ai.tool.call.arguments': 'string',
   'gen_ai.tool.call.result': 'string',
   'gen_ai.tool.call.result.size': 'integer',
   'gen_ai.tool.definitions': 'string',
+  'gen_ai.tool.definitions.hash': 'string',
   'gen_ai.tool.description': 'string',
   'gen_ai.tool.input': 'string',
   'gen_ai.tool.message': 'string',
@@ -24369,6 +24459,8 @@ export type AttributeName =
   | typeof GEN_AI_EMBEDDINGS_INPUT
   | typeof GEN_AI_FUNCTION_ID
   | typeof GEN_AI_INPUT_MESSAGES
+  | typeof GEN_AI_INPUT_MESSAGES_HASH
+  | typeof GEN_AI_INPUT_MESSAGES_PREFIX_HASH
   | typeof GEN_AI_MEMORY_QUERY_TEXT
   | typeof GEN_AI_MEMORY_RECORDS
   | typeof GEN_AI_MEMORY_RECORD_COUNT
@@ -24408,11 +24500,13 @@ export type AttributeName =
   | typeof GEN_AI_RESPONSE_TOOL_CALLS
   | typeof GEN_AI_SYSTEM
   | typeof GEN_AI_SYSTEM_INSTRUCTIONS
+  | typeof GEN_AI_SYSTEM_INSTRUCTIONS_HASH
   | typeof GEN_AI_SYSTEM_MESSAGE
   | typeof GEN_AI_TOOL_CALL_ARGUMENTS
   | typeof GEN_AI_TOOL_CALL_RESULT
   | typeof GEN_AI_TOOL_CALL_RESULT_SIZE
   | typeof GEN_AI_TOOL_DEFINITIONS
+  | typeof GEN_AI_TOOL_DEFINITIONS_HASH
   | typeof GEN_AI_TOOL_DESCRIPTION
   | typeof GEN_AI_TOOL_INPUT
   | typeof GEN_AI_TOOL_MESSAGE
@@ -31234,6 +31328,44 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       { version: '0.4.0', prs: [221] },
     ],
   },
+  'gen_ai.input.messages.hash': {
+    brief:
+      'A hash of the input messages in the request. Compare `gen_ai.input.messages.prefix_hash` of the next call with it to see whether the conversation history only grew.',
+    type: 'string',
+    keys: ['gen_ai.input.messages.hash'],
+    applyScrubbing: {
+      key: 'never',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'e90e3dfa5a89f8b8',
+    examples: ['e90e3dfa5a89f8b8', 'ab4421050b8cec9e'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.input.messages.hash attribute' }],
+    additionalContext: [
+      'Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare `gen_ai.input.messages.prefix_hash` of that call with this value of the previous call in the conversation. If they match, the app only appended to the history, so the cached history was still valid. If they differ, the app rewrote the history, for example by trimming or summarizing it.',
+      'Value: the first 16 hex characters of the SHA-256 of the input messages, serialized as compact JSON. The input is the `messages` request parameter, or the `input` parameter of the OpenAI Responses API when it is a list, without the leading `system` and `developer` messages that `gen_ai.system_instructions.hash` covers. `cache_control` members are left out, because apps move that breakpoint to the newest message on each call. SDK objects that are not plain JSON, such as response messages the app appends, are serialized in the JSON form the provider client sends. The examples are the hashes of `[{"role":"user","content":"Weather in Paris?"}]` and `[{"role":"user","content":"Weather in Paris?"},{"role":"assistant","content":"Rainy, 57°F."},{"role":"user","content":"And tomorrow?"}]`.',
+      'SDKs set it even when they do not record `gen_ai.input.messages`. They do not set it when the request continues a conversation stored by the provider (`previous_response_id` or `conversation` in the OpenAI Responses API), because the input then holds only the new items. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
+    ],
+  },
+  'gen_ai.input.messages.prefix_hash': {
+    brief:
+      "A hash of the input messages before the model's latest turn. Compare it with `gen_ai.input.messages.hash` of the previous call to see whether the conversation history only grew.",
+    type: 'string',
+    keys: ['gen_ai.input.messages.prefix_hash'],
+    applyScrubbing: {
+      key: 'never',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'e90e3dfa5a89f8b8',
+    examples: ['e90e3dfa5a89f8b8'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.input.messages.prefix_hash attribute' }],
+    additionalContext: [
+      "Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value with `gen_ai.input.messages.hash` of the previous call in the conversation. If they match, the app only appended the model's reply and new messages, so the cached history was still valid. If they differ, the app rewrote the history, for example by trimming or summarizing it.",
+      'Value: the first 16 hex characters of the SHA-256 of the input messages before the model\'s latest turn, serialized as compact JSON. The input is the `messages` request parameter, or the `input` parameter of the OpenAI Responses API when it is a list, without the leading `system` and `developer` messages that `gen_ai.system_instructions.hash` covers. `cache_control` members are left out, because apps move that breakpoint to the newest message on each call. SDK objects that are not plain JSON, such as response messages the app appends, are serialized in the JSON form the provider client sends. The model\'s latest turn starts at the last run of items the model produced: an `assistant` message, or in the OpenAI Responses API also items such as `reasoning` and `function_call`. Messages after that turn, such as tool results and the next user message, are left out too. The example is the prefix hash of `[{"role":"user","content":"Weather in Paris?"},{"role":"assistant","content":"Rainy, 57°F."},{"role":"user","content":"And tomorrow?"}]`, which equals the `gen_ai.input.messages.hash` of the first call.',
+      'SDKs do not set it when the input has no item the model produced, such as on the first call of a conversation. They set it even when they do not record `gen_ai.input.messages`. They do not set it when the request continues a conversation stored by the provider (`previous_response_id` or `conversation` in the OpenAI Responses API), because the input then holds only the new items. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
+    ],
+  },
   'gen_ai.memory.query.text': {
     brief:
       "The search query used to retrieve memories. Only applicable to 'search_memory'. Opt-in: instrumentations SHOULD NOT capture this by default and SHOULD gate it behind explicit user opt-in, as it may contain sensitive information.",
@@ -31971,6 +32103,24 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       'Instructions that are part of the chat history are recorded in the gen_ai.input.messages attribute instead.',
     ],
   },
+  'gen_ai.system_instructions.hash': {
+    brief: 'A hash of the system instructions in the request. Compare it between calls to see whether they changed.',
+    type: 'string',
+    keys: ['gen_ai.system_instructions.hash'],
+    applyScrubbing: {
+      key: 'never',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '776e84186ddaa3b9',
+    examples: ['776e84186ddaa3b9', '474a1bd4591d8c2d'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.system_instructions.hash attribute' }],
+    additionalContext: [
+      'Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.tool.definitions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.',
+      'Value: the first 16 hex characters of the SHA-256 of the system instructions, serialized as compact JSON the way the provider client sends them. The input is the `system` or `instructions` parameter when the request sets it, else the array of leading `system` and `developer` messages. When the request sets `instructions` and its input also starts with such messages, the input is an array of the `instructions` string followed by those messages. Key order and `cache_control` breakpoints are part of the input. The examples are the hashes of `"You are a helpful assistant."` and `[{"type":"text","text":"You are a helpful assistant."}]`.',
+      'SDKs set it even when they do not record `gen_ai.system_instructions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
+    ],
+  },
   'gen_ai.system.message': {
     brief: 'The system instructions passed to the model.',
     type: 'string',
@@ -32084,6 +32234,24 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       { version: '0.22.0', prs: [595], description: 'Added gen_ai.request.available_tools as an alias' },
       { version: '0.4.0', prs: [221] },
+    ],
+  },
+  'gen_ai.tool.definitions.hash': {
+    brief: 'A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.',
+    type: 'string',
+    keys: ['gen_ai.tool.definitions.hash'],
+    applyScrubbing: {
+      key: 'never',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'd02cb9adda84be28',
+    examples: ['d02cb9adda84be28'],
+    changelog: [{ version: 'next', prs: [844], description: 'Added gen_ai.tool.definitions.hash attribute' }],
+    additionalContext: [
+      'Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.system_instructions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.',
+      'Value: the first 16 hex characters of the SHA-256 of the `tools` request parameter, serialized as compact JSON the way the provider client sends it. Key order and `cache_control` breakpoints are part of the input. The example is the hash of `[{"name":"get_weather","description":"Get the weather for a location","input_schema":{"type":"object","properties":{"location":{"type":"string"}},"required":["location"]}}]`.',
+      'SDKs set it even when they do not record `gen_ai.tool.definitions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`.',
     ],
   },
   'gen_ai.tool.description': {
@@ -42747,6 +42915,8 @@ export type Attributes = {
   [GEN_AI_EMBEDDINGS_INPUT]?: GEN_AI_EMBEDDINGS_INPUT_TYPE;
   [GEN_AI_FUNCTION_ID]?: GEN_AI_FUNCTION_ID_TYPE;
   [GEN_AI_INPUT_MESSAGES]?: GEN_AI_INPUT_MESSAGES_TYPE;
+  [GEN_AI_INPUT_MESSAGES_HASH]?: GEN_AI_INPUT_MESSAGES_HASH_TYPE;
+  [GEN_AI_INPUT_MESSAGES_PREFIX_HASH]?: GEN_AI_INPUT_MESSAGES_PREFIX_HASH_TYPE;
   [GEN_AI_MEMORY_QUERY_TEXT]?: GEN_AI_MEMORY_QUERY_TEXT_TYPE;
   [GEN_AI_MEMORY_RECORDS]?: GEN_AI_MEMORY_RECORDS_TYPE;
   [GEN_AI_MEMORY_RECORD_COUNT]?: GEN_AI_MEMORY_RECORD_COUNT_TYPE;
@@ -42786,11 +42956,13 @@ export type Attributes = {
   [GEN_AI_RESPONSE_TOOL_CALLS]?: GEN_AI_RESPONSE_TOOL_CALLS_TYPE;
   [GEN_AI_SYSTEM]?: GEN_AI_SYSTEM_TYPE;
   [GEN_AI_SYSTEM_INSTRUCTIONS]?: GEN_AI_SYSTEM_INSTRUCTIONS_TYPE;
+  [GEN_AI_SYSTEM_INSTRUCTIONS_HASH]?: GEN_AI_SYSTEM_INSTRUCTIONS_HASH_TYPE;
   [GEN_AI_SYSTEM_MESSAGE]?: GEN_AI_SYSTEM_MESSAGE_TYPE;
   [GEN_AI_TOOL_CALL_ARGUMENTS]?: GEN_AI_TOOL_CALL_ARGUMENTS_TYPE;
   [GEN_AI_TOOL_CALL_RESULT]?: GEN_AI_TOOL_CALL_RESULT_TYPE;
   [GEN_AI_TOOL_CALL_RESULT_SIZE]?: GEN_AI_TOOL_CALL_RESULT_SIZE_TYPE;
   [GEN_AI_TOOL_DEFINITIONS]?: GEN_AI_TOOL_DEFINITIONS_TYPE;
+  [GEN_AI_TOOL_DEFINITIONS_HASH]?: GEN_AI_TOOL_DEFINITIONS_HASH_TYPE;
   [GEN_AI_TOOL_DESCRIPTION]?: GEN_AI_TOOL_DESCRIPTION_TYPE;
   [GEN_AI_TOOL_INPUT]?: GEN_AI_TOOL_INPUT_TYPE;
   [GEN_AI_TOOL_MESSAGE]?: GEN_AI_TOOL_MESSAGE_TYPE;

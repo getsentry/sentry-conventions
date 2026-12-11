@@ -2146,6 +2146,16 @@ export const SEARCH_GEN_AI__FUNCTION_ID = 'gen_ai.function_id';
 export const SEARCH_GEN_AI__INPUT__MESSAGES = 'gen_ai.input.messages';
 
 /**
+ * Search name for {@link attributes.GEN_AI_INPUT_MESSAGES_HASH}. `gen_ai.input.messages.hash`
+ */
+export const SEARCH_GEN_AI__INPUT__MESSAGES__HASH = 'gen_ai.input.messages.hash';
+
+/**
+ * Search name for {@link attributes.GEN_AI_INPUT_MESSAGES_PREFIX_HASH}. `gen_ai.input.messages.prefix_hash`
+ */
+export const SEARCH_GEN_AI__INPUT__MESSAGES__PREFIX_HASH = 'gen_ai.input.messages.prefix_hash';
+
+/**
  * Search name for {@link attributes.GEN_AI_MEMORY_QUERY_TEXT}. `gen_ai.memory.query.text`
  */
 export const SEARCH_GEN_AI__MEMORY__QUERY__TEXT = 'gen_ai.memory.query.text';
@@ -2368,6 +2378,11 @@ export const SEARCH_GEN_AI__SYSTEM__MESSAGE = 'gen_ai.system.message';
 export const SEARCH_GEN_AI__SYSTEM_INSTRUCTIONS = 'gen_ai.system_instructions';
 
 /**
+ * Search name for {@link attributes.GEN_AI_SYSTEM_INSTRUCTIONS_HASH}. `gen_ai.system_instructions.hash`
+ */
+export const SEARCH_GEN_AI__SYSTEM_INSTRUCTIONS__HASH = 'gen_ai.system_instructions.hash';
+
+/**
  * Search name for {@link attributes.GEN_AI_TOOL_CALL_ARGUMENTS}. `gen_ai.tool.call.arguments`
  */
 export const SEARCH_GEN_AI__TOOL__CALL__ARGUMENTS = 'gen_ai.tool.call.arguments';
@@ -2386,6 +2401,11 @@ export const SEARCH_GEN_AI__TOOL__CALL__RESULT__SIZE = 'gen_ai.tool.call.result.
  * Search name for {@link attributes.GEN_AI_TOOL_DEFINITIONS}. `gen_ai.tool.definitions`
  */
 export const SEARCH_GEN_AI__TOOL__DEFINITIONS = 'gen_ai.tool.definitions';
+
+/**
+ * Search name for {@link attributes.GEN_AI_TOOL_DEFINITIONS_HASH}. `gen_ai.tool.definitions.hash`
+ */
+export const SEARCH_GEN_AI__TOOL__DEFINITIONS__HASH = 'gen_ai.tool.definitions.hash';
 
 /**
  * Search name for {@link attributes.GEN_AI_TOOL_DESCRIPTION}. `gen_ai.tool.description`
@@ -6252,6 +6272,8 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__EMBEDDINGS__INPUT
   | typeof SEARCH_GEN_AI__FUNCTION_ID
   | typeof SEARCH_GEN_AI__INPUT__MESSAGES
+  | typeof SEARCH_GEN_AI__INPUT__MESSAGES__HASH
+  | typeof SEARCH_GEN_AI__INPUT__MESSAGES__PREFIX_HASH
   | typeof SEARCH_GEN_AI__MEMORY__QUERY__TEXT
   | typeof SEARCH_GEN_AI__MEMORY__RECORD__COUNT
   | typeof SEARCH_GEN_AI__MEMORY__RECORD__ID
@@ -6292,10 +6314,12 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__SYSTEM
   | typeof SEARCH_GEN_AI__SYSTEM__MESSAGE
   | typeof SEARCH_GEN_AI__SYSTEM_INSTRUCTIONS
+  | typeof SEARCH_GEN_AI__SYSTEM_INSTRUCTIONS__HASH
   | typeof SEARCH_GEN_AI__TOOL__CALL__ARGUMENTS
   | typeof SEARCH_GEN_AI__TOOL__CALL__RESULT
   | typeof SEARCH_GEN_AI__TOOL__CALL__RESULT__SIZE
   | typeof SEARCH_GEN_AI__TOOL__DEFINITIONS
+  | typeof SEARCH_GEN_AI__TOOL__DEFINITIONS__HASH
   | typeof SEARCH_GEN_AI__TOOL__DESCRIPTION
   | typeof SEARCH_GEN_AI__TOOL__INPUT
   | typeof SEARCH_GEN_AI__TOOL__MESSAGE
@@ -9361,6 +9385,20 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
       'gen_ai.request.messages',
     ],
   },
+  'gen_ai.input.messages.hash': {
+    canonicalName: 'gen_ai.input.messages.hash',
+    type: 'string',
+    brief:
+      'A hash of the input messages in the request. Compare `gen_ai.input.messages.prefix_hash` of the next call with it to see whether the conversation history only grew.',
+    deprecationChain: ['gen_ai.input.messages.hash'],
+  },
+  'gen_ai.input.messages.prefix_hash': {
+    canonicalName: 'gen_ai.input.messages.prefix_hash',
+    type: 'string',
+    brief:
+      "A hash of the input messages before the model's latest turn. Compare it with `gen_ai.input.messages.hash` of the previous call to see whether the conversation history only grew.",
+    deprecationChain: ['gen_ai.input.messages.prefix_hash'],
+  },
   'gen_ai.memory.query.text': {
     canonicalName: 'gen_ai.memory.query.text',
     type: 'string',
@@ -9660,6 +9698,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The system message or instructions provided to the GenAI model separately from the chat history.',
     deprecationChain: ['gen_ai.system_instructions', 'ai.preamble', 'gen_ai.system.message'],
   },
+  'gen_ai.system_instructions.hash': {
+    canonicalName: 'gen_ai.system_instructions.hash',
+    type: 'string',
+    brief: 'A hash of the system instructions in the request. Compare it between calls to see whether they changed.',
+    deprecationChain: ['gen_ai.system_instructions.hash'],
+  },
   'gen_ai.tool.call.arguments': {
     canonicalName: 'gen_ai.tool.call.arguments',
     type: 'string',
@@ -9691,6 +9735,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief:
       'The list of source system tool definitions available to the GenAI agent or model. It has to be a stringified version of an array of objects.',
     deprecationChain: ['gen_ai.tool.definitions', 'ai.prompt.tools', 'ai.tools', 'gen_ai.request.available_tools'],
+  },
+  'gen_ai.tool.definitions.hash': {
+    canonicalName: 'gen_ai.tool.definitions.hash',
+    type: 'string',
+    brief: 'A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.',
+    deprecationChain: ['gen_ai.tool.definitions.hash'],
   },
   'gen_ai.tool.description': {
     canonicalName: 'gen_ai.tool.description',
