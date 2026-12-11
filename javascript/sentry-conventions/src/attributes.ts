@@ -1472,6 +1472,32 @@ export const APP_START_COLD = 'app_start_cold';
  */
 export type APP_START_COLD_TYPE = number;
 
+// Path: model/attributes/app/app__start_phase.json
+
+/**
+ * Whether the app was still starting or had finished starting when the data was recorded. `app.start_phase`
+ *
+ * Attribute Value Type: `string` {@link APP_START_PHASE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Well-defined Values:
+ * - `starting` - The data was recorded before the app start ended.
+ * - `steady_state` - The data was recorded after the app start ended.
+ *
+ * @example "starting"
+ * @example "steady_state"
+ */
+export const APP_START_PHASE = 'app.start_phase';
+
+/**
+ * Type for {@link APP_START_PHASE} app.start_phase
+ */
+export type APP_START_PHASE_TYPE = string;
+
 // Path: model/attributes/app/app__start_time.json
 
 /**
@@ -23010,6 +23036,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'app.in_foreground': 'boolean',
   'app.name': 'string',
   app_start_cold: 'double',
+  'app.start_phase': 'string',
   'app.start_time': 'string',
   app_start_type: 'string',
   app_start_warm: 'double',
@@ -24022,6 +24049,7 @@ export type AttributeName =
   | typeof APP_IN_FOREGROUND
   | typeof APP_NAME
   | typeof APP_START_COLD
+  | typeof APP_START_PHASE
   | typeof APP_START_TIME
   | typeof APP_START_TYPE
   | typeof APP_START_WARM
@@ -26171,6 +26199,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       { version: '0.5.0', prs: [323], description: 'Added and deprecated in favor of app.vitals.start.cold.value' },
     ],
+  },
+  'app.start_phase': {
+    brief: 'Whether the app was still starting or had finished starting when the data was recorded.',
+    type: 'string',
+    keys: ['app.start_phase'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'starting',
+    examples: ['starting', 'steady_state'],
+    changelog: [{ version: 'next', prs: [842], description: 'Added app.start_phase attribute' }],
+    additionalContext: ['Not set when the SDK does not know the app start end.'],
   },
   'app.start_time': {
     brief: 'Formatted UTC timestamp when the user started the application.',
@@ -42385,6 +42427,7 @@ export type Attributes = {
   [APP_IN_FOREGROUND]?: APP_IN_FOREGROUND_TYPE;
   [APP_NAME]?: APP_NAME_TYPE;
   [APP_START_COLD]?: APP_START_COLD_TYPE;
+  [APP_START_PHASE]?: APP_START_PHASE_TYPE;
   [APP_START_TIME]?: APP_START_TIME_TYPE;
   [APP_START_TYPE]?: APP_START_TYPE_TYPE;
   [APP_START_WARM]?: APP_START_WARM_TYPE;

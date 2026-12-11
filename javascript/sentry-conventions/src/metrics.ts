@@ -243,6 +243,17 @@ export const PROCESS_RUNTIME_ELIXIR_RUN_QUEUE_LENGTH = 'process.runtime.elixir.r
  */
 export const PROCESS_RUNTIME_ELIXIR_SCHEDULER_UTILIZATION = 'process.runtime.elixir.scheduler.utilization';
 
+// Path: model/metrics/react_native/react_native__long_task__duration.json
+
+/**
+ * The duration of a JavaScript task that blocked the JS thread of a React Native app for at least the minimum duration (200 ms by default).
+ *
+ * Instrument: distribution
+ * Unit: millisecond
+ * Attributes: `router.navigation.route.id`, `app.in_foreground`, `app.start_phase`, `sentry.segment.name`
+ */
+export const REACT_NATIVE_LONG_TASK_DURATION = 'react_native.long_task.duration';
+
 // Path: model/metrics/ui/ui__element__load_time.json
 
 /**

@@ -438,6 +438,11 @@ export const SEARCH_APP__IN_FOREGROUND = 'app.in_foreground';
 export const SEARCH_APP__NAME = 'app.name';
 
 /**
+ * Search name for {@link attributes.APP_START_PHASE}. `app.start_phase`
+ */
+export const SEARCH_APP__START_PHASE = 'app.start_phase';
+
+/**
  * Search name for {@link attributes.APP_START_TIME}. `app.start_time`
  */
 export const SEARCH_APP__START_TIME = 'app.start_time';
@@ -5925,6 +5930,7 @@ export type AttributeSearchName =
   | typeof SEARCH_APP__IDENTIFIER
   | typeof SEARCH_APP__IN_FOREGROUND
   | typeof SEARCH_APP__NAME
+  | typeof SEARCH_APP__START_PHASE
   | typeof SEARCH_APP__START_TIME
   | typeof SEARCH_APP__VERSION
   | typeof SEARCH_APP__VITALS__FRAMES__DELAY__VALUE
@@ -7369,6 +7375,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'Human readable application name, as it appears on the platform.',
     deprecationChain: ['app.name', 'app.app_name'],
+  },
+  'app.start_phase': {
+    canonicalName: 'app.start_phase',
+    type: 'string',
+    brief: 'Whether the app was still starting or had finished starting when the data was recorded.',
+    deprecationChain: ['app.start_phase'],
   },
   'app.start_time': {
     canonicalName: 'app.start_time',
