@@ -27,6 +27,10 @@ export type ExtractSpan = [number, number];
  */
 export interface DecideResponse {
   /**
+   * Identifies the item as a decide response.
+   */
+  type: 'evaluation';
+  /**
    * Answers keyed by the question names supplied in the request. Each answer's type matches its question's type.
    */
   answers: {

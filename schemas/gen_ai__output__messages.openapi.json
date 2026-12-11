@@ -43,6 +43,11 @@
         "description": "Represents answers to one or more questions about the content supplied in state.",
         "x-otel-deviation": ["OTel does not define this definition or any of the definitions it references."],
         "properties": {
+          "type": {
+            "const": "evaluation",
+            "description": "Identifies the item as a decide response.",
+            "type": "string"
+          },
           "answers": {
             "additionalProperties": {
               "$ref": "#/components/schemas/Answer"
@@ -52,7 +57,7 @@
           }
         },
         "additionalProperties": false,
-        "required": ["answers"],
+        "required": ["type", "answers"],
         "type": "object"
       },
       "Answer": {
