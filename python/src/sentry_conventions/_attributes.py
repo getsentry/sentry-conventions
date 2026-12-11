@@ -31657,6 +31657,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["/users/{id}", "/users/:id", "/about"],
         changelog=[
             ChangelogEntry(
+                version="next",
+                prs=[856],
+                description="Allowed proxies and middleware that run before routing to set it",
+            ),
+            ChangelogEntry(
                 version="0.19.0",
                 prs=[505, 521],
                 description="Added multiple examples, removed alias to `http.route`, added additional context",

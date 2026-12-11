@@ -41640,6 +41640,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: '/users/{id}',
     examples: ['/users/{id}', '/users/:id', '/about'],
     changelog: [
+      { version: 'next', prs: [856], description: 'Allowed proxies and middleware that run before routing to set it' },
       {
         version: '0.19.0',
         prs: [505, 521],
