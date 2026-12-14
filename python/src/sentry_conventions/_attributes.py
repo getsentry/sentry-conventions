@@ -775,6 +775,21 @@ class ATTRIBUTE:
     Example: "My App"
     """
 
+    # Path: model/attributes/app/app__start_phase.json
+    APP_START_PHASE = "app.start_phase"
+    """Whether the app was still starting or had finished starting when the data was recorded.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Well-defined Values:
+    - `starting` - The data was recorded before the app start ended.
+    - `steady_state` - The data was recorded after the app start ended.
+    Example: "starting"
+    Example: "steady_state"
+    """
+
     # Path: model/attributes/app/app__start_time.json
     APP_START_TIME = "app.start_time"
     """Formatted UTC timestamp when the user started the application.
@@ -13530,6 +13545,22 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
                 version="0.5.0", prs=[296], description="Added app.name attribute"
             ),
         ],
+    ),
+    "app.start_phase": AttributeMetadata(
+        brief="Whether the app was still starting or had finished starting when the data was recorded.",
+        type=AttributeType.STRING,
+        keys=("app.start_phase",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="starting",
+        examples=["starting", "steady_state"],
+        changelog=[
+            ChangelogEntry(
+                version="next", prs=[842], description="Added app.start_phase attribute"
+            ),
+        ],
+        additional_context=["Not set when the SDK does not know the app start end."],
     ),
     "app.start_time": AttributeMetadata(
         brief="Formatted UTC timestamp when the user started the application.",
