@@ -42,11 +42,6 @@
         "description": "Represents one or more questions about the content supplied in state.",
         "x-otel-deviation": ["OTel does not define this definition or any of the definitions it references."],
         "properties": {
-          "type": {
-            "const": "evaluation",
-            "description": "Identifies the item as a decide request.",
-            "type": "string"
-          },
           "state": {
             "anyOf": [
               {
@@ -70,7 +65,6 @@
           }
         },
         "additionalProperties": false,
-        "required": ["type"],
         "type": "object"
       },
       "Question": {

@@ -75,7 +75,6 @@ class ExtractAnswer(TypedDict):
 
 
 class DecideResponse(TypedDict):
-    type: Literal["evaluation"]
     answers: dict[str, Answer]
 
 

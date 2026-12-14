@@ -95,7 +95,6 @@ class ExtractRequest(TypedDict):
 
 
 class DecideRequest(TypedDict):
-    type: Literal["evaluation"]
     state: NotRequired[str | dict[str, Any] | list[Any]]
     questions: NotRequired[dict[str, Question]]
 

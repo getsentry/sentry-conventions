@@ -37,10 +37,6 @@ export type ExtractFieldType =
  */
 export interface DecideRequest {
   /**
-   * Identifies the item as a decide request.
-   */
-  type: 'evaluation';
-  /**
    * The content all questions in this request refer to.
    */
   state?:
