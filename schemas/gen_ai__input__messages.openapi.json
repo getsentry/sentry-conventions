@@ -254,6 +254,13 @@
             },
             "description": "Ordered descriptions of the score levels. Each description's position determines its score, starting at zero.",
             "type": "array"
+          },
+          "descriptions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Descriptions of the score levels, keyed by score value. A level without a description is interpreted by its criteria entry alone.",
+            "type": "object"
           }
         },
         "additionalProperties": false,
