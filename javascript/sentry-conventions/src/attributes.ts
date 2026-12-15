@@ -25914,7 +25914,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['gen_ai.cost.total_tokens', 'gen_ai.usage.total_cost'],
     changelog: [
-      { version: 'next', description: 'Added gen_ai.usage.total_cost alias' },
+      { version: 'next', prs: [857], description: 'Added gen_ai.usage.total_cost alias' },
       { version: '0.5.0', prs: [264] },
       { version: '0.4.0', prs: [228] },
       { version: '0.1.0', prs: [53] },
@@ -31178,7 +31178,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 12.34,
     aliases: ['ai.total_cost', 'gen_ai.usage.total_cost'],
     changelog: [
-      { version: 'next', description: 'Added gen_ai.usage.total_cost alias' },
+      { version: 'next', prs: [857], description: 'Added gen_ai.usage.total_cost alias' },
       { version: '0.35.0', prs: [815], description: 'Added search_alias with type currency' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
       { version: '0.5.0', prs: [264] },
@@ -32568,6 +32568,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       {
         version: 'next',
+        prs: [857],
         description: 'Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens',
       },
     ],

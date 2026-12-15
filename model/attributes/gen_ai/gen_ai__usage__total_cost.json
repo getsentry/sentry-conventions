@@ -21,6 +21,7 @@
   "changelog": [
     {
       "version": "next",
+      "prs": [857],
       "description": "Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens"
     }
   ]

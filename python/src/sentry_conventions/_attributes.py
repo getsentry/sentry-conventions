@@ -13222,7 +13222,9 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["gen_ai.cost.total_tokens", "gen_ai.usage.total_cost"],
         changelog=[
             ChangelogEntry(
-                version="next", description="Added gen_ai.usage.total_cost alias"
+                version="next",
+                prs=[857],
+                description="Added gen_ai.usage.total_cost alias",
             ),
             ChangelogEntry(version="0.5.0", prs=[264]),
             ChangelogEntry(version="0.4.0", prs=[228]),
@@ -19670,7 +19672,9 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.total_cost", "gen_ai.usage.total_cost"],
         changelog=[
             ChangelogEntry(
-                version="next", description="Added gen_ai.usage.total_cost alias"
+                version="next",
+                prs=[857],
+                description="Added gen_ai.usage.total_cost alias",
             ),
             ChangelogEntry(
                 version="0.35.0",
@@ -21265,6 +21269,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         changelog=[
             ChangelogEntry(
                 version="next",
+                prs=[857],
                 description="Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens",
             ),
         ],

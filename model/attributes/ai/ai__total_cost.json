@@ -20,6 +20,7 @@
   "changelog": [
     {
       "version": "next",
+      "prs": [857],
       "description": "Added gen_ai.usage.total_cost alias"
     },
     {
