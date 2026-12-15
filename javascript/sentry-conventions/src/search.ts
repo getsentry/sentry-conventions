@@ -2500,6 +2500,11 @@ export const SEARCH_GEN_AI__USAGE__PROMPT_TOKENS = 'gen_ai.usage.prompt_tokens';
 export const SEARCH_GEN_AI__USAGE__REASONING__OUTPUT_TOKENS = 'gen_ai.usage.reasoning.output_tokens';
 
 /**
+ * Search name for {@link attributes.GEN_AI_USAGE_TOTAL_COST}. `gen_ai.usage.total_cost`
+ */
+export const SEARCH_GEN_AI__USAGE__TOTAL_COST = 'gen_ai.usage.total_cost';
+
+/**
  * Search name for {@link attributes.GEN_AI_USAGE_TOTAL_TOKENS}. `gen_ai.usage.total_tokens`
  */
 export const SEARCH_GEN_AI__USAGE__TOTAL_TOKENS = 'gen_ai.usage.total_tokens';
@@ -6314,6 +6319,7 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__USAGE__OUTPUT_TOKENS__REASONING
   | typeof SEARCH_GEN_AI__USAGE__PROMPT_TOKENS
   | typeof SEARCH_GEN_AI__USAGE__REASONING__OUTPUT_TOKENS
+  | typeof SEARCH_GEN_AI__USAGE__TOTAL_COST
   | typeof SEARCH_GEN_AI__USAGE__TOTAL_TOKENS
   | typeof SEARCH_GRAPHQL__DOCUMENT
   | typeof SEARCH_GRAPHQL__OPERATION__NAME
@@ -7275,7 +7281,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.cost.total_tokens',
     type: 'currency',
     brief: 'The total cost for the tokens used.',
-    deprecationChain: ['gen_ai.cost.total_tokens', 'ai.total_cost'],
+    deprecationChain: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
   },
   'ai.total_tokens.used': {
     canonicalName: 'gen_ai.usage.total_tokens',
@@ -9332,7 +9338,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'gen_ai.cost.total_tokens',
     type: 'currency',
     brief: 'The total cost for the tokens used.',
-    deprecationChain: ['gen_ai.cost.total_tokens', 'ai.total_cost'],
+    deprecationChain: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
   },
   'gen_ai.embeddings.input': {
     canonicalName: 'gen_ai.embeddings.input',
@@ -9838,6 +9844,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'integer',
     brief: 'The number of tokens used for reasoning to create the AI output.',
     deprecationChain: ['gen_ai.usage.reasoning.output_tokens', 'gen_ai.usage.output_tokens.reasoning'],
+  },
+  'gen_ai.usage.total_cost': {
+    canonicalName: 'gen_ai.cost.total_tokens',
+    type: 'currency',
+    brief: 'The total cost of the GenAI request in USD, as reported by the provider or gateway.',
+    deprecationChain: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
   },
   'gen_ai.usage.total_tokens': {
     canonicalName: 'gen_ai.usage.total_tokens',

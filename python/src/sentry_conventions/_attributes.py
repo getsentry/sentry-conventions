@@ -584,7 +584,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.cost.total_tokens
+    Aliases: gen_ai.cost.total_tokens, gen_ai.usage.total_cost
     DEPRECATED: Use gen_ai.cost.total_tokens instead
     Example: 12.34
     """
@@ -4502,7 +4502,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: ai.total_cost
+    Aliases: ai.total_cost, gen_ai.usage.total_cost
     Example: 12.34
     """
 
@@ -5323,6 +5323,19 @@ class ATTRIBUTE:
     Visibility: public
     Aliases: gen_ai.usage.output_tokens.reasoning
     Example: 30
+    """
+
+    # Path: model/attributes/gen_ai/gen_ai__usage__total_cost.json
+    GEN_AI_USAGE_TOTAL_COST = "gen_ai.usage.total_cost"
+    """The total cost of the GenAI request in USD, as reported by the provider or gateway.
+
+    Type: float
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: gen_ai.cost.total_tokens, ai.total_cost
+    DEPRECATED: Use gen_ai.cost.total_tokens instead
+    Example: 0.72
     """
 
     # Path: model/attributes/gen_ai/gen_ai__usage__total_tokens.json
@@ -13197,6 +13210,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         keys=(
             "gen_ai.cost.total_tokens",
             "ai.total_cost",
+            "gen_ai.usage.total_cost",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
@@ -13205,8 +13219,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="gen_ai.cost.total_tokens", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["gen_ai.cost.total_tokens"],
+        aliases=["gen_ai.cost.total_tokens", "gen_ai.usage.total_cost"],
         changelog=[
+            ChangelogEntry(
+                version="next", description="Added gen_ai.usage.total_cost alias"
+            ),
             ChangelogEntry(version="0.5.0", prs=[264]),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.1.0", prs=[53]),
@@ -19644,13 +19661,17 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         keys=(
             "gen_ai.cost.total_tokens",
             "ai.total_cost",
+            "gen_ai.usage.total_cost",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example=12.34,
-        aliases=["ai.total_cost"],
+        aliases=["ai.total_cost", "gen_ai.usage.total_cost"],
         changelog=[
+            ChangelogEntry(
+                version="next", description="Added gen_ai.usage.total_cost alias"
+            ),
             ChangelogEntry(
                 version="0.35.0",
                 prs=[815],
@@ -21223,6 +21244,34 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans.",
             "This is a subset of gen_ai.usage.output_tokens, not an independent count. Do not sum this with gen_ai.usage.output_tokens — it is already included.",
         ],
+    ),
+    "gen_ai.usage.total_cost": AttributeMetadata(
+        brief="The total cost of the GenAI request in USD, as reported by the provider or gateway.",
+        type=AttributeType.DOUBLE,
+        keys=(
+            "gen_ai.cost.total_tokens",
+            "ai.total_cost",
+            "gen_ai.usage.total_cost",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=0.72,
+        examples=[0.72],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.cost.total_tokens", status=DeprecationStatus.BACKFILL
+        ),
+        aliases=["gen_ai.cost.total_tokens", "ai.total_cost"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                description="Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens",
+            ),
+        ],
+        additional_context=[
+            "OpenRouter Broadcast sends this attribute. It is not an OTel semantic convention."
+        ],
+        search_alias=SearchAlias(name="gen_ai.usage.total_cost", type="currency"),
     ),
     "gen_ai.usage.total_tokens": AttributeMetadata(
         brief="The total number of tokens used to process the prompt. (input tokens plus output tokens)",

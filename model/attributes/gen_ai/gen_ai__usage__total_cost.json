@@ -1,0 +1,27 @@
+{
+  "key": "gen_ai.usage.total_cost",
+  "brief": "The total cost of the GenAI request in USD, as reported by the provider or gateway.",
+  "type": "double",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": [0.72],
+  "alias": ["gen_ai.cost.total_tokens", "ai.total_cost"],
+  "additional_context": ["OpenRouter Broadcast sends this attribute. It is not an OTel semantic convention."],
+  "deprecation": {
+    "_status": "backfill",
+    "replacement": "gen_ai.cost.total_tokens"
+  },
+  "visibility": "public",
+  "search_alias": {
+    "name": "gen_ai.usage.total_cost",
+    "type": "currency"
+  },
+  "changelog": [
+    {
+      "version": "next",
+      "description": "Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens"
+    }
+  ]
+}

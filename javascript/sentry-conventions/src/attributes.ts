@@ -1089,7 +1089,7 @@ export type AI_TOP_P_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_COST_TOTAL_TOKENS} `gen_ai.cost.total_tokens`
+ * Aliases: {@link GEN_AI_COST_TOTAL_TOKENS} `gen_ai.cost.total_tokens`, {@link GEN_AI_USAGE_TOTAL_COST} `gen_ai.usage.total_cost`
  *
  * @deprecated Use {@link GEN_AI_COST_TOTAL_TOKENS} (gen_ai.cost.total_tokens) instead
  * @example 12.34
@@ -8470,7 +8470,7 @@ export type GEN_AI_COST_REASONING_OUTPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link AI_TOTAL_COST} `ai.total_cost`
+ * Aliases: {@link AI_TOTAL_COST} `ai.total_cost`, {@link GEN_AI_USAGE_TOTAL_COST} `gen_ai.usage.total_cost`
  *
  * @example 12.34
  */
@@ -9996,6 +9996,30 @@ export const GEN_AI_USAGE_REASONING_OUTPUT_TOKENS = 'gen_ai.usage.reasoning.outp
  * Type for {@link GEN_AI_USAGE_REASONING_OUTPUT_TOKENS} gen_ai.usage.reasoning.output_tokens
  */
 export type GEN_AI_USAGE_REASONING_OUTPUT_TOKENS_TYPE = number;
+
+// Path: model/attributes/gen_ai/gen_ai__usage__total_cost.json
+
+/**
+ * The total cost of the GenAI request in USD, as reported by the provider or gateway. `gen_ai.usage.total_cost`
+ *
+ * Attribute Value Type: `number` {@link GEN_AI_USAGE_TOTAL_COST_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_COST_TOTAL_TOKENS} `gen_ai.cost.total_tokens`, {@link AI_TOTAL_COST} `ai.total_cost`
+ *
+ * @deprecated Use {@link GEN_AI_COST_TOTAL_TOKENS} (gen_ai.cost.total_tokens) instead
+ * @example 0.72
+ */
+export const GEN_AI_USAGE_TOTAL_COST = 'gen_ai.usage.total_cost';
+
+/**
+ * Type for {@link GEN_AI_USAGE_TOTAL_COST} gen_ai.usage.total_cost
+ */
+export type GEN_AI_USAGE_TOTAL_COST_TYPE = number;
 
 // Path: model/attributes/gen_ai/gen_ai__usage__total_tokens.json
 
@@ -23418,6 +23442,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.usage.output_tokens.reasoning': 'integer',
   'gen_ai.usage.prompt_tokens': 'integer',
   'gen_ai.usage.reasoning.output_tokens': 'integer',
+  'gen_ai.usage.total_cost': 'double',
   'gen_ai.usage.total_tokens': 'integer',
   'graphql.document': 'string',
   'graphql.operation.name': 'string',
@@ -24431,6 +24456,7 @@ export type AttributeName =
   | typeof GEN_AI_USAGE_OUTPUT_TOKENS_REASONING
   | typeof GEN_AI_USAGE_PROMPT_TOKENS
   | typeof GEN_AI_USAGE_REASONING_OUTPUT_TOKENS
+  | typeof GEN_AI_USAGE_TOTAL_COST
   | typeof GEN_AI_USAGE_TOTAL_TOKENS
   | typeof GRAPHQL_DOCUMENT
   | typeof GRAPHQL_OPERATION_NAME
@@ -25875,7 +25901,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'ai.total_cost': {
     brief: 'The total cost for the tokens used.',
     type: 'double',
-    keys: ['gen_ai.cost.total_tokens', 'ai.total_cost'],
+    keys: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -25886,8 +25912,9 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.cost.total_tokens',
       status: 'backfill',
     },
-    aliases: ['gen_ai.cost.total_tokens'],
+    aliases: ['gen_ai.cost.total_tokens', 'gen_ai.usage.total_cost'],
     changelog: [
+      { version: 'next', description: 'Added gen_ai.usage.total_cost alias' },
       { version: '0.5.0', prs: [264] },
       { version: '0.4.0', prs: [228] },
       { version: '0.1.0', prs: [53] },
@@ -31142,15 +31169,16 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'gen_ai.cost.total_tokens': {
     brief: 'The total cost for the tokens used.',
     type: 'double',
-    keys: ['gen_ai.cost.total_tokens', 'ai.total_cost'],
+    keys: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: false,
     visibility: 'public',
     example: 12.34,
-    aliases: ['ai.total_cost'],
+    aliases: ['ai.total_cost', 'gen_ai.usage.total_cost'],
     changelog: [
+      { version: 'next', description: 'Added gen_ai.usage.total_cost alias' },
       { version: '0.35.0', prs: [815], description: 'Added search_alias with type currency' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
       { version: '0.5.0', prs: [264] },
@@ -32520,6 +32548,34 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       'This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans.',
       'This is a subset of gen_ai.usage.output_tokens, not an independent count. Do not sum this with gen_ai.usage.output_tokens — it is already included.',
     ],
+  },
+  'gen_ai.usage.total_cost': {
+    brief: 'The total cost of the GenAI request in USD, as reported by the provider or gateway.',
+    type: 'double',
+    keys: ['gen_ai.cost.total_tokens', 'ai.total_cost', 'gen_ai.usage.total_cost'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 0.72,
+    examples: [0.72],
+    deprecation: {
+      replacement: 'gen_ai.cost.total_tokens',
+      status: 'backfill',
+    },
+    aliases: ['gen_ai.cost.total_tokens', 'ai.total_cost'],
+    changelog: [
+      {
+        version: 'next',
+        description: 'Added gen_ai.usage.total_cost attribute, deprecated in favor of gen_ai.cost.total_tokens',
+      },
+    ],
+    additionalContext: ['OpenRouter Broadcast sends this attribute. It is not an OTel semantic convention.'],
+    searchAlias: {
+      name: 'gen_ai.usage.total_cost',
+      type: 'currency',
+    },
   },
   'gen_ai.usage.total_tokens': {
     brief: 'The total number of tokens used to process the prompt. (input tokens plus output tokens)',
@@ -42814,6 +42870,7 @@ export type Attributes = {
   [GEN_AI_USAGE_OUTPUT_TOKENS_REASONING]?: GEN_AI_USAGE_OUTPUT_TOKENS_REASONING_TYPE;
   [GEN_AI_USAGE_PROMPT_TOKENS]?: GEN_AI_USAGE_PROMPT_TOKENS_TYPE;
   [GEN_AI_USAGE_REASONING_OUTPUT_TOKENS]?: GEN_AI_USAGE_REASONING_OUTPUT_TOKENS_TYPE;
+  [GEN_AI_USAGE_TOTAL_COST]?: GEN_AI_USAGE_TOTAL_COST_TYPE;
   [GEN_AI_USAGE_TOTAL_TOKENS]?: GEN_AI_USAGE_TOTAL_TOKENS_TYPE;
   [GRAPHQL_DOCUMENT]?: GRAPHQL_DOCUMENT_TYPE;
   [GRAPHQL_OPERATION_NAME]?: GRAPHQL_OPERATION_NAME_TYPE;

@@ -7,7 +7,7 @@
   },
   "is_in_otel": false,
   "example": 12.34,
-  "alias": ["gen_ai.cost.total_tokens"],
+  "alias": ["gen_ai.cost.total_tokens", "gen_ai.usage.total_cost"],
   "deprecation": {
     "_status": "backfill",
     "replacement": "gen_ai.cost.total_tokens"
@@ -18,6 +18,10 @@
     "type": "currency"
   },
   "changelog": [
+    {
+      "version": "next",
+      "description": "Added gen_ai.usage.total_cost alias"
+    },
     {
       "version": "0.5.0",
       "prs": [264]

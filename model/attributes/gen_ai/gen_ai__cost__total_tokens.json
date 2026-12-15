@@ -11,13 +11,17 @@
     "This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to calculate total cost, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans.",
     "Despite the name 'cost.total_tokens', this value is cost in USD, not a token count. For token counts, use gen_ai.usage.total_tokens."
   ],
-  "alias": ["ai.total_cost"],
+  "alias": ["ai.total_cost", "gen_ai.usage.total_cost"],
   "visibility": "public",
   "search_alias": {
     "name": "gen_ai.cost.total_tokens",
     "type": "currency"
   },
   "changelog": [
+    {
+      "version": "next",
+      "description": "Added gen_ai.usage.total_cost alias"
+    },
     {
       "version": "0.35.0",
       "prs": [815],
