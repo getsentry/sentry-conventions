@@ -31218,6 +31218,11 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['ai.texts', 'ai.prompt.messages', 'gen_ai.prompt', 'ai.prompt'],
     changelog: [
       {
+        version: 'next',
+        prs: [855],
+        description: 'Accept score level `descriptions` on `gen_ai.decide` score questions.',
+      },
+      {
         version: '0.37.0',
         prs: [832, 833],
         description: 'Remove informal format descriptions to prevent duplication with the structured schema.',

@@ -19721,6 +19721,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.texts", "ai.prompt.messages", "gen_ai.prompt", "ai.prompt"],
         changelog=[
             ChangelogEntry(
+                version="next",
+                prs=[855],
+                description="Accept score level `descriptions` on `gen_ai.decide` score questions.",
+            ),
+            ChangelogEntry(
                 version="0.37.0",
                 prs=[832, 833],
                 description="Remove informal format descriptions to prevent duplication with the structured schema.",

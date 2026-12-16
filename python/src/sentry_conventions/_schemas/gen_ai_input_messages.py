@@ -25,6 +25,7 @@ class ScoreQuestion(TypedDict):
     type: Literal["score"]
     instructions: NotRequired[str | dict[str, Any] | list[Any] | None]
     criteria: NotRequired[list[str | dict[str, Any] | list[Any]]]
+    descriptions: NotRequired[dict[str, str]]
 
 
 ExtractFieldType: TypeAlias = Literal[
