@@ -11,9 +11,6 @@ targets:
   # pypi Release Targets
   - name: pypi
     includeNames: /sentry_conventions.*\.whl$/
-  - name: sentry-pypi
-    includeNames: /sentry_conventions.*\.whl$/
-    internalPypiRepo: getsentry/pypi
 
   # Google Cloud Storage Target
   # TODO: Uncomment this when we have a bucket for the model conventions json
