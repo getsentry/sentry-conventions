@@ -1184,6 +1184,16 @@ export const SEARCH_CACHE__TTL = 'cache.ttl';
 export const SEARCH_CACHE__WRITE = 'cache.write';
 
 /**
+ * Search name for {@link attributes.CACHE_CREATION_TOKENS}. `cache_creation_tokens`
+ */
+export const SEARCH_CACHE_CREATION_TOKENS = 'cache_creation_tokens';
+
+/**
+ * Search name for {@link attributes.CACHE_READ_TOKENS}. `cache_read_tokens`
+ */
+export const SEARCH_CACHE_READ_TOKENS = 'cache_read_tokens';
+
+/**
  * Search name for {@link attributes.CHANNEL}. `channel`
  */
 export const SEARCH_CHANNEL = 'channel';
@@ -2972,6 +2982,11 @@ export const SEARCH_ID = 'id';
 export const SEARCH_INP = 'inp';
 
 /**
+ * Search name for {@link attributes.INPUT_TOKENS}. `input_tokens`
+ */
+export const SEARCH_INPUT_TOKENS = 'input_tokens';
+
+/**
  * Search name for {@link attributes.INTEGRITY_BLOCKED_URL}. `integrity.blocked_url`
  */
 export const SEARCH_INTEGRITY__BLOCKED_URL = 'integrity.blocked_url';
@@ -4066,6 +4081,11 @@ export const SEARCH_OTEL__STATUS_CODE = 'otel.status_code';
  * Search name for {@link attributes.OTEL_STATUS_DESCRIPTION}. `otel.status_description`
  */
 export const SEARCH_OTEL__STATUS_DESCRIPTION = 'otel.status_description';
+
+/**
+ * Search name for {@link attributes.OUTPUT_TOKENS}. `output_tokens`
+ */
+export const SEARCH_OUTPUT_TOKENS = 'output_tokens';
 
 /**
  * Search name for {@link attributes.PAGE_SERVER_RENDERING_AGE}. `page.server_rendering.age`
@@ -6073,6 +6093,8 @@ export type AttributeSearchName =
   | typeof SEARCH_CACHE__TAGS
   | typeof SEARCH_CACHE__TTL
   | typeof SEARCH_CACHE__WRITE
+  | typeof SEARCH_CACHE_CREATION_TOKENS
+  | typeof SEARCH_CACHE_READ_TOKENS
   | typeof SEARCH_CHANNEL
   | typeof SEARCH_CLIENT__ADDRESS
   | typeof SEARCH_CLIENT__AS__NUMBER
@@ -6400,6 +6422,7 @@ export type AttributeSearchName =
   | typeof SEARCH_HTTP__USER_AGENT
   | typeof SEARCH_ID
   | typeof SEARCH_INP
+  | typeof SEARCH_INPUT_TOKENS
   | typeof SEARCH_INTEGRITY__BLOCKED_URL
   | typeof SEARCH_INTEGRITY__DESTINATION
   | typeof SEARCH_INTEGRITY__DOCUMENT_URL
@@ -6593,6 +6616,7 @@ export type AttributeSearchName =
   | typeof SEARCH_OTEL__SCOPE__VERSION
   | typeof SEARCH_OTEL__STATUS_CODE
   | typeof SEARCH_OTEL__STATUS_DESCRIPTION
+  | typeof SEARCH_OUTPUT_TOKENS
   | typeof SEARCH_PAGE__SERVER_RENDERING__AGE
   | typeof SEARCH_PAGE__SERVER_RENDERING__TYPE
   | typeof SEARCH_PARAMS__KEY
@@ -8263,6 +8287,20 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'boolean',
     brief: 'If the cache operation resulted in a write to the cache.',
     deprecationChain: ['cache.write'],
+  },
+  cache_creation_tokens: {
+    canonicalName: 'cache_creation_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: ['cache_creation_tokens'],
+  },
+  cache_read_tokens: {
+    canonicalName: 'cache_read_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: ['cache_read_tokens'],
   },
   channel: {
     canonicalName: 'channel',
@@ -10421,6 +10459,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The value of the recorded Interaction to Next Paint (INP) web vital',
     deprecationChain: ['browser.web_vital.inp.value', 'inp'],
   },
+  input_tokens: {
+    canonicalName: 'input_tokens',
+    type: 'integer',
+    brief:
+      "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+    deprecationChain: ['input_tokens'],
+  },
   'integrity.blocked_url': {
     canonicalName: 'integrity.blocked_url',
     type: 'string',
@@ -11648,6 +11693,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'Description of the Status if it has a value, otherwise not set.',
     deprecationChain: ['otel.status_description'],
+  },
+  output_tokens: {
+    canonicalName: 'output_tokens',
+    type: 'integer',
+    brief: "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    deprecationChain: ['output_tokens'],
   },
   'page.server_rendering.age': {
     canonicalName: 'page.server_rendering.age',
