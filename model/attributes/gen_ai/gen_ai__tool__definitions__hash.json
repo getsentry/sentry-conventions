@@ -1,0 +1,23 @@
+{
+  "key": "gen_ai.tool.definitions.hash",
+  "brief": "A hash of the tool definitions in the request. Compare it between calls to see whether the tools changed.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "never"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["d02cb9adda84be28"],
+  "additional_context": [
+    "Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare this value, `gen_ai.system_instructions.hash`, and `gen_ai.request.model` with the previous call. If all three match, the provider cache expired. If one changed, the app changed that part of the cached prompt prefix.",
+    "Value: the first 16 hex characters of the SHA-256 of the `tools` request parameter, serialized as compact JSON the way the provider client sends it. Key order and `cache_control` breakpoints are part of the input. The example is the hash of `[{\"name\":\"get_weather\",\"description\":\"Get the weather for a location\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"location\":{\"type\":\"string\"}},\"required\":[\"location\"]}}]`.",
+    "SDKs set it even when they do not record `gen_ai.tool.definitions`. Compare values only between spans from the same SDK and `gen_ai.provider.name`."
+  ],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [844],
+      "description": "Added gen_ai.tool.definitions.hash attribute"
+    }
+  ]
+}
