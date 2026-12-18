@@ -1,0 +1,61 @@
+{
+  "openapi": "3.2.1",
+  "info": {
+    "title": "GenAI Execute Tool Span",
+    "description": "Describes tool execution span.",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "ExecuteToolSpanAttributes": {
+        "description": "Attributes of a gen_ai.execute_tool span.",
+        "allOf": [
+          {
+            "$ref": "../common.openapi.json#/components/schemas/CommonSpanAttributes"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sentry.op": {
+                "type": "string",
+                "const": "gen_ai.execute_tool"
+              },
+              "gen_ai.operation.name": {
+                "type": "string",
+                "const": "execute_tool"
+              },
+              "gen_ai.tool.name": {
+                "type": "string"
+              },
+              "gen_ai.tool.description": {
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "type": "string"
+              },
+              "gen_ai.pipeline.name": {
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__tool__call__arguments.openapi.json#/components/schemas/ToolCallArguments"
+                }
+              },
+              "gen_ai.tool.call.result": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__tool__call__result.openapi.json#/components/schemas/ToolCallResult"
+                }
+              }
+            },
+            "required": ["sentry.op", "gen_ai.operation.name", "gen_ai.tool.name"]
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    }
+  }
+}
