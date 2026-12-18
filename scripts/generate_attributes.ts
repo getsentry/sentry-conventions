@@ -11,6 +11,7 @@ interface GenerateAttributesOptions {
   jsOutputFilePath: string;
   jsSearchOutputFilePath: string;
   pythonOutputFilePath: string;
+  javaOutputFilePath: string;
 }
 
 type ParsedAttribute = {
@@ -195,6 +196,9 @@ export async function generateAttributes(options?: Partial<GenerateAttributesOpt
       : path.join(repositoryRoot, 'javascript', 'sentry-conventions', 'src', 'search.ts'));
   const pythonOutputFilePath =
     options?.pythonOutputFilePath ?? path.join(repositoryRoot, 'python', 'src', 'sentry_conventions', '_attributes.py');
+  const javaOutputFilePath =
+    options?.javaOutputFilePath ??
+    path.join(repositoryRoot, 'java', 'src', 'main', 'java', 'io', 'sentry', 'conventions', 'SentryAttributes.java');
   const jsSchemaOutputDir = path.join(path.dirname(jsOutputFilePath), '_schemas');
   const pythonSchemaOutputDir = path.join(path.dirname(pythonOutputFilePath), '_schemas');
 
@@ -219,6 +223,9 @@ export async function generateAttributes(options?: Partial<GenerateAttributesOpt
 
   // Generate and write Python code
   writeToPython(parsedAttributes, pythonOutputFilePath);
+
+  // Generate and write Java code
+  writeToJava(parsedAttributes, javaOutputFilePath);
 }
 
 async function getAllJsonFiles(dir: string): Promise<string[]> {
@@ -845,6 +852,101 @@ function convertToPythonLiteral(value: AttributeValue | AttributeValue[] | undef
     return `[${items.join(', ')}]`;
   }
   return JSON.stringify(value);
+}
+
+function writeToJava(parsedAttributes: ParsedAttribute[], outputFilePath: string) {
+  let content = '// This is an auto-generated file. Do not edit!\n\n';
+  content += 'package io.sentry.conventions;\n\n';
+  content += 'import org.jetbrains.annotations.ApiStatus;\n\n';
+  content += '/** Contains all attribute names, as defined in the Sentry Semantic Conventions registry. */\n';
+  content += '@ApiStatus.Internal\n';
+  content += 'public final class SentryAttributes {\n\n';
+  content += '  private SentryAttributes() {}\n';
+
+  for (const { file, attributeJson } of parsedAttributes) {
+    const { key, has_dynamic_suffix, deprecation } = attributeJson;
+    const constantName = getConstantName(key, !!deprecation);
+
+    content += `\n  // Path: model/attributes/${file}\n`;
+    content += javaConstant(constantName, key, getJavadoc(attributeJson), getJavaDeprecationTag(deprecation));
+
+    if (has_dynamic_suffix) {
+      const baseName = `${constantName}_BASE`;
+      const baseDoc = `Base key for {@link #${constantName}}. Use with a dynamic suffix, e.g. {@code ${baseName} + "." + key}.`;
+      const replacementHasBase = parsedAttributes.some(
+        ({ attributeJson }) => attributeJson.key === deprecation?.replacement && attributeJson.has_dynamic_suffix,
+      );
+      const baseDeprecationTag = getJavaDeprecationTag(deprecation, replacementHasBase);
+      content += `\n${javaConstant(baseName, getDynamicSuffixBase(key), baseDoc, baseDeprecationTag)}`;
+    }
+  }
+
+  content += '}\n';
+
+  fs.mkdirSync(path.dirname(outputFilePath), { recursive: true });
+  fs.writeFileSync(outputFilePath, content);
+  console.log(`Generated Java attributes file at: ${outputFilePath}`);
+}
+
+function javaConstant(name: string, value: string, doc: string, deprecationTag?: string): string {
+  const javadoc = deprecationTag ? `${doc}\n\n${deprecationTag}` : doc;
+  let content = '  /**\n';
+  for (const line of javadoc.split('\n')) {
+    content += line ? `   * ${line}\n` : '   *\n';
+  }
+  content += '   */\n';
+  if (deprecationTag) {
+    content += '  @Deprecated\n';
+  }
+  content += `  public static final String ${name} = "${value}";\n`;
+  return content;
+}
+
+// Lists the same details, in the same order, as the Python docstrings.
+function getJavadoc(attributeJson: AttributeJson): string {
+  const { brief, type, apply_scrubbing, is_in_otel, enum_values, has_dynamic_suffix, alias } = attributeJson;
+
+  const details = [
+    `Type: ${type}`,
+    `Apply Scrubbing: ${apply_scrubbing.key}${apply_scrubbing.reason ? ` - ${apply_scrubbing.reason}` : ''}`,
+    `Defined in OTEL: ${is_in_otel ? 'Yes' : 'No'}`,
+    `Visibility: ${getVisibility(attributeJson)}`,
+  ];
+  if (enum_values && enum_values.length > 0) {
+    details.push('Well-defined Values:');
+    details.push(...enum_values.map(({ value, brief }) => `- \`${value}\`${brief ? ` - ${brief}` : ''}`));
+  }
+  if (has_dynamic_suffix) {
+    details.push('Has Dynamic Suffix: true');
+  }
+  if (alias && alias.length > 0) {
+    details.push(`Aliases: ${alias.join(', ')}`);
+  }
+  for (const example of getAttributeExamples(attributeJson) ?? []) {
+    details.push(`Example: ${JSON.stringify(example)}`);
+  }
+
+  return `${escapeJavadoc(brief)}\n\n<p>${details.map(escapeJavadoc).join('<br>\n')}`;
+}
+
+// With `linkToBase`, the tag points to the `_BASE` constant of the replacement.
+function getJavaDeprecationTag(deprecation: AttributeJson['deprecation'], linkToBase = false): string | undefined {
+  if (!deprecation) {
+    return undefined;
+  }
+  const { replacement, reason } = deprecation;
+  let note = 'No replacement at this time';
+  if (replacement) {
+    const constantName = `${getConstantName(replacement, false)}${linkToBase ? '_BASE' : ''}`;
+    const key = linkToBase ? getDynamicSuffixBase(replacement) : replacement;
+    note = `Use {@link #${constantName}} (${escapeJavadoc(key)}) instead`;
+  }
+  return `@deprecated ${note}${reason ? ` - ${escapeJavadoc(reason)}` : ''}`;
+}
+
+// Javadoc is HTML, so a placeholder such as `<key>` would be read as a tag.
+function escapeJavadoc(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
 function generateMetadataTypes(): string {

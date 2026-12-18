@@ -16,6 +16,7 @@ describe('generateAttributes', () => {
     const attributesDir = path.join(temporaryDirectory, 'attributes');
     const jsOutputFilePath = path.join(temporaryDirectory, 'attributes.ts');
     const pythonOutputFilePath = path.join(temporaryDirectory, '_attributes.py');
+    const javaOutputFilePath = path.join(temporaryDirectory, 'SentryAttributes.java');
     fs.mkdirSync(attributesDir);
     fs.mkdirSync(path.join(temporaryDirectory, '_schemas', 'shared'), { recursive: true });
 
@@ -37,7 +38,7 @@ describe('generateAttributes', () => {
         );
       }
 
-      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath });
+      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath, javaOutputFilePath });
 
       const javascript = fs.readFileSync(jsOutputFilePath, 'utf8');
       const python = fs.readFileSync(pythonOutputFilePath, 'utf8');
@@ -63,6 +64,7 @@ describe('generateAttributes', () => {
     const attributesDir = path.join(temporaryDirectory, 'attributes');
     const jsOutputFilePath = path.join(temporaryDirectory, 'attributes.ts');
     const pythonOutputFilePath = path.join(temporaryDirectory, '_attributes.py');
+    const javaOutputFilePath = path.join(temporaryDirectory, 'SentryAttributes.java');
     fs.mkdirSync(attributesDir);
     fs.mkdirSync(path.join(temporaryDirectory, '_schemas', 'shared'), { recursive: true });
     fs.writeFileSync(
@@ -91,7 +93,7 @@ describe('generateAttributes', () => {
     );
 
     try {
-      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath });
+      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath, javaOutputFilePath });
 
       const javascript = fs.readFileSync(jsOutputFilePath, 'utf8');
       expect(javascript).toContain('* @example "first"');
@@ -118,6 +120,7 @@ describe('generateAttributes', () => {
     const attributesDir = path.join(temporaryDirectory, 'attributes');
     const jsOutputFilePath = path.join(temporaryDirectory, 'attributes.ts');
     const pythonOutputFilePath = path.join(temporaryDirectory, '_attributes.py');
+    const javaOutputFilePath = path.join(temporaryDirectory, 'SentryAttributes.java');
     fs.mkdirSync(attributesDir);
     fs.mkdirSync(path.join(temporaryDirectory, '_schemas', 'shared'), { recursive: true });
 
@@ -206,7 +209,7 @@ describe('generateAttributes', () => {
     }
 
     try {
-      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath });
+      await generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath, javaOutputFilePath });
 
       const javascript = fs.readFileSync(jsOutputFilePath, 'utf8');
       const search = fs.readFileSync(path.join(temporaryDirectory, 'search.ts'), 'utf8');
@@ -310,6 +313,7 @@ describe('generateAttributes', () => {
     const attributesDir = path.join(temporaryDirectory, 'attributes');
     const jsOutputFilePath = path.join(temporaryDirectory, 'attributes.ts');
     const pythonOutputFilePath = path.join(temporaryDirectory, '_attributes.py');
+    const javaOutputFilePath = path.join(temporaryDirectory, 'SentryAttributes.java');
     fs.mkdirSync(attributesDir);
     fs.mkdirSync(path.join(temporaryDirectory, '_schemas', 'shared'), { recursive: true });
 
@@ -329,9 +333,9 @@ describe('generateAttributes', () => {
     }
 
     try {
-      await expect(generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath })).rejects.toThrow(
-        'Duplicate search aliases found:\n  "duplicate.alias": "first.attribute", "second.attribute"',
-      );
+      await expect(
+        generateAttributes({ attributesDir, jsOutputFilePath, pythonOutputFilePath, javaOutputFilePath }),
+      ).rejects.toThrow('Duplicate search aliases found:\n  "duplicate.alias": "first.attribute", "second.attribute"');
     } finally {
       fs.rmSync(temporaryDirectory, { recursive: true });
     }
