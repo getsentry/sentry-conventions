@@ -4,7 +4,12 @@ import * as path from 'node:path';
 import { compile } from 'json-schema-to-typescript';
 import { TS_BANNER_COMMENT, stripRootReferenceComments } from './generate_attributes';
 
-type Schemas = Record<string, { properties: Record<string, { $ref?: string; contentSchema?: { $ref: string } }> }>;
+type SpanSchema = {
+  $ref?: string;
+  allOf?: SpanSchema[];
+  properties?: Record<string, { $ref?: string; contentSchema?: { $ref: string } }>;
+};
+type Schemas = Record<string, SpanSchema>;
 
 export async function generateSpans() {
   const repositoryRoot = path.join(__dirname, '..');
@@ -20,12 +25,19 @@ export async function generateSpans() {
     if (!schemas) continue;
 
     const valueTypes = new Map<string, { refFile: string; modulePath: string }>();
-    for (const { properties } of Object.values(schemas)) {
-      for (const [key, { contentSchema }] of Object.entries(properties)) {
+    const spanTypes = new Map<string, string>();
+    for (const schema of Object.values(schemas).flatMap((schema) => [schema, ...(schema.allOf ?? [])])) {
+      if (schema.$ref) {
+        const [relativeRefFile, pointer] = schema.$ref.split('#');
+        const refFile = path.resolve(path.dirname(openapiFile), relativeRefFile!);
+        schema.$ref = `${refFile}#${pointer}`;
+        spanTypes.set(pointer!.split('/').pop()!, path.basename(refFile, '.openapi.json').replaceAll('__', '_'));
+      }
+      for (const [key, { contentSchema }] of Object.entries(schema.properties ?? {})) {
         if (!contentSchema) continue;
         const [relativeRefFile, pointer] = contentSchema.$ref.split('#');
         const refFile = path.resolve(path.dirname(openapiFile), relativeRefFile!);
-        properties[key] = { $ref: `${refFile}#${pointer}` };
+        schema.properties![key] = { $ref: `${refFile}#${pointer}` };
         valueTypes.set(pointer!.split('/').pop()!, {
           refFile,
           modulePath: path
@@ -43,11 +55,15 @@ export async function generateSpans() {
         declareExternallyReferenced: false,
         unreachableDefinitions: true,
         unknownAny: true,
+        additionalProperties: false,
       }),
     );
-    const tsImports = [...valueTypes]
+    const tsImports = [
+      ...[...spanTypes].map(([name, spanModulePath]) => [name, `./${spanModulePath}`] as const),
+      ...[...valueTypes].map(([name, valueType]) => [name, `../${valueType.modulePath}`] as const),
+    ]
       .filter(([name]) => new RegExp(String.raw`\b${name}\b`).test(tsSource))
-      .map(([name, valueType]) => `import type { ${name} } from '../${valueType.modulePath}';\n`);
+      .map(([name, importPath]) => `import type { ${name} } from '${importPath}';\n`);
     fs.writeFileSync(
       path.join(jsOutputDir, `${modulePath}.ts`),
       tsSource.replace(TS_BANNER_COMMENT, `${TS_BANNER_COMMENT}\n\n${tsImports.join('')}`),
@@ -60,6 +76,8 @@ export async function generateSpans() {
       'uv',
       [
         'run',
+        '--project',
+        'python',
         '--group',
         'schema-codegen',
         'datamodel-codegen',
@@ -73,7 +91,7 @@ export async function generateSpans() {
         path.join(pythonOutputDir, `${modulePath}.py`),
         ...(refMappings.length > 0 ? ['--external-ref-mapping', ...refMappings] : []),
       ],
-      { cwd: path.join(repositoryRoot, 'python'), stdio: 'pipe', input: JSON.stringify(document) },
+      { cwd: repositoryRoot, stdio: 'pipe', input: JSON.stringify(document) },
     );
   }
 }

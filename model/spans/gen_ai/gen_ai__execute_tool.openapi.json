@@ -9,48 +9,52 @@
     "schemas": {
       "ExecuteToolSpanAttributes": {
         "description": "Attributes of a gen_ai.execute_tool span.",
-        "properties": {
-          "sentry.op": {
-            "type": "string",
-            "const": "gen_ai.execute_tool"
+        "allOf": [
+          {
+            "$ref": "../common.openapi.json#/components/schemas/CommonSpanAttributes"
           },
-          "sentry.origin": {
-            "type": "string"
-          },
-          "gen_ai.operation.name": {
-            "type": "string",
-            "const": "execute_tool"
-          },
-          "gen_ai.tool.name": {
-            "type": "string"
-          },
-          "gen_ai.tool.description": {
-            "type": "string"
-          },
-          "gen_ai.agent.name": {
-            "type": "string"
-          },
-          "gen_ai.pipeline.name": {
-            "type": "string"
-          },
-          "gen_ai.tool.call.arguments": {
-            "type": "string",
-            "contentMediaType": "application/json",
-            "contentSchema": {
-              "$ref": "../../../schemas/gen_ai__tool__call__arguments.openapi.json#/components/schemas/ToolCallArguments"
-            }
-          },
-          "gen_ai.tool.call.result": {
-            "type": "string",
-            "contentMediaType": "application/json",
-            "contentSchema": {
-              "$ref": "../../../schemas/gen_ai__tool__call__result.openapi.json#/components/schemas/ToolCallResult"
-            }
+          {
+            "type": "object",
+            "properties": {
+              "sentry.op": {
+                "type": "string",
+                "const": "gen_ai.execute_tool"
+              },
+              "gen_ai.operation.name": {
+                "type": "string",
+                "const": "execute_tool"
+              },
+              "gen_ai.tool.name": {
+                "type": "string"
+              },
+              "gen_ai.tool.description": {
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "type": "string"
+              },
+              "gen_ai.pipeline.name": {
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__tool__call__arguments.openapi.json#/components/schemas/ToolCallArguments"
+                }
+              },
+              "gen_ai.tool.call.result": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__tool__call__result.openapi.json#/components/schemas/ToolCallResult"
+                }
+              }
+            },
+            "required": ["sentry.op", "gen_ai.operation.name", "gen_ai.tool.name"]
           }
-        },
-        "required": ["sentry.op", "sentry.origin", "gen_ai.operation.name", "gen_ai.tool.name"],
-        "additionalProperties": false,
-        "type": "object"
+        ],
+        "unevaluatedProperties": false
       }
     }
   }

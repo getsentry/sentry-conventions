@@ -4,14 +4,14 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
+import type { CommonSpanAttributes } from './common';
 import type { ToolCallArguments } from '../gen_ai_tool_call_arguments';
 
 /**
  * Attributes of a gen_ai.execute_tool span.
  */
-export interface ExecuteToolSpanAttributes {
+export type ExecuteToolSpanAttributes = CommonSpanAttributes & {
   'sentry.op': 'gen_ai.execute_tool';
-  'sentry.origin': string;
   'gen_ai.operation.name': 'execute_tool';
   'gen_ai.tool.name': string;
   'gen_ai.tool.description'?: string;
@@ -22,4 +22,4 @@ export interface ExecuteToolSpanAttributes {
    * Represents results returned by a tool call.
    */
   'gen_ai.tool.call.result'?: unknown;
-}
+};
