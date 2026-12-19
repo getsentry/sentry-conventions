@@ -62,6 +62,15 @@ export interface DescriptionJson {
   }[];
 }
 
+export interface MeasurementJson {
+  key: string;
+  full_name: string;
+  brief?: string;
+  unit: string;
+  platform: 'web' | 'mobile';
+  attribute?: string;
+}
+
 export interface OpFieldJson {
   name: string;
   description?: string;
