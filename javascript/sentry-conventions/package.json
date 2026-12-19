@@ -22,6 +22,18 @@
     "./op": {
       "import": "./dist/op.mjs",
       "require": "./dist/op.cjs"
+    },
+    "./name": {
+      "import": "./dist/name.mjs",
+      "require": "./dist/name.cjs"
+    },
+    "./description": {
+      "import": "./dist/description.mjs",
+      "require": "./dist/description.cjs"
+    },
+    "./measurements": {
+      "import": "./dist/measurements.mjs",
+      "require": "./dist/measurements.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -46,7 +58,13 @@
     "metrics.js",
     "metrics.d.ts",
     "op.js",
-    "op.d.ts"
+    "op.d.ts",
+    "name.js",
+    "name.d.ts",
+    "description.js",
+    "description.d.ts",
+    "measurements.js",
+    "measurements.d.ts"
   ],
   "repository": {
     "type": "git",
