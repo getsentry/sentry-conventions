@@ -1,3 +1,26 @@
+## 0.39.0
+
+### New Features ✨
+
+#### Attributes
+
+- Add a span name convention for middleware by @chargome and @claude in [#856](https://github.com/getsentry/sentry-conventions/pull/856)
+- Add score `descriptions` to the `gen_ai.decide` input schema by @RulaKhaled and @claude in [#855](https://github.com/getsentry/sentry-conventions/pull/855)
+- Add app.start_phase and the React Native long task metric by @alwx in [#842](https://github.com/getsentry/sentry-conventions/pull/842)
+
+#### Other
+
+- (javascript) Export span name and description templates by @BYK with @sentry-junior in [#862](https://github.com/getsentry/sentry-conventions/pull/862)
+
+### Bug Fixes 🐛
+
+- (deps) Force css-what to 8.1.0 to patch GHSA-4x64-245j-54h4 by @Lms24 and @claude in [#859](https://github.com/getsentry/sentry-conventions/pull/859)
+
+### Internal Changes 🔧
+
+- (codeowners) Split ownership by language by @andreiborza and @claude in [#865](https://github.com/getsentry/sentry-conventions/pull/865)
+- (craft) Stop publishing to internal pypi by @joshuarli with @sentry-junior in [#861](https://github.com/getsentry/sentry-conventions/pull/861)
+
 ## 0.38.0
 
 ### New Features ✨

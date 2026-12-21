@@ -15,7 +15,7 @@
   "visibility": "public",
   "changelog": [
     {
-      "version": "next",
+      "version": "0.39.0",
       "prs": [855],
       "description": "Accept score level `descriptions` on `gen_ai.decide` score questions."
     },
