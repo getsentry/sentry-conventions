@@ -26211,7 +26211,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'starting',
     examples: ['starting', 'steady_state'],
-    changelog: [{ version: 'next', prs: [842], description: 'Added app.start_phase attribute' }],
+    changelog: [{ version: '0.39.0', prs: [842], description: 'Added app.start_phase attribute' }],
     additionalContext: ['Not set when the SDK does not know the app start end.'],
   },
   'app.start_time': {
@@ -31218,7 +31218,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['ai.texts', 'ai.prompt.messages', 'gen_ai.prompt', 'ai.prompt'],
     changelog: [
       {
-        version: 'next',
+        version: '0.39.0',
         prs: [855],
         description: 'Accept score level `descriptions` on `gen_ai.decide` score questions.',
       },
@@ -41645,7 +41645,11 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: '/users/{id}',
     examples: ['/users/{id}', '/users/:id', '/about'],
     changelog: [
-      { version: 'next', prs: [856], description: 'Allowed proxies and middleware that run before routing to set it' },
+      {
+        version: '0.39.0',
+        prs: [856],
+        description: 'Allowed proxies and middleware that run before routing to set it',
+      },
       {
         version: '0.19.0',
         prs: [505, 521],
