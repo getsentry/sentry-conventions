@@ -5,7 +5,7 @@
 /javascript/ @getsentry/team-javascript-sdks @nsdeschenes
 /python/ @getsentry/owners-python-sdk @mjq
 /rust/ @getsentry/ingest
-/java/ @getsentry/team-mobile-android-sdk @adinauer
+/java/ @getsentry/team-mobile-android-sdk @adinauer @romtsn
 
 # Generated from model/ on every change. Left unowned so that model PRs do not
 # ping every language team.
