@@ -4,13 +4,14 @@
 # Language packages
 /javascript/ @getsentry/team-javascript-sdks @nsdeschenes
 /python/ @getsentry/owners-python-sdk @mjq
-/rust/
+/rust/ @szokeasaurusrex
 /java/ @getsentry/team-mobile-android-sdk @adinauer @romtsn
 
 # Generated from model/ on every change. Left unowned so that model PRs do not
 # ping every language team.
 /javascript/sentry-conventions/src/
 /python/src/sentry_conventions/
+/rust/src/
 /java/src/
 
 # Gen AI / AI attributes
