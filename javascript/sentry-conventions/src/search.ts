@@ -8202,13 +8202,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.openee_url': {
     canonicalName: 'browser.report.openee_url',
     type: 'string',
-    brief: 'The URL of the window that the document opened.',
+    brief: 'The URL of the opened window.',
     deprecationChain: ['browser.report.openee_url'],
   },
   'browser.report.opener_url': {
     canonicalName: 'browser.report.opener_url',
     type: 'string',
-    brief: 'The URL of the document that opened the window.',
+    brief: 'The URL of the window that opened the new window.',
     deprecationChain: ['browser.report.opener_url'],
   },
   'browser.report.original_policy': {

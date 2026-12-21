@@ -2091,7 +2091,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__openee_url.json
     BROWSER_REPORT_OPENEE_URL = "browser.report.openee_url"
-    """The URL of the window that the document opened.
+    """The URL of the opened window.
 
     Type: str
     Apply Scrubbing: auto
@@ -2102,7 +2102,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__opener_url.json
     BROWSER_REPORT_OPENER_URL = "browser.report.opener_url"
-    """The URL of the document that opened the window.
+    """The URL of the window that opened the new window.
 
     Type: str
     Apply Scrubbing: auto
@@ -15985,7 +15985,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.openee_url": AttributeMetadata(
-        brief="The URL of the window that the document opened.",
+        brief="The URL of the opened window.",
         type=AttributeType.STRING,
         keys=("browser.report.openee_url",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
@@ -16002,7 +16002,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.opener_url": AttributeMetadata(
-        brief="The URL of the document that opened the window.",
+        brief="The URL of the window that opened the new window.",
         type=AttributeType.STRING,
         keys=("browser.report.opener_url",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),

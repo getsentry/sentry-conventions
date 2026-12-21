@@ -1,6 +1,6 @@
 {
   "key": "browser.report.opener_url",
-  "brief": "The URL of the document that opened the window.",
+  "brief": "The URL of the window that opened the new window.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"

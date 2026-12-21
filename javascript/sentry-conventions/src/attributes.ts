@@ -3917,7 +3917,7 @@ export type BROWSER_REPORT_NEXT_RESPONSE_URL_TYPE = string;
 // Path: model/attributes/browser/browser__report__openee_url.json
 
 /**
- * The URL of the window that the document opened. `browser.report.openee_url`
+ * The URL of the opened window. `browser.report.openee_url`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_OPENEE_URL_TYPE}
  *
@@ -3938,7 +3938,7 @@ export type BROWSER_REPORT_OPENEE_URL_TYPE = string;
 // Path: model/attributes/browser/browser__report__opener_url.json
 
 /**
- * The URL of the document that opened the window. `browser.report.opener_url`
+ * The URL of the window that opened the new window. `browser.report.opener_url`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_OPENER_URL_TYPE}
  *
@@ -28335,7 +28335,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.next_response_url attribute' }],
   },
   'browser.report.openee_url': {
-    brief: 'The URL of the window that the document opened.',
+    brief: 'The URL of the opened window.',
     type: 'string',
     keys: ['browser.report.openee_url'],
     applyScrubbing: {
@@ -28348,7 +28348,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.openee_url attribute' }],
   },
   'browser.report.opener_url': {
-    brief: 'The URL of the document that opened the window.',
+    brief: 'The URL of the window that opened the new window.',
     type: 'string',
     keys: ['browser.report.opener_url'],
     applyScrubbing: {

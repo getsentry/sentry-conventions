@@ -1,6 +1,6 @@
 {
   "key": "browser.report.openee_url",
-  "brief": "The URL of the window that the document opened.",
+  "brief": "The URL of the opened window.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
