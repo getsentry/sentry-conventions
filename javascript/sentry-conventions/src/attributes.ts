@@ -4066,7 +4066,7 @@ export type BROWSER_REPORT_DESTINATION_TYPE = string;
 // Path: model/attributes/browser/browser__report__nel__phase.json
 
 /**
- * The phase of the request in which a network error occurred. For successful requests, "application". `browser.report.nel.phase`
+ * The phase of the request in which a network error occurred. `browser.report.nel.phase`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_NEL_PHASE_TYPE}
  *
@@ -28429,7 +28429,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.destination attribute' }],
   },
   'browser.report.nel.phase': {
-    brief: 'The phase of the request in which a network error occurred. For successful requests, "application".',
+    brief: 'The phase of the request in which a network error occurred.',
     type: 'string',
     keys: ['browser.report.nel.phase', 'nel.phase'],
     applyScrubbing: {

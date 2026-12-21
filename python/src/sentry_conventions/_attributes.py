@@ -2172,7 +2172,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__nel__phase.json
     BROWSER_REPORT_NEL_PHASE = "browser.report.nel.phase"
-    """The phase of the request in which a network error occurred. For successful requests, "application".
+    """The phase of the request in which a network error occurred.
 
     Type: str
     Apply Scrubbing: manual
@@ -16107,7 +16107,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.nel.phase": AttributeMetadata(
-        brief='The phase of the request in which a network error occurred. For successful requests, "application".',
+        brief="The phase of the request in which a network error occurred.",
         type=AttributeType.STRING,
         keys=(
             "browser.report.nel.phase",

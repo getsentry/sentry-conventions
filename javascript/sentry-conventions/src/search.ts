@@ -8244,7 +8244,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.nel.phase': {
     canonicalName: 'browser.report.nel.phase',
     type: 'string',
-    brief: 'The phase of the request in which a network error occurred. For successful requests, "application".',
+    brief: 'The phase of the request in which a network error occurred.',
     deprecationChain: ['browser.report.nel.phase', 'nel.phase'],
   },
   'browser.report.nel.sampling_fraction': {
