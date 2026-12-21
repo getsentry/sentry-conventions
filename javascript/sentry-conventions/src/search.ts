@@ -8172,8 +8172,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.destination': {
     canonicalName: 'browser.report.destination',
     type: 'string',
-    brief:
-      'What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image.',
+    brief: 'What kind of resource the report is about.',
     deprecationChain: ['browser.report.destination', 'integrity.destination'],
   },
   'browser.report.effective_directive': {

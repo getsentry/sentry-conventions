@@ -3807,7 +3807,7 @@ export type BROWSER_REPORT_BLOCKED_URL_TYPE = string;
 // Path: model/attributes/browser/browser__report__destination.json
 
 /**
- * What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image. `browser.report.destination`
+ * What kind of resource the report is about. `browser.report.destination`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_DESTINATION_TYPE}
  *
@@ -28269,8 +28269,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.blocked_url attribute' }],
   },
   'browser.report.destination': {
-    brief:
-      'What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image.',
+    brief: 'What kind of resource the report is about.',
     type: 'string',
     keys: ['browser.report.destination', 'integrity.destination'],
     applyScrubbing: {
