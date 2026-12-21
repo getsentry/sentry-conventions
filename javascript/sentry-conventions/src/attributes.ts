@@ -3896,7 +3896,7 @@ export type BROWSER_REPORT_INITIAL_POPUP_URL_TYPE = string;
 // Path: model/attributes/browser/browser__report__next_response_url.json
 
 /**
- * The URL of the document that the browsing context navigated to. `browser.report.next_response_url`
+ * The URL of the page that was navigated to. `browser.report.next_response_url`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_NEXT_RESPONSE_URL_TYPE}
  *
@@ -4026,7 +4026,7 @@ export type BROWSER_REPORT_PHASE_TYPE = string;
 // Path: model/attributes/browser/browser__report__previous_response_url.json
 
 /**
- * The URL of the document that the browsing context showed before the navigation. `browser.report.previous_response_url`
+ * The URL of the page that was navigated away from. `browser.report.previous_response_url`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_PREVIOUS_RESPONSE_URL_TYPE}
  *
@@ -28322,7 +28322,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.initial_popup_url attribute' }],
   },
   'browser.report.next_response_url': {
-    brief: 'The URL of the document that the browsing context navigated to.',
+    brief: 'The URL of the page that was navigated to.',
     type: 'string',
     keys: ['browser.report.next_response_url'],
     applyScrubbing: {
@@ -28401,7 +28401,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.phase attribute' }],
   },
   'browser.report.previous_response_url': {
-    brief: 'The URL of the document that the browsing context showed before the navigation.',
+    brief: 'The URL of the page that was navigated away from.',
     type: 'string',
     keys: ['browser.report.previous_response_url'],
     applyScrubbing: {

@@ -2080,7 +2080,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__next_response_url.json
     BROWSER_REPORT_NEXT_RESPONSE_URL = "browser.report.next_response_url"
-    """The URL of the document that the browsing context navigated to.
+    """The URL of the page that was navigated to.
 
     Type: str
     Apply Scrubbing: auto
@@ -2149,7 +2149,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__previous_response_url.json
     BROWSER_REPORT_PREVIOUS_RESPONSE_URL = "browser.report.previous_response_url"
-    """The URL of the document that the browsing context showed before the navigation.
+    """The URL of the page that was navigated away from.
 
     Type: str
     Apply Scrubbing: auto
@@ -15968,7 +15968,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.next_response_url": AttributeMetadata(
-        brief="The URL of the document that the browsing context navigated to.",
+        brief="The URL of the page that was navigated to.",
         type=AttributeType.STRING,
         keys=("browser.report.next_response_url",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
@@ -16074,7 +16074,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.previous_response_url": AttributeMetadata(
-        brief="The URL of the document that the browsing context showed before the navigation.",
+        brief="The URL of the page that was navigated away from.",
         type=AttributeType.STRING,
         keys=("browser.report.previous_response_url",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),

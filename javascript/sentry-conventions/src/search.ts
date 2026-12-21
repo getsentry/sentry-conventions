@@ -8196,7 +8196,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.next_response_url': {
     canonicalName: 'browser.report.next_response_url',
     type: 'string',
-    brief: 'The URL of the document that the browsing context navigated to.',
+    brief: 'The URL of the page that was navigated to.',
     deprecationChain: ['browser.report.next_response_url'],
   },
   'browser.report.openee_url': {
@@ -8232,7 +8232,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.previous_response_url': {
     canonicalName: 'browser.report.previous_response_url',
     type: 'string',
-    brief: 'The URL of the document that the browsing context showed before the navigation.',
+    brief: 'The URL of the page that was navigated away from.',
     deprecationChain: ['browser.report.previous_response_url'],
   },
   'browser.report.property': {

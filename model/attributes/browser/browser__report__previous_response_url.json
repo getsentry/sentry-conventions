@@ -1,6 +1,6 @@
 {
   "key": "browser.report.previous_response_url",
-  "brief": "The URL of the document that the browsing context showed before the navigation.",
+  "brief": "The URL of the page that was navigated away from.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
