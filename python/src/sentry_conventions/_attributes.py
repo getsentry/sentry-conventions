@@ -8233,7 +8233,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: No
     Visibility: public
-    DEPRECATED: No replacement at this time - Use http.request.header.referer, which is set for the same reports. The value can't be moved automatically because that attribute is an array.
+    DEPRECATED: No replacement at this time
     Example: "https://example.com/foo?bar=baz"
     """
 
@@ -26497,9 +26497,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="https://example.com/foo?bar=baz",
-        deprecation=DeprecationInfo(
-            reason="Use http.request.header.referer, which is set for the same reports. The value can't be moved automatically because that attribute is an array."
-        ),
+        deprecation=DeprecationInfo(),
         changelog=[
             ChangelogEntry(
                 version="next",

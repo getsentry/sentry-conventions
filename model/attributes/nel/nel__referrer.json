@@ -8,7 +8,6 @@
   "is_in_otel": false,
   "example": "https://example.com/foo?bar=baz",
   "deprecation": {
-    "reason": "Use http.request.header.referer, which is set for the same reports. The value can't be moved automatically because that attribute is an array.",
     "_status": null
   },
   "visibility": "public",

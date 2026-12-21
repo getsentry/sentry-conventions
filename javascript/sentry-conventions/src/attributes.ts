@@ -15426,7 +15426,7 @@ export type NEL_PHASE_TYPE = string;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * @deprecated  - Use http.request.header.referer, which is set for the same reports. The value can't be moved automatically because that attribute is an array.
+ * @deprecated
  * @example "https://example.com/foo?bar=baz"
  */
 export const NEL_REFERRER = 'nel.referrer';
@@ -37329,10 +37329,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: false,
     visibility: 'public',
     example: 'https://example.com/foo?bar=baz',
-    deprecation: {
-      reason:
-        "Use http.request.header.referer, which is set for the same reports. The value can't be moved automatically because that attribute is an array.",
-    },
+    deprecation: {},
     changelog: [
       { version: 'next', prs: [863], description: 'Deprecated in favor of http.request.header.referer' },
       { version: '0.1.0', prs: [68, 127] },
