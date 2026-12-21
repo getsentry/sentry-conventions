@@ -29,7 +29,6 @@ The package exports:
 - `op`: contains constants for span operations used in Sentry
 - `@sentry/conventions/name`: contains the span name templates of each span operation, and `getSpanName` to build a span's name from its attributes
 - `@sentry/conventions/description`: contains the span description templates of each span operation, and `getSpanDescription` to build a span's description from its attributes
-- `@sentry/conventions/measurements`: maps legacy span measurements to the attributes that replace them
 
 ## Span Names and Descriptions
 

@@ -30,10 +30,6 @@
     "./description": {
       "import": "./dist/description.mjs",
       "require": "./dist/description.cjs"
-    },
-    "./measurements": {
-      "import": "./dist/measurements.mjs",
-      "require": "./dist/measurements.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -62,9 +58,7 @@
     "name.js",
     "name.d.ts",
     "description.js",
-    "description.d.ts",
-    "measurements.js",
-    "measurements.d.ts"
+    "description.d.ts"
   ],
   "repository": {
     "type": "git",

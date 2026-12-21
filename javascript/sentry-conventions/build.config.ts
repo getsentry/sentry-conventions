@@ -9,7 +9,6 @@ export default defineBuildConfig({
     './src/op',
     './src/name',
     './src/description',
-    './src/measurements',
   ],
   outDir: 'dist',
   declaration: 'compatible',
