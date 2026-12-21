@@ -1,6 +1,6 @@
 {
   "key": "browser.report.destination",
-  "brief": "The request destination of the resource that the report is about.",
+  "brief": "What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image.",
   "type": "string",
   "apply_scrubbing": {
     "key": "manual"

@@ -2032,7 +2032,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__destination.json
     BROWSER_REPORT_DESTINATION = "browser.report.destination"
-    """The request destination of the resource that the report is about.
+    """What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image.
 
     Type: str
     Apply Scrubbing: manual
@@ -15896,7 +15896,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.destination": AttributeMetadata(
-        brief="The request destination of the resource that the report is about.",
+        brief="What kind of resource the report is about, as the browser classifies the request (its fetch destination), such as script or image.",
         type=AttributeType.STRING,
         keys=(
             "browser.report.destination",
