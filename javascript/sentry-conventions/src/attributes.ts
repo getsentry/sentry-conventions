@@ -3875,7 +3875,7 @@ export type BROWSER_REPORT_EFFECTIVE_POLICY_TYPE = string;
 // Path: model/attributes/browser/browser__report__initial_popup_url.json
 
 /**
- * The initial URL of the popup that the document opened. `browser.report.initial_popup_url`
+ * The initial URL of the popup. `browser.report.initial_popup_url`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_INITIAL_POPUP_URL_TYPE}
  *
@@ -28309,7 +28309,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.effective_policy attribute' }],
   },
   'browser.report.initial_popup_url': {
-    brief: 'The initial URL of the popup that the document opened.',
+    brief: 'The initial URL of the popup.',
     type: 'string',
     keys: ['browser.report.initial_popup_url'],
     applyScrubbing: {

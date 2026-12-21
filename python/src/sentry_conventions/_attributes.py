@@ -2069,7 +2069,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__initial_popup_url.json
     BROWSER_REPORT_INITIAL_POPUP_URL = "browser.report.initial_popup_url"
-    """The initial URL of the popup that the document opened.
+    """The initial URL of the popup.
 
     Type: str
     Apply Scrubbing: auto
@@ -15951,7 +15951,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.initial_popup_url": AttributeMetadata(
-        brief="The initial URL of the popup that the document opened.",
+        brief="The initial URL of the popup.",
         type=AttributeType.STRING,
         keys=("browser.report.initial_popup_url",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),

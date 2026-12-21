@@ -1,6 +1,6 @@
 {
   "key": "browser.report.initial_popup_url",
-  "brief": "The initial URL of the popup that the document opened.",
+  "brief": "The initial URL of the popup.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"

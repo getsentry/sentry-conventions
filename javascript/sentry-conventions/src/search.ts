@@ -8190,7 +8190,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.initial_popup_url': {
     canonicalName: 'browser.report.initial_popup_url',
     type: 'string',
-    brief: 'The initial URL of the popup that the document opened.',
+    brief: 'The initial URL of the popup.',
     deprecationChain: ['browser.report.initial_popup_url'],
   },
   'browser.report.next_response_url': {
