@@ -51,4 +51,4 @@ yarn test:js test/generate_attributes.test.ts
 yarn build:java
 ```
 
-This compiles the class for Java 11 with warnings as errors, and builds the Javadoc. It needs JDK 17 or newer. It also runs as part of `yarn build` and in CI.
+This compiles the class for Java 11 with warnings as errors, and builds the Javadoc. Use JDK 25, as CI does. It also runs as part of `yarn build` and in CI.
