@@ -7,9 +7,9 @@
   },
   "is_in_otel": false,
   "example": "application",
-  "alias": ["browser.report.phase"],
+  "alias": ["browser.report.nel.phase"],
   "deprecation": {
-    "replacement": "browser.report.phase",
+    "replacement": "browser.report.nel.phase",
     "_status": "normalize"
   },
   "visibility": "public",
@@ -17,7 +17,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Deprecated in favor of browser.report.phase"
+      "description": "Deprecated in favor of browser.report.nel.phase"
     },
     {
       "version": "0.1.0",

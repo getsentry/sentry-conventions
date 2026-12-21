@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.property",
+  "key": "browser.report.coop.property",
   "brief": "The window property that was accessed across a Cross-Origin-Opener-Policy boundary.",
   "type": "string",
   "apply_scrubbing": {
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.property attribute"
+      "description": "Added browser.report.coop.property attribute"
     }
   ]
 }

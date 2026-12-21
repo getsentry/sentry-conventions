@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.sample",
+  "key": "browser.report.csp.sample",
   "brief": "The first characters of the inline script, event handler or style that caused the violation.",
   "type": "string",
   "apply_scrubbing": {
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.sample attribute"
+      "description": "Added browser.report.csp.sample attribute"
     }
   ]
 }

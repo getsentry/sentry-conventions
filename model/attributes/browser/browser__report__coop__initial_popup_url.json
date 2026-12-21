@@ -1,6 +1,6 @@
 {
-  "key": "browser.report.previous_response_url",
-  "brief": "The URL of the page that was navigated away from.",
+  "key": "browser.report.coop.initial_popup_url",
+  "brief": "The initial URL of the popup.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.previous_response_url attribute"
+      "description": "Added browser.report.coop.initial_popup_url attribute"
     }
   ]
 }

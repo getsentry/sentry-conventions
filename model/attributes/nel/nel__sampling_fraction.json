@@ -6,9 +6,9 @@
     "key": "manual"
   },
   "is_in_otel": false,
-  "alias": ["nel.sampling_function", "browser.report.sampling_fraction"],
+  "alias": ["nel.sampling_function", "browser.report.nel.sampling_fraction"],
   "deprecation": {
-    "replacement": "browser.report.sampling_fraction",
+    "replacement": "browser.report.nel.sampling_fraction",
     "_status": "normalize"
   },
   "visibility": "public",
@@ -17,7 +17,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Deprecated in favor of browser.report.sampling_fraction"
+      "description": "Deprecated in favor of browser.report.nel.sampling_fraction"
     },
     {
       "version": "0.26.0",

@@ -1,6 +1,6 @@
 {
-  "key": "browser.report.initial_popup_url",
-  "brief": "The initial URL of the popup.",
+  "key": "browser.report.coop.other_document_url",
+  "brief": "The URL of the other document involved in the access.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.initial_popup_url attribute"
+      "description": "Added browser.report.coop.other_document_url attribute"
     }
   ]
 }

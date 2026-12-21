@@ -3804,6 +3804,240 @@ export const BROWSER_REPORT_BLOCKED_URL = 'browser.report.blocked_url';
  */
 export type BROWSER_REPORT_BLOCKED_URL_TYPE = string;
 
+// Path: model/attributes/browser/browser__report__coop__effective_policy.json
+
+/**
+ * The value the policy is set to. `browser.report.coop.effective_policy`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_EFFECTIVE_POLICY_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "same-origin"
+ * @example "same-origin-allow-popups"
+ */
+export const BROWSER_REPORT_COOP_EFFECTIVE_POLICY = 'browser.report.coop.effective_policy';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_EFFECTIVE_POLICY} browser.report.coop.effective_policy
+ */
+export type BROWSER_REPORT_COOP_EFFECTIVE_POLICY_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__initial_popup_url.json
+
+/**
+ * The initial URL of the popup. `browser.report.coop.initial_popup_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_INITIAL_POPUP_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_INITIAL_POPUP_URL = 'browser.report.coop.initial_popup_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_INITIAL_POPUP_URL} browser.report.coop.initial_popup_url
+ */
+export type BROWSER_REPORT_COOP_INITIAL_POPUP_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__next_response_url.json
+
+/**
+ * The URL of the page that was navigated to. `browser.report.coop.next_response_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_NEXT_RESPONSE_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_NEXT_RESPONSE_URL = 'browser.report.coop.next_response_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_NEXT_RESPONSE_URL} browser.report.coop.next_response_url
+ */
+export type BROWSER_REPORT_COOP_NEXT_RESPONSE_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__openee_url.json
+
+/**
+ * The URL of the opened window. `browser.report.coop.openee_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_OPENEE_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_OPENEE_URL = 'browser.report.coop.openee_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_OPENEE_URL} browser.report.coop.openee_url
+ */
+export type BROWSER_REPORT_COOP_OPENEE_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__opener_url.json
+
+/**
+ * The URL of the window that opened the new window. `browser.report.coop.opener_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_OPENER_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_OPENER_URL = 'browser.report.coop.opener_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_OPENER_URL} browser.report.coop.opener_url
+ */
+export type BROWSER_REPORT_COOP_OPENER_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__other_document_url.json
+
+/**
+ * The URL of the other document involved in the access. `browser.report.coop.other_document_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL = 'browser.report.coop.other_document_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL} browser.report.coop.other_document_url
+ */
+export type BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__previous_response_url.json
+
+/**
+ * The URL of the page that was navigated away from. `browser.report.coop.previous_response_url`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "https://example.com/page"
+ */
+export const BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL = 'browser.report.coop.previous_response_url';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL} browser.report.coop.previous_response_url
+ */
+export type BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__coop__property.json
+
+/**
+ * The window property that was accessed across a Cross-Origin-Opener-Policy boundary. `browser.report.coop.property`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_COOP_PROPERTY_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "postMessage"
+ * @example "closed"
+ */
+export const BROWSER_REPORT_COOP_PROPERTY = 'browser.report.coop.property';
+
+/**
+ * Type for {@link BROWSER_REPORT_COOP_PROPERTY} browser.report.coop.property
+ */
+export type BROWSER_REPORT_COOP_PROPERTY_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__csp__effective_directive.json
+
+/**
+ * The directive that the violation falls under. `browser.report.csp.effective_directive`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "img-src"
+ * @example "script-src-elem"
+ */
+export const BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE = 'browser.report.csp.effective_directive';
+
+/**
+ * Type for {@link BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE} browser.report.csp.effective_directive
+ */
+export type BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__csp__original_policy.json
+
+/**
+ * The full policy that was violated. `browser.report.csp.original_policy`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_CSP_ORIGINAL_POLICY_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "img-src 'self'; report-to csp"
+ */
+export const BROWSER_REPORT_CSP_ORIGINAL_POLICY = 'browser.report.csp.original_policy';
+
+/**
+ * Type for {@link BROWSER_REPORT_CSP_ORIGINAL_POLICY} browser.report.csp.original_policy
+ */
+export type BROWSER_REPORT_CSP_ORIGINAL_POLICY_TYPE = string;
+
+// Path: model/attributes/browser/browser__report__csp__sample.json
+
+/**
+ * The first characters of the inline script, event handler or style that caused the violation. `browser.report.csp.sample`
+ *
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_CSP_SAMPLE_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "alert(1)"
+ */
+export const BROWSER_REPORT_CSP_SAMPLE = 'browser.report.csp.sample';
+
+/**
+ * Type for {@link BROWSER_REPORT_CSP_SAMPLE} browser.report.csp.sample
+ */
+export type BROWSER_REPORT_CSP_SAMPLE_TYPE = string;
+
 // Path: model/attributes/browser/browser__report__destination.json
 
 /**
@@ -3828,182 +4062,12 @@ export const BROWSER_REPORT_DESTINATION = 'browser.report.destination';
  */
 export type BROWSER_REPORT_DESTINATION_TYPE = string;
 
-// Path: model/attributes/browser/browser__report__effective_directive.json
+// Path: model/attributes/browser/browser__report__nel__phase.json
 
 /**
- * The directive that the violation falls under. `browser.report.effective_directive`
+ * The phase of the request in which a network error occurred. For successful requests, "application". `browser.report.nel.phase`
  *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_EFFECTIVE_DIRECTIVE_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "img-src"
- * @example "script-src-elem"
- */
-export const BROWSER_REPORT_EFFECTIVE_DIRECTIVE = 'browser.report.effective_directive';
-
-/**
- * Type for {@link BROWSER_REPORT_EFFECTIVE_DIRECTIVE} browser.report.effective_directive
- */
-export type BROWSER_REPORT_EFFECTIVE_DIRECTIVE_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__effective_policy.json
-
-/**
- * The value the policy is set to. `browser.report.effective_policy`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_EFFECTIVE_POLICY_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "same-origin"
- * @example "same-origin-allow-popups"
- */
-export const BROWSER_REPORT_EFFECTIVE_POLICY = 'browser.report.effective_policy';
-
-/**
- * Type for {@link BROWSER_REPORT_EFFECTIVE_POLICY} browser.report.effective_policy
- */
-export type BROWSER_REPORT_EFFECTIVE_POLICY_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__initial_popup_url.json
-
-/**
- * The initial URL of the popup. `browser.report.initial_popup_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_INITIAL_POPUP_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_INITIAL_POPUP_URL = 'browser.report.initial_popup_url';
-
-/**
- * Type for {@link BROWSER_REPORT_INITIAL_POPUP_URL} browser.report.initial_popup_url
- */
-export type BROWSER_REPORT_INITIAL_POPUP_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__next_response_url.json
-
-/**
- * The URL of the page that was navigated to. `browser.report.next_response_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_NEXT_RESPONSE_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_NEXT_RESPONSE_URL = 'browser.report.next_response_url';
-
-/**
- * Type for {@link BROWSER_REPORT_NEXT_RESPONSE_URL} browser.report.next_response_url
- */
-export type BROWSER_REPORT_NEXT_RESPONSE_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__openee_url.json
-
-/**
- * The URL of the opened window. `browser.report.openee_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_OPENEE_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_OPENEE_URL = 'browser.report.openee_url';
-
-/**
- * Type for {@link BROWSER_REPORT_OPENEE_URL} browser.report.openee_url
- */
-export type BROWSER_REPORT_OPENEE_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__opener_url.json
-
-/**
- * The URL of the window that opened the new window. `browser.report.opener_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_OPENER_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_OPENER_URL = 'browser.report.opener_url';
-
-/**
- * Type for {@link BROWSER_REPORT_OPENER_URL} browser.report.opener_url
- */
-export type BROWSER_REPORT_OPENER_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__original_policy.json
-
-/**
- * The full policy that was violated. `browser.report.original_policy`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_ORIGINAL_POLICY_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "img-src 'self'; report-to csp"
- */
-export const BROWSER_REPORT_ORIGINAL_POLICY = 'browser.report.original_policy';
-
-/**
- * Type for {@link BROWSER_REPORT_ORIGINAL_POLICY} browser.report.original_policy
- */
-export type BROWSER_REPORT_ORIGINAL_POLICY_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__other_document_url.json
-
-/**
- * The URL of the other document involved in the access. `browser.report.other_document_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_OTHER_DOCUMENT_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_OTHER_DOCUMENT_URL = 'browser.report.other_document_url';
-
-/**
- * Type for {@link BROWSER_REPORT_OTHER_DOCUMENT_URL} browser.report.other_document_url
- */
-export type BROWSER_REPORT_OTHER_DOCUMENT_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__phase.json
-
-/**
- * The phase of the request in which a network error occurred. For successful requests, "application". `browser.report.phase`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_PHASE_TYPE}
+ * Attribute Value Type: `string` {@link BROWSER_REPORT_NEL_PHASE_TYPE}
  *
  * Apply Scrubbing: manual
  *
@@ -4016,55 +4080,35 @@ export type BROWSER_REPORT_OTHER_DOCUMENT_URL_TYPE = string;
  * @example "dns"
  * @example "connection"
  */
-export const BROWSER_REPORT_PHASE = 'browser.report.phase';
+export const BROWSER_REPORT_NEL_PHASE = 'browser.report.nel.phase';
 
 /**
- * Type for {@link BROWSER_REPORT_PHASE} browser.report.phase
+ * Type for {@link BROWSER_REPORT_NEL_PHASE} browser.report.nel.phase
  */
-export type BROWSER_REPORT_PHASE_TYPE = string;
+export type BROWSER_REPORT_NEL_PHASE_TYPE = string;
 
-// Path: model/attributes/browser/browser__report__previous_response_url.json
-
-/**
- * The URL of the page that was navigated away from. `browser.report.previous_response_url`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_PREVIOUS_RESPONSE_URL_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "https://example.com/page"
- */
-export const BROWSER_REPORT_PREVIOUS_RESPONSE_URL = 'browser.report.previous_response_url';
+// Path: model/attributes/browser/browser__report__nel__sampling_fraction.json
 
 /**
- * Type for {@link BROWSER_REPORT_PREVIOUS_RESPONSE_URL} browser.report.previous_response_url
- */
-export type BROWSER_REPORT_PREVIOUS_RESPONSE_URL_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__property.json
-
-/**
- * The window property that was accessed across a Cross-Origin-Opener-Policy boundary. `browser.report.property`
+ * The fraction of requests that the reporting policy sampled when the browser generated the report. `browser.report.nel.sampling_fraction`
  *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_PROPERTY_TYPE}
+ * Attribute Value Type: `number` {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION_TYPE}
  *
  * Apply Scrubbing: manual
  *
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * @example "postMessage"
- * @example "closed"
+ * Aliases: {@link NEL_SAMPLING_FRACTION} `nel.sampling_fraction`, {@link NEL_SAMPLING_FUNCTION} `nel.sampling_function`
+ *
+ * @example 0.01
  */
-export const BROWSER_REPORT_PROPERTY = 'browser.report.property';
+export const BROWSER_REPORT_NEL_SAMPLING_FRACTION = 'browser.report.nel.sampling_fraction';
 
 /**
- * Type for {@link BROWSER_REPORT_PROPERTY} browser.report.property
+ * Type for {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} browser.report.nel.sampling_fraction
  */
-export type BROWSER_REPORT_PROPERTY_TYPE = string;
+export type BROWSER_REPORT_NEL_SAMPLING_FRACTION_TYPE = number;
 
 // Path: model/attributes/browser/browser__report__report_only.json
 
@@ -4088,50 +4132,6 @@ export const BROWSER_REPORT_REPORT_ONLY = 'browser.report.report_only';
  * Type for {@link BROWSER_REPORT_REPORT_ONLY} browser.report.report_only
  */
 export type BROWSER_REPORT_REPORT_ONLY_TYPE = boolean;
-
-// Path: model/attributes/browser/browser__report__sample.json
-
-/**
- * The first characters of the inline script, event handler or style that caused the violation. `browser.report.sample`
- *
- * Attribute Value Type: `string` {@link BROWSER_REPORT_SAMPLE_TYPE}
- *
- * Apply Scrubbing: auto
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * @example "alert(1)"
- */
-export const BROWSER_REPORT_SAMPLE = 'browser.report.sample';
-
-/**
- * Type for {@link BROWSER_REPORT_SAMPLE} browser.report.sample
- */
-export type BROWSER_REPORT_SAMPLE_TYPE = string;
-
-// Path: model/attributes/browser/browser__report__sampling_fraction.json
-
-/**
- * The fraction of requests that the reporting policy sampled when the browser generated the report. `browser.report.sampling_fraction`
- *
- * Attribute Value Type: `number` {@link BROWSER_REPORT_SAMPLING_FRACTION_TYPE}
- *
- * Apply Scrubbing: manual
- *
- * Attribute defined in OTEL: No
- * Visibility: public
- *
- * Aliases: {@link NEL_SAMPLING_FRACTION} `nel.sampling_fraction`, {@link NEL_SAMPLING_FUNCTION} `nel.sampling_function`
- *
- * @example 0.01
- */
-export const BROWSER_REPORT_SAMPLING_FRACTION = 'browser.report.sampling_fraction';
-
-/**
- * Type for {@link BROWSER_REPORT_SAMPLING_FRACTION} browser.report.sampling_fraction
- */
-export type BROWSER_REPORT_SAMPLING_FRACTION_TYPE = number;
 
 // Path: model/attributes/browser/browser__report__subtype.json
 
@@ -15401,9 +15401,9 @@ export type NEL_ELAPSED_TIME_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link BROWSER_REPORT_PHASE} `browser.report.phase`
+ * Aliases: {@link BROWSER_REPORT_NEL_PHASE} `browser.report.nel.phase`
  *
- * @deprecated Use {@link BROWSER_REPORT_PHASE} (browser.report.phase) instead
+ * @deprecated Use {@link BROWSER_REPORT_NEL_PHASE} (browser.report.nel.phase) instead
  * @example "application"
  */
 export const NEL_PHASE = 'nel.phase';
@@ -15447,9 +15447,9 @@ export type NEL_REFERRER_TYPE = string;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link NEL_SAMPLING_FUNCTION} `nel.sampling_function`, {@link BROWSER_REPORT_SAMPLING_FRACTION} `browser.report.sampling_fraction`
+ * Aliases: {@link NEL_SAMPLING_FUNCTION} `nel.sampling_function`, {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} `browser.report.nel.sampling_fraction`
  *
- * @deprecated Use {@link BROWSER_REPORT_SAMPLING_FRACTION} (browser.report.sampling_fraction) instead
+ * @deprecated Use {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} (browser.report.nel.sampling_fraction) instead
  * @example 0.5
  */
 export const NEL_SAMPLING_FRACTION = 'nel.sampling_fraction';
@@ -15471,9 +15471,9 @@ export type NEL_SAMPLING_FRACTION_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link NEL_SAMPLING_FRACTION} `nel.sampling_fraction`, {@link BROWSER_REPORT_SAMPLING_FRACTION} `browser.report.sampling_fraction`
+ * Aliases: {@link NEL_SAMPLING_FRACTION} `nel.sampling_fraction`, {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} `browser.report.nel.sampling_fraction`
  *
- * @deprecated Use {@link BROWSER_REPORT_SAMPLING_FRACTION} (browser.report.sampling_fraction) instead - The correct name of this attribute is nel.sampling_fraction
+ * @deprecated Use {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} (browser.report.nel.sampling_fraction) instead - The correct name of this attribute is nel.sampling_fraction
  * @example 0.5
  */
 export const NEL_SAMPLING_FUNCTION = 'nel.sampling_function';
@@ -23544,21 +23544,21 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'browser.performance.navigation.activation_start': 'double',
   'browser.performance.time_origin': 'double',
   'browser.report.blocked_url': 'string',
+  'browser.report.coop.effective_policy': 'string',
+  'browser.report.coop.initial_popup_url': 'string',
+  'browser.report.coop.next_response_url': 'string',
+  'browser.report.coop.openee_url': 'string',
+  'browser.report.coop.opener_url': 'string',
+  'browser.report.coop.other_document_url': 'string',
+  'browser.report.coop.previous_response_url': 'string',
+  'browser.report.coop.property': 'string',
+  'browser.report.csp.effective_directive': 'string',
+  'browser.report.csp.original_policy': 'string',
+  'browser.report.csp.sample': 'string',
   'browser.report.destination': 'string',
-  'browser.report.effective_directive': 'string',
-  'browser.report.effective_policy': 'string',
-  'browser.report.initial_popup_url': 'string',
-  'browser.report.next_response_url': 'string',
-  'browser.report.openee_url': 'string',
-  'browser.report.opener_url': 'string',
-  'browser.report.original_policy': 'string',
-  'browser.report.other_document_url': 'string',
-  'browser.report.phase': 'string',
-  'browser.report.previous_response_url': 'string',
-  'browser.report.property': 'string',
+  'browser.report.nel.phase': 'string',
+  'browser.report.nel.sampling_fraction': 'double',
   'browser.report.report_only': 'boolean',
-  'browser.report.sample': 'string',
-  'browser.report.sampling_fraction': 'double',
   'browser.report.subtype': 'string',
   'browser.report.type': 'string',
   'browser.script.invoker': 'string',
@@ -24574,21 +24574,21 @@ export type AttributeName =
   | typeof BROWSER_PERFORMANCE_NAVIGATION_ACTIVATION_START
   | typeof BROWSER_PERFORMANCE_TIME_ORIGIN
   | typeof BROWSER_REPORT_BLOCKED_URL
+  | typeof BROWSER_REPORT_COOP_EFFECTIVE_POLICY
+  | typeof BROWSER_REPORT_COOP_INITIAL_POPUP_URL
+  | typeof BROWSER_REPORT_COOP_NEXT_RESPONSE_URL
+  | typeof BROWSER_REPORT_COOP_OPENEE_URL
+  | typeof BROWSER_REPORT_COOP_OPENER_URL
+  | typeof BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL
+  | typeof BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL
+  | typeof BROWSER_REPORT_COOP_PROPERTY
+  | typeof BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE
+  | typeof BROWSER_REPORT_CSP_ORIGINAL_POLICY
+  | typeof BROWSER_REPORT_CSP_SAMPLE
   | typeof BROWSER_REPORT_DESTINATION
-  | typeof BROWSER_REPORT_EFFECTIVE_DIRECTIVE
-  | typeof BROWSER_REPORT_EFFECTIVE_POLICY
-  | typeof BROWSER_REPORT_INITIAL_POPUP_URL
-  | typeof BROWSER_REPORT_NEXT_RESPONSE_URL
-  | typeof BROWSER_REPORT_OPENEE_URL
-  | typeof BROWSER_REPORT_OPENER_URL
-  | typeof BROWSER_REPORT_ORIGINAL_POLICY
-  | typeof BROWSER_REPORT_OTHER_DOCUMENT_URL
-  | typeof BROWSER_REPORT_PHASE
-  | typeof BROWSER_REPORT_PREVIOUS_RESPONSE_URL
-  | typeof BROWSER_REPORT_PROPERTY
+  | typeof BROWSER_REPORT_NEL_PHASE
+  | typeof BROWSER_REPORT_NEL_SAMPLING_FRACTION
   | typeof BROWSER_REPORT_REPORT_ONLY
-  | typeof BROWSER_REPORT_SAMPLE
-  | typeof BROWSER_REPORT_SAMPLING_FRACTION
   | typeof BROWSER_REPORT_SUBTYPE
   | typeof BROWSER_REPORT_TYPE
   | typeof BROWSER_SCRIPT_INVOKER
@@ -28268,6 +28268,151 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['integrity.blocked_url'],
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.blocked_url attribute' }],
   },
+  'browser.report.coop.effective_policy': {
+    brief: 'The value the policy is set to.',
+    type: 'string',
+    keys: ['browser.report.coop.effective_policy'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'same-origin',
+    examples: ['same-origin', 'same-origin-allow-popups'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.effective_policy attribute' }],
+  },
+  'browser.report.coop.initial_popup_url': {
+    brief: 'The initial URL of the popup.',
+    type: 'string',
+    keys: ['browser.report.coop.initial_popup_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.initial_popup_url attribute' }],
+  },
+  'browser.report.coop.next_response_url': {
+    brief: 'The URL of the page that was navigated to.',
+    type: 'string',
+    keys: ['browser.report.coop.next_response_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.next_response_url attribute' }],
+  },
+  'browser.report.coop.openee_url': {
+    brief: 'The URL of the opened window.',
+    type: 'string',
+    keys: ['browser.report.coop.openee_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.openee_url attribute' }],
+  },
+  'browser.report.coop.opener_url': {
+    brief: 'The URL of the window that opened the new window.',
+    type: 'string',
+    keys: ['browser.report.coop.opener_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.opener_url attribute' }],
+  },
+  'browser.report.coop.other_document_url': {
+    brief: 'The URL of the other document involved in the access.',
+    type: 'string',
+    keys: ['browser.report.coop.other_document_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.other_document_url attribute' }],
+  },
+  'browser.report.coop.previous_response_url': {
+    brief: 'The URL of the page that was navigated away from.',
+    type: 'string',
+    keys: ['browser.report.coop.previous_response_url'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'https://example.com/page',
+    examples: ['https://example.com/page'],
+    changelog: [
+      { version: 'next', prs: [863], description: 'Added browser.report.coop.previous_response_url attribute' },
+    ],
+  },
+  'browser.report.coop.property': {
+    brief: 'The window property that was accessed across a Cross-Origin-Opener-Policy boundary.',
+    type: 'string',
+    keys: ['browser.report.coop.property'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'postMessage',
+    examples: ['postMessage', 'closed'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.coop.property attribute' }],
+  },
+  'browser.report.csp.effective_directive': {
+    brief: 'The directive that the violation falls under.',
+    type: 'string',
+    keys: ['browser.report.csp.effective_directive'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'img-src',
+    examples: ['img-src', 'script-src-elem'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.csp.effective_directive attribute' }],
+  },
+  'browser.report.csp.original_policy': {
+    brief: 'The full policy that was violated.',
+    type: 'string',
+    keys: ['browser.report.csp.original_policy'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: "img-src 'self'; report-to csp",
+    examples: ["img-src 'self'; report-to csp"],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.csp.original_policy attribute' }],
+  },
+  'browser.report.csp.sample': {
+    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
+    type: 'string',
+    keys: ['browser.report.csp.sample'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'alert(1)',
+    examples: ['alert(1)'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.csp.sample attribute' }],
+  },
   'browser.report.destination': {
     brief: 'What kind of resource the report is about.',
     type: 'string',
@@ -28282,114 +28427,10 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     aliases: ['integrity.destination'],
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.destination attribute' }],
   },
-  'browser.report.effective_directive': {
-    brief: 'The directive that the violation falls under.',
-    type: 'string',
-    keys: ['browser.report.effective_directive'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'img-src',
-    examples: ['img-src', 'script-src-elem'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.effective_directive attribute' }],
-  },
-  'browser.report.effective_policy': {
-    brief: 'The value the policy is set to.',
-    type: 'string',
-    keys: ['browser.report.effective_policy'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'same-origin',
-    examples: ['same-origin', 'same-origin-allow-popups'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.effective_policy attribute' }],
-  },
-  'browser.report.initial_popup_url': {
-    brief: 'The initial URL of the popup.',
-    type: 'string',
-    keys: ['browser.report.initial_popup_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.initial_popup_url attribute' }],
-  },
-  'browser.report.next_response_url': {
-    brief: 'The URL of the page that was navigated to.',
-    type: 'string',
-    keys: ['browser.report.next_response_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.next_response_url attribute' }],
-  },
-  'browser.report.openee_url': {
-    brief: 'The URL of the opened window.',
-    type: 'string',
-    keys: ['browser.report.openee_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.openee_url attribute' }],
-  },
-  'browser.report.opener_url': {
-    brief: 'The URL of the window that opened the new window.',
-    type: 'string',
-    keys: ['browser.report.opener_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.opener_url attribute' }],
-  },
-  'browser.report.original_policy': {
-    brief: 'The full policy that was violated.',
-    type: 'string',
-    keys: ['browser.report.original_policy'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: "img-src 'self'; report-to csp",
-    examples: ["img-src 'self'; report-to csp"],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.original_policy attribute' }],
-  },
-  'browser.report.other_document_url': {
-    brief: 'The URL of the other document involved in the access.',
-    type: 'string',
-    keys: ['browser.report.other_document_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.other_document_url attribute' }],
-  },
-  'browser.report.phase': {
+  'browser.report.nel.phase': {
     brief: 'The phase of the request in which a network error occurred. For successful requests, "application".',
     type: 'string',
-    keys: ['browser.report.phase', 'nel.phase'],
+    keys: ['browser.report.nel.phase', 'nel.phase'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -28398,33 +28439,21 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'application',
     examples: ['application', 'dns', 'connection'],
     aliases: ['nel.phase'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.phase attribute' }],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.nel.phase attribute' }],
   },
-  'browser.report.previous_response_url': {
-    brief: 'The URL of the page that was navigated away from.',
-    type: 'string',
-    keys: ['browser.report.previous_response_url'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'https://example.com/page',
-    examples: ['https://example.com/page'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.previous_response_url attribute' }],
-  },
-  'browser.report.property': {
-    brief: 'The window property that was accessed across a Cross-Origin-Opener-Policy boundary.',
-    type: 'string',
-    keys: ['browser.report.property'],
+  'browser.report.nel.sampling_fraction': {
+    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
+    type: 'double',
+    keys: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: false,
     visibility: 'public',
-    example: 'postMessage',
-    examples: ['postMessage', 'closed'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.property attribute' }],
+    example: 0.01,
+    examples: [0.01],
+    aliases: ['nel.sampling_fraction', 'nel.sampling_function'],
+    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.nel.sampling_fraction attribute' }],
   },
   'browser.report.report_only': {
     brief: 'Whether the violated policy was report-only (true) or enforced (false).',
@@ -28439,33 +28468,6 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     examples: [true],
     aliases: ['integrity.report_only'],
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.report_only attribute' }],
-  },
-  'browser.report.sample': {
-    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
-    type: 'string',
-    keys: ['browser.report.sample'],
-    applyScrubbing: {
-      key: 'auto',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 'alert(1)',
-    examples: ['alert(1)'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.sample attribute' }],
-  },
-  'browser.report.sampling_fraction': {
-    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
-    type: 'double',
-    keys: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
-    applyScrubbing: {
-      key: 'manual',
-    },
-    isInOtel: false,
-    visibility: 'public',
-    example: 0.01,
-    examples: [0.01],
-    aliases: ['nel.sampling_fraction', 'nel.sampling_function'],
-    changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.sampling_fraction attribute' }],
   },
   'browser.report.subtype': {
     brief:
@@ -37299,7 +37301,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'nel.phase': {
     brief: 'If request failed, the phase of its network error. If request succeeded, "application".',
     type: 'string',
-    keys: ['browser.report.phase', 'nel.phase'],
+    keys: ['browser.report.nel.phase', 'nel.phase'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -37307,12 +37309,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'application',
     deprecation: {
-      replacement: 'browser.report.phase',
+      replacement: 'browser.report.nel.phase',
       status: 'normalize',
     },
-    aliases: ['browser.report.phase'],
+    aliases: ['browser.report.nel.phase'],
     changelog: [
-      { version: 'next', prs: [863], description: 'Deprecated in favor of browser.report.phase' },
+      { version: 'next', prs: [863], description: 'Deprecated in favor of browser.report.nel.phase' },
       { version: '0.1.0', prs: [68, 127] },
     ],
   },
@@ -37338,7 +37340,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'nel.sampling_fraction': {
     brief: 'The sampling fraction used to determine if the request should be sampled.',
     type: 'double',
-    keys: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
+    keys: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -37347,19 +37349,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 0.5,
     examples: [0.5],
     deprecation: {
-      replacement: 'browser.report.sampling_fraction',
+      replacement: 'browser.report.nel.sampling_fraction',
       status: 'normalize',
     },
-    aliases: ['nel.sampling_function', 'browser.report.sampling_fraction'],
+    aliases: ['nel.sampling_function', 'browser.report.nel.sampling_fraction'],
     changelog: [
-      { version: 'next', prs: [863], description: 'Deprecated in favor of browser.report.sampling_fraction' },
+      { version: 'next', prs: [863], description: 'Deprecated in favor of browser.report.nel.sampling_fraction' },
       { version: '0.26.0', prs: [668], description: 'Added nel.sampling_fraction attribute' },
     ],
   },
   'nel.sampling_function': {
     brief: 'The sampling function used to determine if the request should be sampled.',
     type: 'double',
-    keys: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
+    keys: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
     applyScrubbing: {
       key: 'manual',
     },
@@ -37367,13 +37369,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 0.5,
     deprecation: {
-      replacement: 'browser.report.sampling_fraction',
+      replacement: 'browser.report.nel.sampling_fraction',
       reason: 'The correct name of this attribute is nel.sampling_fraction',
       status: 'backfill',
     },
-    aliases: ['nel.sampling_fraction', 'browser.report.sampling_fraction'],
+    aliases: ['nel.sampling_fraction', 'browser.report.nel.sampling_fraction'],
     changelog: [
-      { version: 'next', prs: [863], description: 'Replacement changed to browser.report.sampling_fraction' },
+      { version: 'next', prs: [863], description: 'Replacement changed to browser.report.nel.sampling_fraction' },
       { version: '0.26.0', prs: [668], description: 'Deprecated in favor of nel.sampling_fraction' },
       { version: '0.4.0', prs: [228] },
       { version: '0.1.0', prs: [68] },
@@ -43335,21 +43337,21 @@ export type Attributes = {
   [BROWSER_PERFORMANCE_NAVIGATION_ACTIVATION_START]?: BROWSER_PERFORMANCE_NAVIGATION_ACTIVATION_START_TYPE;
   [BROWSER_PERFORMANCE_TIME_ORIGIN]?: BROWSER_PERFORMANCE_TIME_ORIGIN_TYPE;
   [BROWSER_REPORT_BLOCKED_URL]?: BROWSER_REPORT_BLOCKED_URL_TYPE;
+  [BROWSER_REPORT_COOP_EFFECTIVE_POLICY]?: BROWSER_REPORT_COOP_EFFECTIVE_POLICY_TYPE;
+  [BROWSER_REPORT_COOP_INITIAL_POPUP_URL]?: BROWSER_REPORT_COOP_INITIAL_POPUP_URL_TYPE;
+  [BROWSER_REPORT_COOP_NEXT_RESPONSE_URL]?: BROWSER_REPORT_COOP_NEXT_RESPONSE_URL_TYPE;
+  [BROWSER_REPORT_COOP_OPENEE_URL]?: BROWSER_REPORT_COOP_OPENEE_URL_TYPE;
+  [BROWSER_REPORT_COOP_OPENER_URL]?: BROWSER_REPORT_COOP_OPENER_URL_TYPE;
+  [BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL]?: BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL_TYPE;
+  [BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL]?: BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL_TYPE;
+  [BROWSER_REPORT_COOP_PROPERTY]?: BROWSER_REPORT_COOP_PROPERTY_TYPE;
+  [BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE]?: BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE_TYPE;
+  [BROWSER_REPORT_CSP_ORIGINAL_POLICY]?: BROWSER_REPORT_CSP_ORIGINAL_POLICY_TYPE;
+  [BROWSER_REPORT_CSP_SAMPLE]?: BROWSER_REPORT_CSP_SAMPLE_TYPE;
   [BROWSER_REPORT_DESTINATION]?: BROWSER_REPORT_DESTINATION_TYPE;
-  [BROWSER_REPORT_EFFECTIVE_DIRECTIVE]?: BROWSER_REPORT_EFFECTIVE_DIRECTIVE_TYPE;
-  [BROWSER_REPORT_EFFECTIVE_POLICY]?: BROWSER_REPORT_EFFECTIVE_POLICY_TYPE;
-  [BROWSER_REPORT_INITIAL_POPUP_URL]?: BROWSER_REPORT_INITIAL_POPUP_URL_TYPE;
-  [BROWSER_REPORT_NEXT_RESPONSE_URL]?: BROWSER_REPORT_NEXT_RESPONSE_URL_TYPE;
-  [BROWSER_REPORT_OPENEE_URL]?: BROWSER_REPORT_OPENEE_URL_TYPE;
-  [BROWSER_REPORT_OPENER_URL]?: BROWSER_REPORT_OPENER_URL_TYPE;
-  [BROWSER_REPORT_ORIGINAL_POLICY]?: BROWSER_REPORT_ORIGINAL_POLICY_TYPE;
-  [BROWSER_REPORT_OTHER_DOCUMENT_URL]?: BROWSER_REPORT_OTHER_DOCUMENT_URL_TYPE;
-  [BROWSER_REPORT_PHASE]?: BROWSER_REPORT_PHASE_TYPE;
-  [BROWSER_REPORT_PREVIOUS_RESPONSE_URL]?: BROWSER_REPORT_PREVIOUS_RESPONSE_URL_TYPE;
-  [BROWSER_REPORT_PROPERTY]?: BROWSER_REPORT_PROPERTY_TYPE;
+  [BROWSER_REPORT_NEL_PHASE]?: BROWSER_REPORT_NEL_PHASE_TYPE;
+  [BROWSER_REPORT_NEL_SAMPLING_FRACTION]?: BROWSER_REPORT_NEL_SAMPLING_FRACTION_TYPE;
   [BROWSER_REPORT_REPORT_ONLY]?: BROWSER_REPORT_REPORT_ONLY_TYPE;
-  [BROWSER_REPORT_SAMPLE]?: BROWSER_REPORT_SAMPLE_TYPE;
-  [BROWSER_REPORT_SAMPLING_FRACTION]?: BROWSER_REPORT_SAMPLING_FRACTION_TYPE;
   [BROWSER_REPORT_SUBTYPE]?: BROWSER_REPORT_SUBTYPE_TYPE;
   [BROWSER_REPORT_TYPE]?: BROWSER_REPORT_TYPE_TYPE;
   [BROWSER_SCRIPT_INVOKER]?: BROWSER_SCRIPT_INVOKER_TYPE;

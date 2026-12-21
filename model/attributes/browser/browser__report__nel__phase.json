@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.phase",
+  "key": "browser.report.nel.phase",
   "brief": "The phase of the request in which a network error occurred. For successful requests, \"application\".",
   "type": "string",
   "apply_scrubbing": {
@@ -13,7 +13,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.phase attribute"
+      "description": "Added browser.report.nel.phase attribute"
     }
   ]
 }

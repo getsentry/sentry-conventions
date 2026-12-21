@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.effective_policy",
+  "key": "browser.report.coop.effective_policy",
   "brief": "The value the policy is set to.",
   "type": "string",
   "apply_scrubbing": {
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.effective_policy attribute"
+      "description": "Added browser.report.coop.effective_policy attribute"
     }
   ]
 }

@@ -1000,79 +1000,79 @@ export const SEARCH_BROWSER__PERFORMANCE__TIME_ORIGIN = 'browser.performance.tim
 export const SEARCH_BROWSER__REPORT__BLOCKED_URL = 'browser.report.blocked_url';
 
 /**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_EFFECTIVE_POLICY}. `browser.report.coop.effective_policy`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__EFFECTIVE_POLICY = 'browser.report.coop.effective_policy';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_INITIAL_POPUP_URL}. `browser.report.coop.initial_popup_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__INITIAL_POPUP_URL = 'browser.report.coop.initial_popup_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_NEXT_RESPONSE_URL}. `browser.report.coop.next_response_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__NEXT_RESPONSE_URL = 'browser.report.coop.next_response_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OPENEE_URL}. `browser.report.coop.openee_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OPENEE_URL = 'browser.report.coop.openee_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OPENER_URL}. `browser.report.coop.opener_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OPENER_URL = 'browser.report.coop.opener_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL}. `browser.report.coop.other_document_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OTHER_DOCUMENT_URL = 'browser.report.coop.other_document_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL}. `browser.report.coop.previous_response_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__PREVIOUS_RESPONSE_URL = 'browser.report.coop.previous_response_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_PROPERTY}. `browser.report.coop.property`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__PROPERTY = 'browser.report.coop.property';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE}. `browser.report.csp.effective_directive`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__EFFECTIVE_DIRECTIVE = 'browser.report.csp.effective_directive';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_ORIGINAL_POLICY}. `browser.report.csp.original_policy`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__ORIGINAL_POLICY = 'browser.report.csp.original_policy';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_SAMPLE}. `browser.report.csp.sample`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__SAMPLE = 'browser.report.csp.sample';
+
+/**
  * Search name for {@link attributes.BROWSER_REPORT_DESTINATION}. `browser.report.destination`
  */
 export const SEARCH_BROWSER__REPORT__DESTINATION = 'browser.report.destination';
 
 /**
- * Search name for {@link attributes.BROWSER_REPORT_EFFECTIVE_DIRECTIVE}. `browser.report.effective_directive`
+ * Search name for {@link attributes.BROWSER_REPORT_NEL_PHASE}. `browser.report.nel.phase`
  */
-export const SEARCH_BROWSER__REPORT__EFFECTIVE_DIRECTIVE = 'browser.report.effective_directive';
+export const SEARCH_BROWSER__REPORT__NEL__PHASE = 'browser.report.nel.phase';
 
 /**
- * Search name for {@link attributes.BROWSER_REPORT_EFFECTIVE_POLICY}. `browser.report.effective_policy`
+ * Search name for {@link attributes.BROWSER_REPORT_NEL_SAMPLING_FRACTION}. `browser.report.nel.sampling_fraction`
  */
-export const SEARCH_BROWSER__REPORT__EFFECTIVE_POLICY = 'browser.report.effective_policy';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_INITIAL_POPUP_URL}. `browser.report.initial_popup_url`
- */
-export const SEARCH_BROWSER__REPORT__INITIAL_POPUP_URL = 'browser.report.initial_popup_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_NEXT_RESPONSE_URL}. `browser.report.next_response_url`
- */
-export const SEARCH_BROWSER__REPORT__NEXT_RESPONSE_URL = 'browser.report.next_response_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_OPENEE_URL}. `browser.report.openee_url`
- */
-export const SEARCH_BROWSER__REPORT__OPENEE_URL = 'browser.report.openee_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_OPENER_URL}. `browser.report.opener_url`
- */
-export const SEARCH_BROWSER__REPORT__OPENER_URL = 'browser.report.opener_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_ORIGINAL_POLICY}. `browser.report.original_policy`
- */
-export const SEARCH_BROWSER__REPORT__ORIGINAL_POLICY = 'browser.report.original_policy';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_OTHER_DOCUMENT_URL}. `browser.report.other_document_url`
- */
-export const SEARCH_BROWSER__REPORT__OTHER_DOCUMENT_URL = 'browser.report.other_document_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_PHASE}. `browser.report.phase`
- */
-export const SEARCH_BROWSER__REPORT__PHASE = 'browser.report.phase';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_PREVIOUS_RESPONSE_URL}. `browser.report.previous_response_url`
- */
-export const SEARCH_BROWSER__REPORT__PREVIOUS_RESPONSE_URL = 'browser.report.previous_response_url';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_PROPERTY}. `browser.report.property`
- */
-export const SEARCH_BROWSER__REPORT__PROPERTY = 'browser.report.property';
+export const SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION = 'browser.report.nel.sampling_fraction';
 
 /**
  * Search name for {@link attributes.BROWSER_REPORT_REPORT_ONLY}. `browser.report.report_only`
  */
 export const SEARCH_BROWSER__REPORT__REPORT_ONLY = 'browser.report.report_only';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_SAMPLE}. `browser.report.sample`
- */
-export const SEARCH_BROWSER__REPORT__SAMPLE = 'browser.report.sample';
-
-/**
- * Search name for {@link attributes.BROWSER_REPORT_SAMPLING_FRACTION}. `browser.report.sampling_fraction`
- */
-export const SEARCH_BROWSER__REPORT__SAMPLING_FRACTION = 'browser.report.sampling_fraction';
 
 /**
  * Search name for {@link attributes.BROWSER_REPORT_SUBTYPE}. `browser.report.subtype`
@@ -3894,7 +3894,7 @@ export const SEARCH_NEL__ELAPSED_TIME = 'nel.elapsed_time';
 /**
  * Search name for {@link attributes.NEL_PHASE}. `nel.phase`
  *
- * @deprecated Use {@link SEARCH_BROWSER__REPORT__PHASE} (`browser.report.phase`) instead
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__PHASE} (`browser.report.nel.phase`) instead
  */
 export const SEARCH_NEL__PHASE = 'nel.phase';
 
@@ -3908,14 +3908,14 @@ export const SEARCH_NEL__REFERRER = 'nel.referrer';
 /**
  * Search name for {@link attributes.NEL_SAMPLING_FRACTION}. `nel.sampling_fraction`
  *
- * @deprecated Use {@link SEARCH_BROWSER__REPORT__SAMPLING_FRACTION} (`browser.report.sampling_fraction`) instead
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION} (`browser.report.nel.sampling_fraction`) instead
  */
 export const SEARCH_NEL__SAMPLING_FRACTION = 'nel.sampling_fraction';
 
 /**
  * Search name for {@link attributes.NEL_SAMPLING_FUNCTION}. `nel.sampling_function`
  *
- * @deprecated Use {@link SEARCH_BROWSER__REPORT__SAMPLING_FRACTION} (`browser.report.sampling_fraction`) instead
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION} (`browser.report.nel.sampling_fraction`) instead
  */
 export const SEARCH_NEL__SAMPLING_FUNCTION = 'nel.sampling_function';
 
@@ -6140,21 +6140,21 @@ export type AttributeSearchName =
   | typeof SEARCH_BROWSER__PERFORMANCE__NAVIGATION__ACTIVATION_START
   | typeof SEARCH_BROWSER__PERFORMANCE__TIME_ORIGIN
   | typeof SEARCH_BROWSER__REPORT__BLOCKED_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__EFFECTIVE_POLICY
+  | typeof SEARCH_BROWSER__REPORT__COOP__INITIAL_POPUP_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__NEXT_RESPONSE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OPENEE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OPENER_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OTHER_DOCUMENT_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__PREVIOUS_RESPONSE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__PROPERTY
+  | typeof SEARCH_BROWSER__REPORT__CSP__EFFECTIVE_DIRECTIVE
+  | typeof SEARCH_BROWSER__REPORT__CSP__ORIGINAL_POLICY
+  | typeof SEARCH_BROWSER__REPORT__CSP__SAMPLE
   | typeof SEARCH_BROWSER__REPORT__DESTINATION
-  | typeof SEARCH_BROWSER__REPORT__EFFECTIVE_DIRECTIVE
-  | typeof SEARCH_BROWSER__REPORT__EFFECTIVE_POLICY
-  | typeof SEARCH_BROWSER__REPORT__INITIAL_POPUP_URL
-  | typeof SEARCH_BROWSER__REPORT__NEXT_RESPONSE_URL
-  | typeof SEARCH_BROWSER__REPORT__OPENEE_URL
-  | typeof SEARCH_BROWSER__REPORT__OPENER_URL
-  | typeof SEARCH_BROWSER__REPORT__ORIGINAL_POLICY
-  | typeof SEARCH_BROWSER__REPORT__OTHER_DOCUMENT_URL
-  | typeof SEARCH_BROWSER__REPORT__PHASE
-  | typeof SEARCH_BROWSER__REPORT__PREVIOUS_RESPONSE_URL
-  | typeof SEARCH_BROWSER__REPORT__PROPERTY
+  | typeof SEARCH_BROWSER__REPORT__NEL__PHASE
+  | typeof SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION
   | typeof SEARCH_BROWSER__REPORT__REPORT_ONLY
-  | typeof SEARCH_BROWSER__REPORT__SAMPLE
-  | typeof SEARCH_BROWSER__REPORT__SAMPLING_FRACTION
   | typeof SEARCH_BROWSER__REPORT__SUBTYPE
   | typeof SEARCH_BROWSER__REPORT__TYPE
   | typeof SEARCH_BROWSER__SCRIPT__INVOKER
@@ -8169,95 +8169,95 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The URL of the resource that the policy blocked, or would have blocked if it were enforced.',
     deprecationChain: ['browser.report.blocked_url', 'integrity.blocked_url'],
   },
+  'browser.report.coop.effective_policy': {
+    canonicalName: 'browser.report.coop.effective_policy',
+    type: 'string',
+    brief: 'The value the policy is set to.',
+    deprecationChain: ['browser.report.coop.effective_policy'],
+  },
+  'browser.report.coop.initial_popup_url': {
+    canonicalName: 'browser.report.coop.initial_popup_url',
+    type: 'string',
+    brief: 'The initial URL of the popup.',
+    deprecationChain: ['browser.report.coop.initial_popup_url'],
+  },
+  'browser.report.coop.next_response_url': {
+    canonicalName: 'browser.report.coop.next_response_url',
+    type: 'string',
+    brief: 'The URL of the page that was navigated to.',
+    deprecationChain: ['browser.report.coop.next_response_url'],
+  },
+  'browser.report.coop.openee_url': {
+    canonicalName: 'browser.report.coop.openee_url',
+    type: 'string',
+    brief: 'The URL of the opened window.',
+    deprecationChain: ['browser.report.coop.openee_url'],
+  },
+  'browser.report.coop.opener_url': {
+    canonicalName: 'browser.report.coop.opener_url',
+    type: 'string',
+    brief: 'The URL of the window that opened the new window.',
+    deprecationChain: ['browser.report.coop.opener_url'],
+  },
+  'browser.report.coop.other_document_url': {
+    canonicalName: 'browser.report.coop.other_document_url',
+    type: 'string',
+    brief: 'The URL of the other document involved in the access.',
+    deprecationChain: ['browser.report.coop.other_document_url'],
+  },
+  'browser.report.coop.previous_response_url': {
+    canonicalName: 'browser.report.coop.previous_response_url',
+    type: 'string',
+    brief: 'The URL of the page that was navigated away from.',
+    deprecationChain: ['browser.report.coop.previous_response_url'],
+  },
+  'browser.report.coop.property': {
+    canonicalName: 'browser.report.coop.property',
+    type: 'string',
+    brief: 'The window property that was accessed across a Cross-Origin-Opener-Policy boundary.',
+    deprecationChain: ['browser.report.coop.property'],
+  },
+  'browser.report.csp.effective_directive': {
+    canonicalName: 'browser.report.csp.effective_directive',
+    type: 'string',
+    brief: 'The directive that the violation falls under.',
+    deprecationChain: ['browser.report.csp.effective_directive'],
+  },
+  'browser.report.csp.original_policy': {
+    canonicalName: 'browser.report.csp.original_policy',
+    type: 'string',
+    brief: 'The full policy that was violated.',
+    deprecationChain: ['browser.report.csp.original_policy'],
+  },
+  'browser.report.csp.sample': {
+    canonicalName: 'browser.report.csp.sample',
+    type: 'string',
+    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
+    deprecationChain: ['browser.report.csp.sample'],
+  },
   'browser.report.destination': {
     canonicalName: 'browser.report.destination',
     type: 'string',
     brief: 'What kind of resource the report is about.',
     deprecationChain: ['browser.report.destination', 'integrity.destination'],
   },
-  'browser.report.effective_directive': {
-    canonicalName: 'browser.report.effective_directive',
-    type: 'string',
-    brief: 'The directive that the violation falls under.',
-    deprecationChain: ['browser.report.effective_directive'],
-  },
-  'browser.report.effective_policy': {
-    canonicalName: 'browser.report.effective_policy',
-    type: 'string',
-    brief: 'The value the policy is set to.',
-    deprecationChain: ['browser.report.effective_policy'],
-  },
-  'browser.report.initial_popup_url': {
-    canonicalName: 'browser.report.initial_popup_url',
-    type: 'string',
-    brief: 'The initial URL of the popup.',
-    deprecationChain: ['browser.report.initial_popup_url'],
-  },
-  'browser.report.next_response_url': {
-    canonicalName: 'browser.report.next_response_url',
-    type: 'string',
-    brief: 'The URL of the page that was navigated to.',
-    deprecationChain: ['browser.report.next_response_url'],
-  },
-  'browser.report.openee_url': {
-    canonicalName: 'browser.report.openee_url',
-    type: 'string',
-    brief: 'The URL of the opened window.',
-    deprecationChain: ['browser.report.openee_url'],
-  },
-  'browser.report.opener_url': {
-    canonicalName: 'browser.report.opener_url',
-    type: 'string',
-    brief: 'The URL of the window that opened the new window.',
-    deprecationChain: ['browser.report.opener_url'],
-  },
-  'browser.report.original_policy': {
-    canonicalName: 'browser.report.original_policy',
-    type: 'string',
-    brief: 'The full policy that was violated.',
-    deprecationChain: ['browser.report.original_policy'],
-  },
-  'browser.report.other_document_url': {
-    canonicalName: 'browser.report.other_document_url',
-    type: 'string',
-    brief: 'The URL of the other document involved in the access.',
-    deprecationChain: ['browser.report.other_document_url'],
-  },
-  'browser.report.phase': {
-    canonicalName: 'browser.report.phase',
+  'browser.report.nel.phase': {
+    canonicalName: 'browser.report.nel.phase',
     type: 'string',
     brief: 'The phase of the request in which a network error occurred. For successful requests, "application".',
-    deprecationChain: ['browser.report.phase', 'nel.phase'],
+    deprecationChain: ['browser.report.nel.phase', 'nel.phase'],
   },
-  'browser.report.previous_response_url': {
-    canonicalName: 'browser.report.previous_response_url',
-    type: 'string',
-    brief: 'The URL of the page that was navigated away from.',
-    deprecationChain: ['browser.report.previous_response_url'],
-  },
-  'browser.report.property': {
-    canonicalName: 'browser.report.property',
-    type: 'string',
-    brief: 'The window property that was accessed across a Cross-Origin-Opener-Policy boundary.',
-    deprecationChain: ['browser.report.property'],
+  'browser.report.nel.sampling_fraction': {
+    canonicalName: 'browser.report.nel.sampling_fraction',
+    type: 'double',
+    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'browser.report.report_only': {
     canonicalName: 'browser.report.report_only',
     type: 'boolean',
     brief: 'Whether the violated policy was report-only (true) or enforced (false).',
     deprecationChain: ['browser.report.report_only', 'integrity.report_only'],
-  },
-  'browser.report.sample': {
-    canonicalName: 'browser.report.sample',
-    type: 'string',
-    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
-    deprecationChain: ['browser.report.sample'],
-  },
-  'browser.report.sampling_fraction': {
-    canonicalName: 'browser.report.sampling_fraction',
-    type: 'double',
-    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
-    deprecationChain: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'browser.report.subtype': {
     canonicalName: 'browser.report.subtype',
@@ -11601,10 +11601,10 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['http.request.duration', 'nel.elapsed_time'],
   },
   'nel.phase': {
-    canonicalName: 'browser.report.phase',
+    canonicalName: 'browser.report.nel.phase',
     type: 'string',
     brief: 'If request failed, the phase of its network error. If request succeeded, "application".',
-    deprecationChain: ['browser.report.phase', 'nel.phase'],
+    deprecationChain: ['browser.report.nel.phase', 'nel.phase'],
   },
   'nel.referrer': {
     canonicalName: 'nel.referrer',
@@ -11614,16 +11614,16 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['nel.referrer'],
   },
   'nel.sampling_fraction': {
-    canonicalName: 'browser.report.sampling_fraction',
+    canonicalName: 'browser.report.nel.sampling_fraction',
     type: 'double',
     brief: 'The sampling fraction used to determine if the request should be sampled.',
-    deprecationChain: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'nel.sampling_function': {
-    canonicalName: 'browser.report.sampling_fraction',
+    canonicalName: 'browser.report.nel.sampling_fraction',
     type: 'double',
     brief: 'The sampling function used to determine if the request should be sampled.',
-    deprecationChain: ['browser.report.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'nel.type': {
     canonicalName: 'browser.report.subtype',

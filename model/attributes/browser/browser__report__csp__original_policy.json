@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.original_policy",
+  "key": "browser.report.csp.original_policy",
   "brief": "The full policy that was violated.",
   "type": "string",
   "apply_scrubbing": {
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.original_policy attribute"
+      "description": "Added browser.report.csp.original_policy attribute"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "key": "browser.report.effective_directive",
+  "key": "browser.report.csp.effective_directive",
   "brief": "The directive that the violation falls under.",
   "type": "string",
   "apply_scrubbing": {
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.effective_directive attribute"
+      "description": "Added browser.report.csp.effective_directive attribute"
     }
   ]
 }

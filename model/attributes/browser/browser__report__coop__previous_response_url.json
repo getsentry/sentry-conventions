@@ -1,6 +1,6 @@
 {
-  "key": "browser.report.openee_url",
-  "brief": "The URL of the opened window.",
+  "key": "browser.report.coop.previous_response_url",
+  "brief": "The URL of the page that was navigated away from.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
@@ -12,7 +12,7 @@
     {
       "version": "next",
       "prs": [863],
-      "description": "Added browser.report.openee_url attribute"
+      "description": "Added browser.report.coop.previous_response_url attribute"
     }
   ]
 }
