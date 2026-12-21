@@ -10,7 +10,6 @@
   "alias": ["nel.sampling_fraction", "browser.report.nel.sampling_fraction"],
   "deprecation": {
     "replacement": "browser.report.nel.sampling_fraction",
-    "reason": "The correct name of this attribute is nel.sampling_fraction",
     "_status": "backfill"
   },
   "visibility": "public",

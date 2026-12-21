@@ -15474,7 +15474,7 @@ export type NEL_SAMPLING_FRACTION_TYPE = number;
  *
  * Aliases: {@link NEL_SAMPLING_FRACTION} `nel.sampling_fraction`, {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} `browser.report.nel.sampling_fraction`
  *
- * @deprecated Use {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} (browser.report.nel.sampling_fraction) instead - The correct name of this attribute is nel.sampling_fraction
+ * @deprecated Use {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION} (browser.report.nel.sampling_fraction) instead
  * @example 0.5
  */
 export const NEL_SAMPLING_FUNCTION = 'nel.sampling_function';
@@ -37368,7 +37368,6 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 0.5,
     deprecation: {
       replacement: 'browser.report.nel.sampling_fraction',
-      reason: 'The correct name of this attribute is nel.sampling_fraction',
       status: 'backfill',
     },
     aliases: ['nel.sampling_fraction', 'browser.report.nel.sampling_fraction'],

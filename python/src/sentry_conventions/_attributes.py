@@ -8259,7 +8259,7 @@ class ATTRIBUTE:
     Defined in OTEL: No
     Visibility: public
     Aliases: nel.sampling_fraction, browser.report.nel.sampling_fraction
-    DEPRECATED: Use browser.report.nel.sampling_fraction instead - The correct name of this attribute is nel.sampling_fraction
+    DEPRECATED: Use browser.report.nel.sampling_fraction instead
     Example: 0.5
     """
 
@@ -26552,7 +26552,6 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         example=0.5,
         deprecation=DeprecationInfo(
             replacement="browser.report.nel.sampling_fraction",
-            reason="The correct name of this attribute is nel.sampling_fraction",
             status=DeprecationStatus.BACKFILL,
         ),
         aliases=["nel.sampling_fraction", "browser.report.nel.sampling_fraction"],
