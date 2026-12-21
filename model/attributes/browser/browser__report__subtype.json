@@ -1,6 +1,6 @@
 {
   "key": "browser.report.subtype",
-  "brief": "The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation.",
+  "brief": "The kind of report within its report type, such as the type of a network error or COOP violation.",
   "type": "string",
   "apply_scrubbing": {
     "key": "manual"

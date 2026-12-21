@@ -8263,8 +8263,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.subtype': {
     canonicalName: 'browser.report.subtype',
     type: 'string',
-    brief:
-      'The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation.',
+    brief: 'The kind of report within its report type, such as the type of a network error or COOP violation.',
     deprecationChain: ['browser.report.subtype', 'nel.type'],
   },
   'browser.report.type': {

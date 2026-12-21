@@ -2210,7 +2210,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__subtype.json
     BROWSER_REPORT_SUBTYPE = "browser.report.subtype"
-    """The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation.
+    """The kind of report within its report type, such as the type of a network error or COOP violation.
 
     Type: str
     Apply Scrubbing: manual
@@ -16171,7 +16171,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.subtype": AttributeMetadata(
-        brief="The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation.",
+        brief="The kind of report within its report type, such as the type of a network error or COOP violation.",
         type=AttributeType.STRING,
         keys=(
             "browser.report.subtype",

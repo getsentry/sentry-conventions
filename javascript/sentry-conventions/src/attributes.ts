@@ -4137,7 +4137,7 @@ export type BROWSER_REPORT_REPORT_ONLY_TYPE = boolean;
 // Path: model/attributes/browser/browser__report__subtype.json
 
 /**
- * The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation. `browser.report.subtype`
+ * The kind of report within its report type, such as the type of a network error or COOP violation. `browser.report.subtype`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_SUBTYPE_TYPE}
  *
@@ -28472,8 +28472,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.report_only attribute' }],
   },
   'browser.report.subtype': {
-    brief:
-      'The kind of report within its report type, such as the type of a network error or of a COOP or COEP violation.',
+    brief: 'The kind of report within its report type, such as the type of a network error or COOP violation.',
     type: 'string',
     keys: ['browser.report.subtype', 'nel.type'],
     applyScrubbing: {
