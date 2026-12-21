@@ -2057,7 +2057,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__effective_policy.json
     BROWSER_REPORT_EFFECTIVE_POLICY = "browser.report.effective_policy"
-    """The value of the policy that applied when the report was generated.
+    """The value the policy is set to.
 
     Type: str
     Apply Scrubbing: manual
@@ -15934,7 +15934,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.effective_policy": AttributeMetadata(
-        brief="The value of the policy that applied when the report was generated.",
+        brief="The value the policy is set to.",
         type=AttributeType.STRING,
         keys=("browser.report.effective_policy",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),

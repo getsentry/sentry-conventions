@@ -8184,7 +8184,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.effective_policy': {
     canonicalName: 'browser.report.effective_policy',
     type: 'string',
-    brief: 'The value of the policy that applied when the report was generated.',
+    brief: 'The value the policy is set to.',
     deprecationChain: ['browser.report.effective_policy'],
   },
   'browser.report.initial_popup_url': {

@@ -3853,7 +3853,7 @@ export type BROWSER_REPORT_EFFECTIVE_DIRECTIVE_TYPE = string;
 // Path: model/attributes/browser/browser__report__effective_policy.json
 
 /**
- * The value of the policy that applied when the report was generated. `browser.report.effective_policy`
+ * The value the policy is set to. `browser.report.effective_policy`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_EFFECTIVE_POLICY_TYPE}
  *
@@ -28296,7 +28296,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.effective_directive attribute' }],
   },
   'browser.report.effective_policy': {
-    brief: 'The value of the policy that applied when the report was generated.',
+    brief: 'The value the policy is set to.',
     type: 'string',
     keys: ['browser.report.effective_policy'],
     applyScrubbing: {

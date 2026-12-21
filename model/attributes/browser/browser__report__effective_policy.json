@@ -1,6 +1,6 @@
 {
   "key": "browser.report.effective_policy",
-  "brief": "The value of the policy that applied when the report was generated.",
+  "brief": "The value the policy is set to.",
   "type": "string",
   "apply_scrubbing": {
     "key": "manual"
