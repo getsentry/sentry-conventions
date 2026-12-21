@@ -56,7 +56,9 @@
   },
   "resolutions": {
     "//esbuild": "Forces patched esbuild (GHSA-gv7w-rqvm-qjhr, GHSA-g7r4-m6w7-qqqr). Remove once upstream bumps to >=0.28.1.",
-    "esbuild": "~0.28.1"
+    "esbuild": "~0.28.1",
+    "//css-what": "Forces patched css-what (GHSA-4x64-245j-54h4). Remove once svgo depends on css-what >=8.1.0.",
+    "css-what": "^8.1.0"
   },
   "workspaces": [
     "python/*",
