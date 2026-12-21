@@ -17,6 +17,11 @@ java {
 }
 
 tasks.withType<JavaCompile>().configureEach {
+  options.encoding = "UTF-8"
   options.release = 11
   options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror"))
+}
+
+tasks.withType<Javadoc>().configureEach {
+  options.encoding = "UTF-8"
 }
