@@ -8233,7 +8233,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: No
     Visibility: public
-    DEPRECATED: No replacement at this time
+    DEPRECATED: No replacement at this time - Use http.request.header.referer instead.
     Example: "https://example.com/foo?bar=baz"
     """
 
@@ -26497,7 +26497,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="https://example.com/foo?bar=baz",
-        deprecation=DeprecationInfo(),
+        deprecation=DeprecationInfo(reason="Use http.request.header.referer instead."),
         changelog=[
             ChangelogEntry(
                 version="next",

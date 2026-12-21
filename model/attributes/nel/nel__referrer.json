@@ -8,6 +8,7 @@
   "is_in_otel": false,
   "example": "https://example.com/foo?bar=baz",
   "deprecation": {
+    "reason": "Use http.request.header.referer instead.",
     "_status": null
   },
   "visibility": "public",
