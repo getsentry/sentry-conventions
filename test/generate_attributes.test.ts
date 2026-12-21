@@ -42,10 +42,12 @@ describe('generateAttributes', () => {
 
       const javascript = fs.readFileSync(jsOutputFilePath, 'utf8');
       const python = fs.readFileSync(pythonOutputFilePath, 'utf8');
+      const java = fs.readFileSync(javaOutputFilePath, 'utf8');
       const javascriptTemplate = javascript.match(/export const MCP_TOOL_RESULT_KEY_CONTENT = '([^']+)';/)?.[1];
       const pythonTemplate = python.match(/MCP_TOOL_RESULT_KEY_CONTENT = "([^"]+)"/)?.[1];
+      const javaTemplate = java.match(/public static final String MCP_TOOL_RESULT_KEY_CONTENT = "([^"]+)";/)?.[1];
 
-      for (const template of [javascriptTemplate, pythonTemplate]) {
+      for (const template of [javascriptTemplate, pythonTemplate, javaTemplate]) {
         expect(template).toBe(key);
         expect(template?.replace('<key>', '0')).toBe('mcp.tool.result.0.content');
         expect(template?.replace('<key>', '12')).toBe('mcp.tool.result.12.content');
@@ -53,7 +55,9 @@ describe('generateAttributes', () => {
 
       expect(javascript).not.toContain('MCP_TOOL_RESULT_KEY_CONTENT_BASE');
       expect(python).not.toContain('MCP_TOOL_RESULT_KEY_CONTENT_BASE');
+      expect(java).not.toContain('MCP_TOOL_RESULT_KEY_CONTENT_BASE');
       expect(javascript).toContain("export const MCP_REQUEST_ARGUMENT_KEY_BASE = 'mcp.request.argument';");
+      expect(java).toContain('public static final String MCP_REQUEST_ARGUMENT_KEY_BASE = "mcp.request.argument";');
     } finally {
       fs.rmSync(temporaryDirectory, { recursive: true });
     }
@@ -216,6 +220,11 @@ describe('generateAttributes', () => {
       const compactMetadataStart = search.indexOf('export const ATTRIBUTE_SEARCH_METADATA');
       const compactMetadataEnd = search.indexOf('\n};', compactMetadataStart);
       const compactMetadata = search.slice(compactMetadataStart, compactMetadataEnd);
+
+      // Both keys map to the same constant name, so the deprecated one gets an underscore prefix.
+      const java = fs.readFileSync(javaOutputFilePath, 'utf8');
+      expect(java).toContain('  public static final String AWS_REQUEST_ID = "aws.request_id";');
+      expect(java).toContain('  @Deprecated\n  public static final String _AWS_REQUEST_ID = "aws.request.id";');
 
       expect(javascript).not.toContain('AttributeSearchType');
       expect(javascript).not.toContain('ATTRIBUTE_SEARCH_METADATA');
