@@ -2186,7 +2186,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__nel__sampling_fraction.json
     BROWSER_REPORT_NEL_SAMPLING_FRACTION = "browser.report.nel.sampling_fraction"
-    """The fraction of requests that the reporting policy sampled when the browser generated the report.
+    """The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.
 
     Type: float
     Apply Scrubbing: manual
@@ -16128,7 +16128,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.nel.sampling_fraction": AttributeMetadata(
-        brief="The fraction of requests that the reporting policy sampled when the browser generated the report.",
+        brief="The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.",
         type=AttributeType.DOUBLE,
         keys=(
             "browser.report.nel.sampling_fraction",

@@ -8250,7 +8250,8 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.nel.sampling_fraction': {
     canonicalName: 'browser.report.nel.sampling_fraction',
     type: 'double',
-    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
+    brief:
+      'The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.',
     deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'browser.report.report_only': {

@@ -4091,7 +4091,7 @@ export type BROWSER_REPORT_NEL_PHASE_TYPE = string;
 // Path: model/attributes/browser/browser__report__nel__sampling_fraction.json
 
 /**
- * The fraction of requests that the reporting policy sampled when the browser generated the report. `browser.report.nel.sampling_fraction`
+ * The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests. `browser.report.nel.sampling_fraction`
  *
  * Attribute Value Type: `number` {@link BROWSER_REPORT_NEL_SAMPLING_FRACTION_TYPE}
  *
@@ -28443,7 +28443,8 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.nel.phase attribute' }],
   },
   'browser.report.nel.sampling_fraction': {
-    brief: 'The fraction of requests that the reporting policy sampled when the browser generated the report.',
+    brief:
+      'The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.',
     type: 'double',
     keys: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
     applyScrubbing: {
