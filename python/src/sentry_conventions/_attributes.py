@@ -2113,7 +2113,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__original_policy.json
     BROWSER_REPORT_ORIGINAL_POLICY = "browser.report.original_policy"
-    """The full policy that was violated, as the page delivered it.
+    """The full policy that was violated.
 
     Type: str
     Apply Scrubbing: manual
@@ -16019,7 +16019,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.original_policy": AttributeMetadata(
-        brief="The full policy that was violated, as the page delivered it.",
+        brief="The full policy that was violated.",
         type=AttributeType.STRING,
         keys=("browser.report.original_policy",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),

@@ -3959,7 +3959,7 @@ export type BROWSER_REPORT_OPENER_URL_TYPE = string;
 // Path: model/attributes/browser/browser__report__original_policy.json
 
 /**
- * The full policy that was violated, as the page delivered it. `browser.report.original_policy`
+ * The full policy that was violated. `browser.report.original_policy`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_ORIGINAL_POLICY_TYPE}
  *
@@ -28361,7 +28361,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.opener_url attribute' }],
   },
   'browser.report.original_policy': {
-    brief: 'The full policy that was violated, as the page delivered it.',
+    brief: 'The full policy that was violated.',
     type: 'string',
     keys: ['browser.report.original_policy'],
     applyScrubbing: {

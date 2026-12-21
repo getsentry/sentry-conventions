@@ -8214,7 +8214,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.original_policy': {
     canonicalName: 'browser.report.original_policy',
     type: 'string',
-    brief: 'The full policy that was violated, as the page delivered it.',
+    brief: 'The full policy that was violated.',
     deprecationChain: ['browser.report.original_policy'],
   },
   'browser.report.other_document_url': {
