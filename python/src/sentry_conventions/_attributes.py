@@ -2147,7 +2147,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__csp__sample.json
     BROWSER_REPORT_CSP_SAMPLE = "browser.report.csp.sample"
-    """The first characters of the inline script, event handler or style that caused the violation.
+    """The first characters of the code that caused the violation.
 
     Type: str
     Apply Scrubbing: auto
@@ -16068,7 +16068,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.csp.sample": AttributeMetadata(
-        brief="The first characters of the inline script, event handler or style that caused the violation.",
+        brief="The first characters of the code that caused the violation.",
         type=AttributeType.STRING,
         keys=("browser.report.csp.sample",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),

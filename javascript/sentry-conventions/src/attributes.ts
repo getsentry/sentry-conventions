@@ -4020,7 +4020,7 @@ export type BROWSER_REPORT_CSP_ORIGINAL_POLICY_TYPE = string;
 // Path: model/attributes/browser/browser__report__csp__sample.json
 
 /**
- * The first characters of the inline script, event handler or style that caused the violation. `browser.report.csp.sample`
+ * The first characters of the code that caused the violation. `browser.report.csp.sample`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_CSP_SAMPLE_TYPE}
  *
@@ -28401,7 +28401,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.csp.original_policy attribute' }],
   },
   'browser.report.csp.sample': {
-    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
+    brief: 'The first characters of the code that caused the violation.',
     type: 'string',
     keys: ['browser.report.csp.sample'],
     applyScrubbing: {

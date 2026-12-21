@@ -8232,7 +8232,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.csp.sample': {
     canonicalName: 'browser.report.csp.sample',
     type: 'string',
-    brief: 'The first characters of the inline script, event handler or style that caused the violation.',
+    brief: 'The first characters of the code that caused the violation.',
     deprecationChain: ['browser.report.csp.sample'],
   },
   'browser.report.destination': {

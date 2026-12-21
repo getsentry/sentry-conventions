@@ -1,6 +1,6 @@
 {
   "key": "browser.report.csp.sample",
-  "brief": "The first characters of the inline script, event handler or style that caused the violation.",
+  "brief": "The first characters of the code that caused the violation.",
   "type": "string",
   "apply_scrubbing": {
     "key": "auto"
