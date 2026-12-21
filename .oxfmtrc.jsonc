@@ -18,6 +18,7 @@
     "**/dist/**",
     "**/rust/**",
     "**/python/**",
+    "**/java/**",
     "**/.claude/**",
     "**/.astro/**",
     "javascript/sentry-conventions/package.json",
