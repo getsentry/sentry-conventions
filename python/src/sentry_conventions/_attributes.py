@@ -2154,6 +2154,7 @@ class ATTRIBUTE:
     Defined in OTEL: No
     Visibility: public
     Example: "alert(1)"
+    Example: "this.select()"
     """
 
     # Path: model/attributes/browser/browser__report__destination.json
@@ -16075,7 +16076,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="alert(1)",
-        examples=["alert(1)"],
+        examples=["alert(1)", "this.select()"],
         changelog=[
             ChangelogEntry(
                 version="next",

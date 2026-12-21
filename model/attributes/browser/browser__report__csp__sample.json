@@ -6,7 +6,7 @@
     "key": "auto"
   },
   "is_in_otel": false,
-  "examples": ["alert(1)"],
+  "examples": ["alert(1)", "this.select()"],
   "visibility": "public",
   "changelog": [
     {

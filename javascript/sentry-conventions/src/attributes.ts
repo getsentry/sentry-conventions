@@ -4030,6 +4030,7 @@ export type BROWSER_REPORT_CSP_ORIGINAL_POLICY_TYPE = string;
  * Visibility: public
  *
  * @example "alert(1)"
+ * @example "this.select()"
  */
 export const BROWSER_REPORT_CSP_SAMPLE = 'browser.report.csp.sample';
 
@@ -28410,7 +28411,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: false,
     visibility: 'public',
     example: 'alert(1)',
-    examples: ['alert(1)'],
+    examples: ['alert(1)', 'this.select()'],
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.csp.sample attribute' }],
   },
   'browser.report.destination': {
