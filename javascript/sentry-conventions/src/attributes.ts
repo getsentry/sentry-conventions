@@ -8353,6 +8353,28 @@ export const GEN_AI_CONVERSATION_ID = 'gen_ai.conversation.id';
  */
 export type GEN_AI_CONVERSATION_ID_TYPE = string;
 
+// Path: model/attributes/gen_ai/gen_ai__conversation__title.json
+
+/**
+ * The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies. `gen_ai.conversation.title`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_CONVERSATION_TITLE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "Refund for a duplicate charge"
+ * @example "Weekly dependency update"
+ */
+export const GEN_AI_CONVERSATION_TITLE = 'gen_ai.conversation.title';
+
+/**
+ * Type for {@link GEN_AI_CONVERSATION_TITLE} gen_ai.conversation.title
+ */
+export type GEN_AI_CONVERSATION_TITLE_TYPE = string;
+
 // Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
 
 /**
@@ -23347,6 +23369,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.context.utilization': 'double',
   'gen_ai.context.window_size': 'integer',
   'gen_ai.conversation.id': 'string',
+  'gen_ai.conversation.title': 'string',
   'gen_ai.cost.cache_creation.input_tokens': 'double',
   'gen_ai.cost.cache_read.input_tokens': 'double',
   'gen_ai.cost.input_tokens': 'double',
@@ -24360,6 +24383,7 @@ export type AttributeName =
   | typeof GEN_AI_CONTEXT_UTILIZATION
   | typeof GEN_AI_CONTEXT_WINDOW_SIZE
   | typeof GEN_AI_CONVERSATION_ID
+  | typeof GEN_AI_CONVERSATION_TITLE
   | typeof GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS
   | typeof GEN_AI_COST_CACHE_READ_INPUT_TOKENS
   | typeof GEN_AI_COST_INPUT_TOKENS
@@ -31014,6 +31038,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'conv_5j66UpCpwteGg4YSxUnt7lPY',
     changelog: [{ version: '0.4.0', prs: [250] }],
+  },
+  'gen_ai.conversation.title': {
+    brief:
+      'The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.',
+    type: 'string',
+    keys: ['gen_ai.conversation.title'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'Refund for a duplicate charge',
+    examples: ['Refund for a duplicate charge', 'Weekly dependency update'],
+    changelog: [{ version: 'next', prs: [864], description: 'Added gen_ai.conversation.title attribute' }],
   },
   'gen_ai.cost.cache_creation.input_tokens': {
     brief: 'The cost of input tokens written to cache in USD.',
@@ -42745,6 +42783,7 @@ export type Attributes = {
   [GEN_AI_CONTEXT_UTILIZATION]?: GEN_AI_CONTEXT_UTILIZATION_TYPE;
   [GEN_AI_CONTEXT_WINDOW_SIZE]?: GEN_AI_CONTEXT_WINDOW_SIZE_TYPE;
   [GEN_AI_CONVERSATION_ID]?: GEN_AI_CONVERSATION_ID_TYPE;
+  [GEN_AI_CONVERSATION_TITLE]?: GEN_AI_CONVERSATION_TITLE_TYPE;
   [GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS]?: GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS_TYPE;
   [GEN_AI_COST_CACHE_READ_INPUT_TOKENS]?: GEN_AI_COST_CACHE_READ_INPUT_TOKENS_TYPE;
   [GEN_AI_COST_INPUT_TOKENS]?: GEN_AI_COST_INPUT_TOKENS_TYPE;

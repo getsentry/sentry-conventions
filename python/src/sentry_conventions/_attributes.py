@@ -4439,6 +4439,18 @@ class ATTRIBUTE:
     Example: "conv_5j66UpCpwteGg4YSxUnt7lPY"
     """
 
+    # Path: model/attributes/gen_ai/gen_ai__conversation__title.json
+    GEN_AI_CONVERSATION_TITLE = "gen_ai.conversation.title"
+    """The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "Refund for a duplicate charge"
+    Example: "Weekly dependency update"
+    """
+
     # Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
     GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS = "gen_ai.cost.cache_creation.input_tokens"
     """The cost of input tokens written to cache in USD.
@@ -19498,6 +19510,23 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         example="conv_5j66UpCpwteGg4YSxUnt7lPY",
         changelog=[
             ChangelogEntry(version="0.4.0", prs=[250]),
+        ],
+    ),
+    "gen_ai.conversation.title": AttributeMetadata(
+        brief="The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.",
+        type=AttributeType.STRING,
+        keys=("gen_ai.conversation.title",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="Refund for a duplicate charge",
+        examples=["Refund for a duplicate charge", "Weekly dependency update"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[864],
+                description="Added gen_ai.conversation.title attribute",
+            ),
         ],
     ),
     "gen_ai.cost.cache_creation.input_tokens": AttributeMetadata(

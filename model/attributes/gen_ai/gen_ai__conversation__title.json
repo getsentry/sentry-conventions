@@ -1,0 +1,18 @@
+{
+  "key": "gen_ai.conversation.title",
+  "brief": "The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["Refund for a duplicate charge", "Weekly dependency update"],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [864],
+      "description": "Added gen_ai.conversation.title attribute"
+    }
+  ]
+}
