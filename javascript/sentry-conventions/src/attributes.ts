@@ -3831,7 +3831,7 @@ export type BROWSER_REPORT_DESTINATION_TYPE = string;
 // Path: model/attributes/browser/browser__report__effective_directive.json
 
 /**
- * The policy directive whose enforcement caused the violation. `browser.report.effective_directive`
+ * The directive that the violation falls under. `browser.report.effective_directive`
  *
  * Attribute Value Type: `string` {@link BROWSER_REPORT_EFFECTIVE_DIRECTIVE_TYPE}
  *
@@ -28283,7 +28283,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [{ version: 'next', prs: [863], description: 'Added browser.report.destination attribute' }],
   },
   'browser.report.effective_directive': {
-    brief: 'The policy directive whose enforcement caused the violation.',
+    brief: 'The directive that the violation falls under.',
     type: 'string',
     keys: ['browser.report.effective_directive'],
     applyScrubbing: {

@@ -1,6 +1,6 @@
 {
   "key": "browser.report.effective_directive",
-  "brief": "The policy directive whose enforcement caused the violation.",
+  "brief": "The directive that the violation falls under.",
   "type": "string",
   "apply_scrubbing": {
     "key": "manual"

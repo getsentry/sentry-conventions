@@ -8178,7 +8178,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'browser.report.effective_directive': {
     canonicalName: 'browser.report.effective_directive',
     type: 'string',
-    brief: 'The policy directive whose enforcement caused the violation.',
+    brief: 'The directive that the violation falls under.',
     deprecationChain: ['browser.report.effective_directive'],
   },
   'browser.report.effective_policy': {

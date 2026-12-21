@@ -2045,7 +2045,7 @@ class ATTRIBUTE:
 
     # Path: model/attributes/browser/browser__report__effective_directive.json
     BROWSER_REPORT_EFFECTIVE_DIRECTIVE = "browser.report.effective_directive"
-    """The policy directive whose enforcement caused the violation.
+    """The directive that the violation falls under.
 
     Type: str
     Apply Scrubbing: manual
@@ -15917,7 +15917,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         ],
     ),
     "browser.report.effective_directive": AttributeMetadata(
-        brief="The policy directive whose enforcement caused the violation.",
+        brief="The directive that the violation falls under.",
         type=AttributeType.STRING,
         keys=("browser.report.effective_directive",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
