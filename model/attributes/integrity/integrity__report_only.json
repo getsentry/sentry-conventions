@@ -7,8 +7,18 @@
   },
   "is_in_otel": false,
   "example": true,
+  "alias": ["browser.report.report_only"],
+  "deprecation": {
+    "replacement": "browser.report.report_only",
+    "_status": "normalize"
+  },
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Deprecated in favor of browser.report.report_only"
+    },
     {
       "version": "0.27.0",
       "prs": [691]

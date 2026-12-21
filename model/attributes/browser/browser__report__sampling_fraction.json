@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.sampling_fraction",
+  "brief": "The fraction of requests that the reporting policy sampled when the browser generated the report.",
+  "type": "double",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": [0.01],
+  "alias": ["nel.sampling_fraction", "nel.sampling_function"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.sampling_fraction attribute"
+    }
+  ]
+}

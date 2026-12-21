@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.destination",
+  "brief": "The request destination of the resource that the report is about.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": ["script", "image"],
+  "alias": ["integrity.destination"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.destination attribute"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.openee_url",
+  "brief": "The URL of the window that the document opened.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "examples": ["https://example.com/page"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.openee_url attribute"
+    }
+  ]
+}

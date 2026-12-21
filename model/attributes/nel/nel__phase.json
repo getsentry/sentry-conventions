@@ -7,8 +7,18 @@
   },
   "is_in_otel": false,
   "example": "application",
+  "alias": ["browser.report.phase"],
+  "deprecation": {
+    "replacement": "browser.report.phase",
+    "_status": "normalize"
+  },
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Deprecated in favor of browser.report.phase"
+    },
     {
       "version": "0.1.0",
       "prs": [68, 127]

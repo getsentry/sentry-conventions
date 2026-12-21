@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.sample",
+  "brief": "The first characters of the inline script, event handler or style that caused the violation.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "examples": ["alert(1)"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.sample attribute"
+    }
+  ]
+}

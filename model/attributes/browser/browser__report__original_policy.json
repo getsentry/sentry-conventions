@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.original_policy",
+  "brief": "The full policy that was violated, as the page delivered it.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": ["img-src 'self'; report-to csp"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.original_policy attribute"
+    }
+  ]
+}
