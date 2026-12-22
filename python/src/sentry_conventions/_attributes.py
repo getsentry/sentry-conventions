@@ -2,7 +2,6 @@
 
 # This is an auto-generated file. Do not edit!
 
-import warnings
 from typing import Dict
 
 from ._metadata_types import (
@@ -18,330 +17,7 @@ from ._metadata_types import (
 )
 
 
-class _AttributeNamesMeta(type):
-    _deprecated_names = {
-        "ADDRESS",
-        "AI_CITATIONS",
-        "AI_COMPLETION_TOKENS_USED",
-        "AI_DOCUMENTS",
-        "AI_FINISH_REASON",
-        "AI_FREQUENCY_PENALTY",
-        "AI_FUNCTION_CALL",
-        "AI_GENERATION_ID",
-        "AI_INPUT_MESSAGES",
-        "AI_IS_SEARCH_REQUIRED",
-        "AI_METADATA",
-        "AI_MODEL_ID",
-        "AI_MODEL_PROVIDER",
-        "_AI_MODEL_ID",
-        "AI_PIPELINE_NAME",
-        "AI_PREAMBLE",
-        "AI_PRESENCE_PENALTY",
-        "AI_PROMPT",
-        "AI_PROMPT_MESSAGES",
-        "AI_PROMPT_TOOLS",
-        "AI_PROMPT_TOKENS_USED",
-        "AI_RAW_PROMPTING",
-        "AI_RESPONSE_ID",
-        "AI_RESPONSE_MODEL",
-        "AI_RESPONSE_OBJECT",
-        "AI_RESPONSE_TEXT",
-        "AI_RESPONSE_TIMESTAMP",
-        "AI_RESPONSE_TOOLCALLS",
-        "AI_RESPONSE_FORMAT",
-        "AI_RESPONSES",
-        "AI_SCHEMA",
-        "AI_SEARCH_QUERIES",
-        "AI_SEARCH_RESULTS",
-        "AI_SEED",
-        "AI_STREAMING",
-        "AI_TAGS",
-        "AI_TEMPERATURE",
-        "AI_TEXTS",
-        "AI_TOOLCALL_ARGS",
-        "AI_TOOLCALL_RESULT",
-        "AI_TOOL_CALLS",
-        "AI_TOOLS",
-        "AI_TOP_K",
-        "AI_TOP_P",
-        "AI_TOTAL_COST",
-        "AI_TOTAL_TOKENS_USED",
-        "AI_USAGE_TOKENS",
-        "AI_VALUES",
-        "AI_WARNINGS",
-        "ANTHROPIC_TOOL_RESULT_CONTENT",
-        "APP_APP_BUILD",
-        "APP_APP_IDENTIFIER",
-        "APP_APP_NAME",
-        "APP_APP_START_TIME",
-        "APP_APP_VERSION",
-        "APP_START_COLD",
-        "APP_START_TYPE",
-        "APP_START_WARM",
-        "_AWS_KINESIS_STREAM_NAME",
-        "AWS_LAMBDA_AWS_REQUEST_ID",
-        "AWS_LAMBDA_FUNCTION_NAME",
-        "AWS_LAMBDA_FUNCTION_VERSION",
-        "AWS_LAMBDA_INVOKED_FUNCTION_ARN",
-        "AWS_OPERATION_NAME",
-        "AWS_REQUEST_EXTENDED_ID",
-        "_AWS_REQUEST_ID",
-        "AWS_REQUEST_URL",
-        "AWS_REGION",
-        "BROWSER_WEB_VITAL_CLS_REPORT_EVENT",
-        "BROWSER_WEB_VITAL_LCP_REPORT_EVENT",
-        "CLOUDFLARE_D1_QUERY_TYPE",
-        "CLS_SOURCE_KEY",
-        "CLS",
-        "CODE_FILEPATH",
-        "CODE_LINENO",
-        "CODE",
-        "CONNECTION_RTT",
-        "CONNECTIONTYPE",
-        "DB_CONNECTION_STRING",
-        "DB_MONGODB_COLLECTION",
-        "DB_NAME",
-        "DB_OPERATION",
-        "DB_PARAMS",
-        "DB_SQL_BINDINGS",
-        "DB_STATEMENT",
-        "DB_SYSTEM",
-        "DEVICE_CONNECTION_TYPE",
-        "DEVICEMEMORY",
-        "DIST",
-        "DJANGO_FUNCTION_NAME",
-        "DJANGO_MIDDLEWARE_NAME",
-        "EFFECTIVECONNECTIONTYPE",
-        "ENVIRONMENT",
-        "FAAS_EXECUTION",
-        "FAAS_ID",
-        "FCP",
-        "FP",
-        "FRAMES_DELAY",
-        "FRAMES_FROZEN",
-        "FRAMES_SLOW",
-        "FRAMES_TOTAL",
-        "FRAMES_FROZEN_RATE",
-        "FRAMES_SLOW_RATE",
-        "FS_ERROR",
-        "GCP_REGION",
-        "GEN_AI_PROMPT",
-        "GEN_AI_REQUEST_AVAILABLE_TOOLS",
-        "GEN_AI_REQUEST_MESSAGES",
-        "GEN_AI_REQUEST_SCHEMA",
-        "GEN_AI_RESPONSE_FINISH_REASON",
-        "GEN_AI_RESPONSE_OBJECT",
-        "GEN_AI_RESPONSE_TEXT",
-        "GEN_AI_RESPONSE_TIME_TO_FIRST_TOKEN",
-        "GEN_AI_RESPONSE_TOOL_CALLS",
-        "GEN_AI_SYSTEM",
-        "GEN_AI_SYSTEM_MESSAGE",
-        "GEN_AI_TOOL_INPUT",
-        "GEN_AI_TOOL_MESSAGE",
-        "GEN_AI_TOOL_OUTPUT",
-        "GEN_AI_TOOL_TYPE",
-        "_GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS",
-        "_GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS",
-        "GEN_AI_USAGE_COMPLETION_TOKENS",
-        "GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE",
-        "GEN_AI_USAGE_INPUT_TOKENS_CACHED",
-        "GEN_AI_USAGE_OUTPUT_TOKENS_REASONING",
-        "GEN_AI_USAGE_PROMPT_TOKENS",
-        "GRAPHQL_SOURCE",
-        "HARDWARECONCURRENCY",
-        "HTTP_CLIENT_IP",
-        "HTTP_DECODED_RESPONSE_CONTENT_LENGTH",
-        "HTTP_FLAVOR",
-        "HTTP_HOST",
-        "HTTP_METHOD",
-        "HTTP_REQUEST_CONTENT_LENGTH",
-        "HTTP_REQUEST_CONTENT_LENGTH_UNCOMPRESSED",
-        "_HTTP_REQUEST_METHOD",
-        "HTTP_RESPONSE_CONTENT_LENGTH",
-        "HTTP_RESPONSE_CONTENT_LENGTH_UNCOMPRESSED",
-        "_HTTP_RESPONSE_DELIVERY_TYPE",
-        "HTTP_RESPONSE_TRANSFER_SIZE",
-        "HTTP_SCHEME",
-        "HTTP_SERVER_NAME",
-        "HTTP_STATUS_CODE",
-        "HTTP_STATUS_TEXT",
-        "HTTP_TARGET",
-        "HTTP_URL",
-        "HTTP_USER_AGENT",
-        "INP",
-        "KOA_NAME",
-        "LANGCHAIN_CHAIN_NAME",
-        "LCP_ELEMENT",
-        "LCP_ID",
-        "LCP_LOADTIME",
-        "LCP_RENDERTIME",
-        "LCP_SIZE",
-        "LCP_URL",
-        "LCP",
-        "LITESTAR_MIDDLEWARE_NAME",
-        "MCP_PROMPT_NAME",
-        "MCP_REQUEST_ID",
-        "MCP_TOOL_NAME",
-        "MCP_TOOL_RESULT_KEY_CONTENT",
-        "MCP_TOOL_RESULT_KEY_CONTENT_TYPE",
-        "MCP_TOOL_RESULT_KEY_DATA_SIZE",
-        "MCP_TOOL_RESULT_KEY_MIME_TYPE",
-        "MCP_TOOL_RESULT_KEY_NAME",
-        "MCP_TOOL_RESULT_KEY_RESOURCE_MIME_TYPE",
-        "MCP_TOOL_RESULT_KEY_RESOURCE_URI",
-        "MCP_TOOL_RESULT_KEY_URI",
-        "MCP_TOOL_RESULT_CONTENT",
-        "MCP_TOOL_RESULT_CONTENT_COUNT",
-        "MCP_TOOL_RESULT_CONTENT_TYPE",
-        "MCP_TOOL_RESULT_DATA_SIZE",
-        "MCP_TOOL_RESULT_IS_ERROR",
-        "MCP_TOOL_RESULT_MIME_TYPE",
-        "MCP_TOOL_RESULT_NAME",
-        "MCP_TOOL_RESULT_RESOURCE_MIME_TYPE",
-        "MCP_TOOL_RESULT_RESOURCE_URI",
-        "MCP_TOOL_RESULT_URI",
-        "MESSAGING_CONVERSATION_ID",
-        "MESSAGING_DESTINATION",
-        "MESSAGING_DESTINATION_KIND",
-        "_MESSAGING_MESSAGE_ID",
-        "MESSAGING_OPERATION",
-        "MESSAGING_PROTOCOL",
-        "MESSAGING_PROTOCOL_VERSION",
-        "MESSAGING_RABBITMQ_ROUTING_KEY",
-        "MESSAGING_URL",
-        "METHOD",
-        "NAVIGATION_ORIGIN",
-        "NAVIGATION_ROUTE_ID",
-        "NAVIGATION_TYPE",
-        "NEL_SAMPLING_FUNCTION",
-        "NET_HOST_IP",
-        "NET_HOST_NAME",
-        "NET_HOST_PORT",
-        "NET_PEER_IP",
-        "NET_PEER_NAME",
-        "NET_PEER_PORT",
-        "NET_PROTOCOL_NAME",
-        "NET_PROTOCOL_VERSION",
-        "NET_SOCK_FAMILY",
-        "NET_SOCK_HOST_ADDR",
-        "NET_SOCK_HOST_PORT",
-        "NET_SOCK_PEER_ADDR",
-        "NET_SOCK_PEER_NAME",
-        "NET_SOCK_PEER_PORT",
-        "NET_TRANSPORT",
-        "OS_BUILD",
-        "OTEL_KIND",
-        "PERFORMANCE_ACTIVATIONSTART",
-        "PERFORMANCE_TIMEORIGIN",
-        "PORT",
-        "PROFILE_ID",
-        "QUERY_KEY",
-        "QUERY",
-        "REDIS_COMMAND",
-        "REDIS_KEY",
-        "RELEASE",
-        "REPLAYID",
-        "REPLAY_ID",
-        "RESOURCE_DEPLOYMENT_ENVIRONMENT",
-        "RESOURCE_DEPLOYMENT_ENVIRONMENT_NAME",
-        "ROUTE",
-        "RPC_GRPC_STATUS_CODE",
-        "RPC_SYSTEM",
-        "RUNTIME_BUILD",
-        "RUNTIME_NAME",
-        "RUNTIME_RAW_DESCRIPTION",
-        "RUNTIME_VERSION",
-        "SENTRY_BROWSER_NAME",
-        "SENTRY_BROWSER_VERSION",
-        "SENTRY_DEVICE_BATTERY_LEVEL",
-        "SENTRY_DEVICE_BRAND",
-        "SENTRY_DEVICE_CHARGING",
-        "SENTRY_DEVICE_CLASS",
-        "SENTRY_DEVICE_FAMILY",
-        "SENTRY_DEVICE_LOCALE",
-        "SENTRY_DEVICE_MODEL",
-        "SENTRY_DEVICE_MODEL_ID",
-        "SENTRY_DEVICE_NAME",
-        "SENTRY_DEVICE_ONLINE",
-        "SENTRY_DEVICE_ORIENTATION",
-        "SENTRY_DEVICE_SCREEN_DENSITY",
-        "SENTRY_DEVICE_SCREEN_DPI",
-        "SENTRY_DEVICE_SCREEN_HEIGHT_PIXELS",
-        "SENTRY_DEVICE_SCREEN_WIDTH_PIXELS",
-        "SENTRY_DEVICE_SIMULATOR",
-        "SENTRY_FRAMES_FROZEN",
-        "SENTRY_FRAMES_SLOW",
-        "SENTRY_FRAMES_TOTAL",
-        "SENTRY_MESSAGING_DESTINATION_NAME",
-        "SENTRY_MESSAGING_MESSAGE_ID",
-        "SENTRY_OS_NAME",
-        "SENTRY_OS_ROOTED",
-        "SENTRY_REPORT_EVENT",
-        "SENTRY_REQUEST_METHOD",
-        "SENTRY_REQUEST_URL",
-        "SENTRY_RUNTIME_NAME",
-        "_SENTRY_SEGMENT_ID",
-        "SENTRY_SOURCE",
-        "SENTRY_SPAN_SOURCE",
-        "SENTRY_SVELTEKIT_NAVIGATION_FROM",
-        "SENTRY_SVELTEKIT_NAVIGATION_TO",
-        "SENTRY_SVELTEKIT_NAVIGATION_TYPE",
-        "SENTRY_THREAD_ID",
-        "SENTRY_THREAD_NAME",
-        "SENTRY_TRACE_PARENT_SPAN_ID",
-        "SENTRY_TRANSACTION",
-        "SENTRY_USER_EMAIL",
-        "SENTRY_USER_GEO_CITY",
-        "SENTRY_USER_GEO_COUNTRY_CODE",
-        "SENTRY_USER_GEO_REGION",
-        "SENTRY_USER_GEO_SUBDIVISION",
-        "SENTRY_USER_GEO_SUBREGION",
-        "SENTRY_USER_ID",
-        "SENTRY_USER_IP",
-        "SENTRY_USER_USERNAME",
-        "SERVER_EXT_TYPE",
-        "SERVER_NAME",
-        "STALL_PERCENTAGE",
-        "STALL_TOTAL_TIME",
-        "STARLETTE_MIDDLEWARE_NAME",
-        "STARLITE_MIDDLEWARE_NAME",
-        "SUBPROCESS_PID",
-        "TIME_TO_FULL_DISPLAY",
-        "TIME_TO_INITIAL_DISPLAY",
-        "TRANSACTION",
-        "TTFB_REQUESTTIME",
-        "TTFB",
-        "TURBO_MODULE_ARCH",
-        "TURBO_MODULE_METHOD",
-        "TURBO_MODULE_NAME",
-        "TURBO_MODULE_TOP_MODULE",
-        "TURBO_MODULE_TOP_MODULE_DURATION_MS",
-        "TURBO_MODULE_TOTAL_CALL_COUNT",
-        "TURBO_MODULE_TOTAL_DURATION_MS",
-        "TURBO_MODULE_TOTAL_ERROR_COUNT",
-        "TURBO_MODULE_UNIQUE_METHODS",
-        "TURBO_MODULES_TOTAL_CALL_COUNT",
-        "TURBO_MODULES_TOTAL_DURATION_MS",
-        "TURBO_MODULES_TOTAL_ERROR_COUNT",
-        "TURBO_MODULES_UNIQUE_METHODS",
-        "URL_PATH_PARAMS_KEY",
-        "URL_SAME_ORIGIN",
-        "URL",
-    }
-
-    def __getattribute__(cls, name: str):
-        if name == "_deprecated_names":
-            return super().__getattribute__(name)
-        if name in cls._deprecated_names:
-            warnings.warn(
-                f"{cls.__name__}.{name} is deprecated.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-        return super().__getattribute__(name)
-
-
-class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
+class ATTRIBUTE:
     """Contains all attribute names as class attributes with their documentation."""
 
     # Path: model/attributes/address.json
@@ -1097,6 +773,21 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Visibility: public
     Aliases: app.app_name
     Example: "My App"
+    """
+
+    # Path: model/attributes/app/app__start_phase.json
+    APP_START_PHASE = "app.start_phase"
+    """Whether the app was still starting or had finished starting when the data was recorded.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Well-defined Values:
+    - `starting` - The data was recorded before the app start ended.
+    - `steady_state` - The data was recorded after the app start ended.
+    Example: "starting"
+    Example: "steady_state"
     """
 
     # Path: model/attributes/app/app__start_time.json
@@ -8091,6 +7782,19 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Example: 2
     """
 
+    # Path: model/attributes/messaging/messaging__message__system.json
+    MESSAGING_MESSAGE_SYSTEM = "messaging.message.system"
+    """The messaging system as identified by the client instrumentation.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: messaging.system
+    DEPRECATED: Use messaging.system instead - The correct name of this attribute is messaging.system
+    Example: "huey"
+    """
+
     # Path: model/attributes/messaging/messaging__message_id.json
     _MESSAGING_MESSAGE_ID = "messaging.message_id"
     """A value used by the messaging system as an identifier for the message, represented as a string.
@@ -8201,6 +7905,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
+    Aliases: messaging.message.system
     Example: "activemq"
     """
 
@@ -8397,7 +8102,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.sock.peer.addr
+    Aliases: network.peer.address, net.sock.peer.addr, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8499,7 +8204,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: network.peer.address, net.peer.ip
+    Aliases: network.peer.address, net.peer.ip, server.socket.address
     DEPRECATED: Use network.peer.address instead
     Example: "192.168.0.1"
     """
@@ -8611,7 +8316,7 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: net.peer.ip, net.sock.peer.addr
+    Aliases: net.peer.ip, net.sock.peer.addr, server.socket.address
     Example: "10.1.2.80"
     """
 
@@ -11086,6 +10791,19 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     Example: 1337
     """
 
+    # Path: model/attributes/server/server__socket__address.json
+    SERVER_SOCKET_ADDRESS = "server.socket.address"
+    """Server address of the socket connection - IP address or Unix domain socket name.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: network.peer.address, net.peer.ip, net.sock.peer.addr
+    DEPRECATED: Use network.peer.address instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+    Example: "/var/run/mysqld/mysqld.sock"
+    """
+
     # Path: model/attributes/server_name.json
     SERVER_NAME = "server_name"
     """The name of the device. On servers and desktops, this is typically the hostname.
@@ -12494,6 +12212,8 @@ class ATTRIBUTE_NAMES(metaclass=_AttributeNamesMeta):
     """
 
 
+ATTRIBUTE_NAMES = ATTRIBUTE
+
 ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "address": AttributeMetadata(
         brief="The destination hostname or IP address for a TCP connection.",
@@ -13825,6 +13545,24 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
                 version="0.5.0", prs=[296], description="Added app.name attribute"
             ),
         ],
+    ),
+    "app.start_phase": AttributeMetadata(
+        brief="Whether the app was still starting or had finished starting when the data was recorded.",
+        type=AttributeType.STRING,
+        keys=("app.start_phase",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="starting",
+        examples=["starting", "steady_state"],
+        changelog=[
+            ChangelogEntry(
+                version="0.39.0",
+                prs=[842],
+                description="Added app.start_phase attribute",
+            ),
+        ],
+        additional_context=["Not set when the SDK does not know the app start end."],
     ),
     "app.start_time": AttributeMetadata(
         brief="Formatted UTC timestamp when the user started the application.",
@@ -19985,6 +19723,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.texts", "ai.prompt.messages", "gen_ai.prompt", "ai.prompt"],
         changelog=[
             ChangelogEntry(
+                version="0.39.0",
+                prs=[855],
+                description="Accept score level `descriptions` on `gen_ai.decide` score questions.",
+            ),
+            ChangelogEntry(
                 version="0.37.0",
                 prs=[832, 833],
                 description="Remove informal format descriptions to prevent duplication with the structured schema.",
@@ -25645,6 +25388,32 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.0.0"),
         ],
     ),
+    "messaging.message.system": AttributeMetadata(
+        brief="The messaging system as identified by the client instrumentation.",
+        type=AttributeType.STRING,
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="huey",
+        examples=["huey"],
+        deprecation=DeprecationInfo(
+            replacement="messaging.system",
+            reason="The correct name of this attribute is messaging.system",
+            status=DeprecationStatus.BACKFILL,
+        ),
+        aliases=["messaging.system"],
+        changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[841],
+                description="Added messaging.message.system attribute, deprecated in favor of messaging.system",
+            ),
+        ],
+    ),
     "messaging.message_id": AttributeMetadata(
         brief="A value used by the messaging system as an identifier for the message, represented as a string.",
         type=AttributeType.STRING,
@@ -25854,12 +25623,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "messaging.system": AttributeMetadata(
         brief="The messaging system as identified by the client instrumentation.",
         type=AttributeType.STRING,
-        keys=("messaging.system",),
+        keys=(
+            "messaging.system",
+            "messaging.message.system",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="activemq",
+        aliases=["messaging.message.system"],
         changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[841],
+                description="Added messaging.message.system as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26263,8 +26041,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.sock.peer.addr"],
+        aliases=["network.peer.address", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26457,8 +26240,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         deprecation=DeprecationInfo(
             replacement="network.peer.address", status=DeprecationStatus.BACKFILL
         ),
-        aliases=["network.peer.address", "net.peer.ip"],
+        aliases=["network.peer.address", "net.peer.ip", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[61, 108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -26643,8 +26431,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=True,
         visibility=Visibility.PUBLIC,
         example="10.1.2.80",
-        aliases=["net.peer.ip", "net.sock.peer.addr"],
+        aliases=["net.peer.ip", "net.sock.peer.addr", "server.socket.address"],
         changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[840],
+                description="Added server.socket.address as an alias",
+            ),
             ChangelogEntry(version="0.1.0", prs=[108, 127]),
             ChangelogEntry(version="0.0.0"),
         ],
@@ -29872,7 +29665,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=[9, 13, 17],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[831],
                 description="Added sentry.severity_number attribute",
             ),
@@ -29897,7 +29690,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["info", "warn", "error"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[831],
                 description="Added sentry.severity_text attribute",
             ),
@@ -30504,6 +30297,28 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.0.0"),
+        ],
+    ),
+    "server.socket.address": AttributeMetadata(
+        brief="Server address of the socket connection - IP address or Unix domain socket name.",
+        type=AttributeType.STRING,
+        keys=("server.socket.address",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="/var/run/mysqld/mysqld.sock",
+        examples=["/var/run/mysqld/mysqld.sock"],
+        deprecation=DeprecationInfo(
+            replacement="network.peer.address",
+            reason="Deprecated, use network.peer.address on client spans and network.local.address on server spans.",
+        ),
+        aliases=["network.peer.address", "net.peer.ip", "net.sock.peer.addr"],
+        changelog=[
+            ChangelogEntry(
+                version="0.38.0",
+                prs=[840],
+                description="Added server.socket.address attribute, deprecated in favor of network.peer.address",
+            ),
         ],
     ),
     "server_name": AttributeMetadata(
@@ -31849,6 +31664,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["/users/{id}", "/users/:id", "/about"],
         changelog=[
             ChangelogEntry(
+                version="0.39.0",
+                prs=[856],
+                description="Allowed proxies and middleware that run before routing to set it",
+            ),
+            ChangelogEntry(
                 version="0.19.0",
                 prs=[505, 521],
                 description="Added multiple examples, removed alias to `http.route`, added additional context",
@@ -31859,6 +31679,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         additional_context=[
             "This attribute should primarily be set by client-side routing instrumentation, or `http.client` spans (if applicable).",
             "Use `http.route` for server-side instrumentation that captures the framework route of an incoming request.",
+            "A proxy or middleware that runs before the request is routed can set it to the route it expects the request to match, since the route that handles the request is not known yet.",
         ],
     ),
     "url": AttributeMetadata(
@@ -32637,7 +32458,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["message", "joinRoom", "chat:typing"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[836],
                 description="Added websocket.event.name attribute",
             ),
@@ -32654,7 +32475,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["/", "/chat"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.38.0",
                 prs=[836],
                 description="Added websocket.namespace attribute",
             ),

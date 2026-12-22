@@ -1472,6 +1472,32 @@ export const APP_START_COLD = 'app_start_cold';
  */
 export type APP_START_COLD_TYPE = number;
 
+// Path: model/attributes/app/app__start_phase.json
+
+/**
+ * Whether the app was still starting or had finished starting when the data was recorded. `app.start_phase`
+ *
+ * Attribute Value Type: `string` {@link APP_START_PHASE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Well-defined Values:
+ * - `starting` - The data was recorded before the app start ended.
+ * - `steady_state` - The data was recorded after the app start ended.
+ *
+ * @example "starting"
+ * @example "steady_state"
+ */
+export const APP_START_PHASE = 'app.start_phase';
+
+/**
+ * Type for {@link APP_START_PHASE} app.start_phase
+ */
+export type APP_START_PHASE_TYPE = string;
+
 // Path: model/attributes/app/app__start_time.json
 
 /**
@@ -14595,6 +14621,30 @@ export const MESSAGING_MESSAGE_RETRY_COUNT = 'messaging.message.retry.count';
  */
 export type MESSAGING_MESSAGE_RETRY_COUNT_TYPE = number;
 
+// Path: model/attributes/messaging/messaging__message__system.json
+
+/**
+ * The messaging system as identified by the client instrumentation. `messaging.message.system`
+ *
+ * Attribute Value Type: `string` {@link MESSAGING_MESSAGE_SYSTEM_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_SYSTEM} `messaging.system`
+ *
+ * @deprecated Use {@link MESSAGING_SYSTEM} (messaging.system) instead - The correct name of this attribute is messaging.system
+ * @example "huey"
+ */
+export const MESSAGING_MESSAGE_SYSTEM = 'messaging.message.system';
+
+/**
+ * Type for {@link MESSAGING_MESSAGE_SYSTEM} messaging.message.system
+ */
+export type MESSAGING_MESSAGE_SYSTEM_TYPE = string;
+
 // Path: model/attributes/messaging/messaging__operation.json
 
 /**
@@ -14769,6 +14819,8 @@ export type MESSAGING_RABBITMQ_ROUTING_KEY_TYPE = string;
  *
  * Attribute defined in OTEL: Yes
  * Visibility: public
+ *
+ * Aliases: {@link MESSAGING_MESSAGE_SYSTEM} `messaging.message.system`
  *
  * @example "activemq"
  */
@@ -15181,7 +15233,7 @@ export type NETWORK_LOCAL_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @example "10.1.2.80"
  */
@@ -15389,7 +15441,7 @@ export type NET_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -15577,7 +15629,7 @@ export type NET_SOCK_HOST_PORT_TYPE = number;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link SERVER_SOCKET_ADDRESS} `server.socket.address`
  *
  * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead
  * @example "192.168.0.1"
@@ -20164,6 +20216,30 @@ export const SERVER_PORT = 'server.port';
  */
 export type SERVER_PORT_TYPE = number;
 
+// Path: model/attributes/server/server__socket__address.json
+
+/**
+ * Server address of the socket connection - IP address or Unix domain socket name. `server.socket.address`
+ *
+ * Attribute Value Type: `string` {@link SERVER_SOCKET_ADDRESS_TYPE}
+ *
+ * Apply Scrubbing: auto
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * Aliases: {@link NETWORK_PEER_ADDRESS} `network.peer.address`, {@link NET_PEER_IP} `net.peer.ip`, {@link NET_SOCK_PEER_ADDR} `net.sock.peer.addr`
+ *
+ * @deprecated Use {@link NETWORK_PEER_ADDRESS} (network.peer.address) instead - Deprecated, use network.peer.address on client spans and network.local.address on server spans.
+ * @example "/var/run/mysqld/mysqld.sock"
+ */
+export const SERVER_SOCKET_ADDRESS = 'server.socket.address';
+
+/**
+ * Type for {@link SERVER_SOCKET_ADDRESS} server.socket.address
+ */
+export type SERVER_SOCKET_ADDRESS_TYPE = string;
+
 // Path: model/attributes/service/service__name.json
 
 /**
@@ -22960,6 +23036,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'app.in_foreground': 'boolean',
   'app.name': 'string',
   app_start_cold: 'double',
+  'app.start_phase': 'string',
   'app.start_time': 'string',
   app_start_type: 'string',
   app_start_warm: 'double',
@@ -23549,6 +23626,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'messaging.message_id': 'string',
   'messaging.message.receive.latency': 'integer',
   'messaging.message.retry.count': 'integer',
+  'messaging.message.system': 'string',
   'messaging.operation': 'string',
   'messaging.operation.name': 'string',
   'messaging.operation.type': 'string',
@@ -23789,6 +23867,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'server.ext.type': 'string',
   server_name: 'string',
   'server.port': 'integer',
+  'server.socket.address': 'string',
   'service.name': 'string',
   'service.version': 'string',
   'session.id': 'string',
@@ -23970,6 +24049,7 @@ export type AttributeName =
   | typeof APP_IN_FOREGROUND
   | typeof APP_NAME
   | typeof APP_START_COLD
+  | typeof APP_START_PHASE
   | typeof APP_START_TIME
   | typeof APP_START_TYPE
   | typeof APP_START_WARM
@@ -24559,6 +24639,7 @@ export type AttributeName =
   | typeof _MESSAGING_MESSAGE_ID
   | typeof MESSAGING_MESSAGE_RECEIVE_LATENCY
   | typeof MESSAGING_MESSAGE_RETRY_COUNT
+  | typeof MESSAGING_MESSAGE_SYSTEM
   | typeof MESSAGING_OPERATION
   | typeof MESSAGING_OPERATION_NAME
   | typeof MESSAGING_OPERATION_TYPE
@@ -24799,6 +24880,7 @@ export type AttributeName =
   | typeof SERVER_EXT_TYPE
   | typeof SERVER_NAME
   | typeof SERVER_PORT
+  | typeof SERVER_SOCKET_ADDRESS
   | typeof SERVICE_NAME
   | typeof SERVICE_VERSION
   | typeof SESSION_ID
@@ -26117,6 +26199,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     changelog: [
       { version: '0.5.0', prs: [323], description: 'Added and deprecated in favor of app.vitals.start.cold.value' },
     ],
+  },
+  'app.start_phase': {
+    brief: 'Whether the app was still starting or had finished starting when the data was recorded.',
+    type: 'string',
+    keys: ['app.start_phase'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'starting',
+    examples: ['starting', 'steady_state'],
+    changelog: [{ version: '0.39.0', prs: [842], description: 'Added app.start_phase attribute' }],
+    additionalContext: ['Not set when the SDK does not know the app start end.'],
   },
   'app.start_time': {
     brief: 'Formatted UTC timestamp when the user started the application.',
@@ -31121,6 +31217,11 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     ],
     aliases: ['ai.texts', 'ai.prompt.messages', 'gen_ai.prompt', 'ai.prompt'],
     changelog: [
+      {
+        version: '0.39.0',
+        prs: [855],
+        description: 'Accept score level `descriptions` on `gen_ai.decide` score questions.',
+      },
       {
         version: '0.37.0',
         prs: [832, 833],
@@ -36132,6 +36233,31 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 2,
     changelog: [{ version: '0.4.0', prs: [228] }, { version: '0.0.0' }],
   },
+  'messaging.message.system': {
+    brief: 'The messaging system as identified by the client instrumentation.',
+    type: 'string',
+    keys: ['messaging.system', 'messaging.message.system'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'huey',
+    examples: ['huey'],
+    deprecation: {
+      replacement: 'messaging.system',
+      reason: 'The correct name of this attribute is messaging.system',
+      status: 'backfill',
+    },
+    aliases: ['messaging.system'],
+    changelog: [
+      {
+        version: '0.38.0',
+        prs: [841],
+        description: 'Added messaging.message.system attribute, deprecated in favor of messaging.system',
+      },
+    ],
+  },
   'messaging.operation': {
     brief: 'The name of the messaging operation being performed.',
     type: 'string',
@@ -36258,14 +36384,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
   'messaging.system': {
     brief: 'The messaging system as identified by the client instrumentation.',
     type: 'string',
-    keys: ['messaging.system'],
+    keys: ['messaging.system', 'messaging.message.system'],
     applyScrubbing: {
       key: 'manual',
     },
     isInOtel: true,
     visibility: 'public',
     example: 'activemq',
-    changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+    aliases: ['messaging.message.system'],
+    changelog: [
+      { version: '0.38.0', prs: [841], description: 'Added messaging.message.system as an alias' },
+      { version: '0.1.0', prs: [127] },
+      { version: '0.0.0' },
+    ],
   },
   'messaging.url': {
     brief: 'The connection string of the messaging broker.',
@@ -36592,8 +36723,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: '10.1.2.80',
-    aliases: ['net.peer.ip', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [108, 127] }, { version: '0.0.0' }],
+    aliases: ['net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'network.peer.port': {
     brief: 'Peer port number of the network connection.',
@@ -36755,8 +36890,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.sock.peer.addr'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.sock.peer.addr', 'server.socket.address'],
+    changelog: [
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.peer.name': {
     brief:
@@ -36905,8 +37044,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'network.peer.address',
       status: 'backfill',
     },
-    aliases: ['network.peer.address', 'net.peer.ip'],
-    changelog: [{ version: '0.1.0', prs: [61, 108, 127] }, { version: '0.0.0' }],
+    aliases: ['network.peer.address', 'net.peer.ip', 'server.socket.address'],
+    changelog: [
+      { version: '0.38.0', prs: [840], description: 'Added server.socket.address as an alias' },
+      { version: '0.1.0', prs: [61, 108, 127] },
+      { version: '0.0.0' },
+    ],
   },
   'net.sock.peer.name': {
     brief: 'Peer address of the network connection - Unix domain socket name',
@@ -39734,7 +39877,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 9,
     examples: [9, 13, 17],
-    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_number attribute' }],
+    changelog: [{ version: '0.38.0', prs: [831], description: 'Added sentry.severity_number attribute' }],
     searchAlias: {
       name: 'severity_number',
       deprecatedAliases: ['log.severity_number'],
@@ -39751,7 +39894,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'info',
     examples: ['info', 'warn', 'error'],
-    changelog: [{ version: 'next', prs: [831], description: 'Added sentry.severity_text attribute' }],
+    changelog: [{ version: '0.38.0', prs: [831], description: 'Added sentry.severity_text attribute' }],
     searchAlias: {
       name: 'severity',
       deprecatedAliases: ['severity_text', 'log.severity_text'],
@@ -40323,6 +40466,30 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       { version: '0.19.0', prs: [532], description: 'Added port as an alias' },
       { version: '0.4.0', prs: [228] },
       { version: '0.0.0' },
+    ],
+  },
+  'server.socket.address': {
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    type: 'string',
+    keys: ['server.socket.address'],
+    applyScrubbing: {
+      key: 'auto',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: '/var/run/mysqld/mysqld.sock',
+    examples: ['/var/run/mysqld/mysqld.sock'],
+    deprecation: {
+      replacement: 'network.peer.address',
+      reason: 'Deprecated, use network.peer.address on client spans and network.local.address on server spans.',
+    },
+    aliases: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    changelog: [
+      {
+        version: '0.38.0',
+        prs: [840],
+        description: 'Added server.socket.address attribute, deprecated in favor of network.peer.address',
+      },
     ],
   },
   'service.name': {
@@ -41479,6 +41646,11 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     examples: ['/users/{id}', '/users/:id', '/about'],
     changelog: [
       {
+        version: '0.39.0',
+        prs: [856],
+        description: 'Allowed proxies and middleware that run before routing to set it',
+      },
+      {
         version: '0.19.0',
         prs: [505, 521],
         description: 'Added multiple examples, removed alias to `http.route`, added additional context',
@@ -41489,6 +41661,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     additionalContext: [
       'This attribute should primarily be set by client-side routing instrumentation, or `http.client` spans (if applicable).',
       'Use `http.route` for server-side instrumentation that captures the framework route of an incoming request.',
+      'A proxy or middleware that runs before the request is routed can set it to the route it expects the request to match, since the route that handles the request is not known yet.',
     ],
   },
   'user_agent.original': {
@@ -42183,7 +42356,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'message',
     examples: ['message', 'joinRoom', 'chat:typing'],
-    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.event.name attribute' }],
+    changelog: [{ version: '0.38.0', prs: [836], description: 'Added websocket.event.name attribute' }],
   },
   'websocket.namespace': {
     brief:
@@ -42197,7 +42370,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: '/',
     examples: ['/', '/chat'],
-    changelog: [{ version: 'next', prs: [836], description: 'Added websocket.namespace attribute' }],
+    changelog: [{ version: '0.38.0', prs: [836], description: 'Added websocket.namespace attribute' }],
   },
 };
 
@@ -42265,6 +42438,7 @@ export type Attributes = {
   [APP_IN_FOREGROUND]?: APP_IN_FOREGROUND_TYPE;
   [APP_NAME]?: APP_NAME_TYPE;
   [APP_START_COLD]?: APP_START_COLD_TYPE;
+  [APP_START_PHASE]?: APP_START_PHASE_TYPE;
   [APP_START_TIME]?: APP_START_TIME_TYPE;
   [APP_START_TYPE]?: APP_START_TYPE_TYPE;
   [APP_START_WARM]?: APP_START_WARM_TYPE;
@@ -42854,6 +43028,7 @@ export type Attributes = {
   [_MESSAGING_MESSAGE_ID]?: _MESSAGING_MESSAGE_ID_TYPE;
   [MESSAGING_MESSAGE_RECEIVE_LATENCY]?: MESSAGING_MESSAGE_RECEIVE_LATENCY_TYPE;
   [MESSAGING_MESSAGE_RETRY_COUNT]?: MESSAGING_MESSAGE_RETRY_COUNT_TYPE;
+  [MESSAGING_MESSAGE_SYSTEM]?: MESSAGING_MESSAGE_SYSTEM_TYPE;
   [MESSAGING_OPERATION]?: MESSAGING_OPERATION_TYPE;
   [MESSAGING_OPERATION_NAME]?: MESSAGING_OPERATION_NAME_TYPE;
   [MESSAGING_OPERATION_TYPE]?: MESSAGING_OPERATION_TYPE_TYPE;
@@ -43094,6 +43269,7 @@ export type Attributes = {
   [SERVER_EXT_TYPE]?: SERVER_EXT_TYPE_TYPE;
   [SERVER_NAME]?: SERVER_NAME_TYPE;
   [SERVER_PORT]?: SERVER_PORT_TYPE;
+  [SERVER_SOCKET_ADDRESS]?: SERVER_SOCKET_ADDRESS_TYPE;
   [SERVICE_NAME]?: SERVICE_NAME_TYPE;
   [SERVICE_VERSION]?: SERVICE_VERSION_TYPE;
   [SESSION_ID]?: SESSION_ID_TYPE;

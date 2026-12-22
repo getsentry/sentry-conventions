@@ -41,12 +41,14 @@
   },
   "devDependencies": {
     "@clack/prompts": "^1.5.1",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^25.9.3",
     "ajv": "^8.20.0",
+    "js-yaml": "^4.3.0",
     "json-schema-to-typescript": "^16.0.0",
     "oxfmt": "^0.72.0",
     "oxlint": "^1.71.0",
-    "tar": "^7.5.19",
+    "tar": "^8.0.2",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "unbuild": "^3.6.1",
@@ -54,7 +56,9 @@
   },
   "resolutions": {
     "//esbuild": "Forces patched esbuild (GHSA-gv7w-rqvm-qjhr, GHSA-g7r4-m6w7-qqqr). Remove once upstream bumps to >=0.28.1.",
-    "esbuild": "~0.28.1"
+    "esbuild": "~0.28.1",
+    "//css-what": "Forces patched css-what (GHSA-4x64-245j-54h4). Remove once svgo depends on css-what >=8.1.0.",
+    "css-what": "^8.1.0"
   },
   "workspaces": [
     "python/*",

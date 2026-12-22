@@ -438,6 +438,11 @@ export const SEARCH_APP__IN_FOREGROUND = 'app.in_foreground';
 export const SEARCH_APP__NAME = 'app.name';
 
 /**
+ * Search name for {@link attributes.APP_START_PHASE}. `app.start_phase`
+ */
+export const SEARCH_APP__START_PHASE = 'app.start_phase';
+
+/**
  * Search name for {@link attributes.APP_START_TIME}. `app.start_time`
  */
 export const SEARCH_APP__START_TIME = 'app.start_time';
@@ -3665,6 +3670,13 @@ export const SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY = 'messaging.message.re
 export const SEARCH_MESSAGING__MESSAGE__RETRY__COUNT = 'messaging.message.retry.count';
 
 /**
+ * Search name for {@link attributes.MESSAGING_MESSAGE_SYSTEM}. `messaging.message.system`
+ *
+ * @deprecated Use {@link SEARCH_MESSAGING__SYSTEM} (`messaging.system`) instead
+ */
+export const SEARCH_MESSAGING__MESSAGE__SYSTEM = 'messaging.message.system';
+
+/**
  * Search name for {@link attributes._MESSAGING_MESSAGE_ID}. `messaging.message_id`
  *
  * @deprecated Use {@link SEARCH_MESSAGING__MESSAGE__ID} (`messaging.message.id`) instead
@@ -5103,6 +5115,13 @@ export const SEARCH_SERVER__EXT__TYPE = 'server.ext.type';
 export const SEARCH_SERVER__PORT = 'server.port';
 
 /**
+ * Search name for {@link attributes.SERVER_SOCKET_ADDRESS}. `server.socket.address`
+ *
+ * @deprecated Use {@link SEARCH_NETWORK__PEER__ADDRESS} (`network.peer.address`) instead
+ */
+export const SEARCH_SERVER__SOCKET__ADDRESS = 'server.socket.address';
+
+/**
  * Search name for {@link attributes.SERVER_NAME}. `server_name`
  *
  * @deprecated Use {@link SEARCH_SERVER__ADDRESS} (`server.address`) instead
@@ -5911,6 +5930,7 @@ export type AttributeSearchName =
   | typeof SEARCH_APP__IDENTIFIER
   | typeof SEARCH_APP__IN_FOREGROUND
   | typeof SEARCH_APP__NAME
+  | typeof SEARCH_APP__START_PHASE
   | typeof SEARCH_APP__START_TIME
   | typeof SEARCH_APP__VERSION
   | typeof SEARCH_APP__VITALS__FRAMES__DELAY__VALUE
@@ -6505,6 +6525,7 @@ export type AttributeSearchName =
   | typeof SEARCH_MESSAGING__MESSAGE__ID
   | typeof SEARCH_MESSAGING__MESSAGE__RECEIVE__LATENCY
   | typeof SEARCH_MESSAGING__MESSAGE__RETRY__COUNT
+  | typeof SEARCH_MESSAGING__MESSAGE__SYSTEM
   | typeof SEARCH_MESSAGING__MESSAGE_ID
   | typeof SEARCH_MESSAGING__OPERATION
   | typeof SEARCH_MESSAGING__OPERATION__NAME
@@ -6747,6 +6768,7 @@ export type AttributeSearchName =
   | typeof SEARCH_SERVER__ADDRESS
   | typeof SEARCH_SERVER__EXT__TYPE
   | typeof SEARCH_SERVER__PORT
+  | typeof SEARCH_SERVER__SOCKET__ADDRESS
   | typeof SEARCH_SERVER_NAME
   | typeof SEARCH_SERVER_SAMPLE_RATE
   | typeof SEARCH_SERVICE__NAME
@@ -7353,6 +7375,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'string',
     brief: 'Human readable application name, as it appears on the platform.',
     deprecationChain: ['app.name', 'app.app_name'],
+  },
+  'app.start_phase': {
+    canonicalName: 'app.start_phase',
+    type: 'string',
+    brief: 'Whether the app was still starting or had finished starting when the data was recorded.',
+    deprecationChain: ['app.start_phase'],
   },
   'app.start_time': {
     canonicalName: 'app.start_time',
@@ -11176,6 +11204,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief: 'The amount of attempts to send the message.',
     deprecationChain: ['messaging.message.retry.count'],
   },
+  'messaging.message.system': {
+    canonicalName: 'messaging.system',
+    type: 'string',
+    brief: 'The messaging system as identified by the client instrumentation.',
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
+  },
   'messaging.message_id': {
     canonicalName: 'messaging.message.id',
     type: 'string',
@@ -11228,7 +11262,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'messaging.system',
     type: 'string',
     brief: 'The messaging system as identified by the client instrumentation.',
-    deprecationChain: ['messaging.system'],
+    deprecationChain: ['messaging.system', 'messaging.message.system'],
   },
   'messaging.url': {
     canonicalName: 'url.full',
@@ -11372,7 +11406,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.peer.name': {
     canonicalName: 'server.address',
@@ -11429,7 +11463,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'net.sock.peer.name': {
     canonicalName: 'net.sock.peer.name',
@@ -11484,7 +11518,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'network.peer.address',
     type: 'string',
     brief: 'Peer address of the network connection - IP address or Unix domain socket name.',
-    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr'],
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   'network.peer.port': {
     canonicalName: 'network.peer.port',
@@ -12581,6 +12615,12 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'integer',
     brief: 'Server port number.',
     deprecationChain: ['server.port', 'net.host.port', 'port', 'net.peer.port'],
+  },
+  'server.socket.address': {
+    canonicalName: 'network.peer.address',
+    type: 'string',
+    brief: 'Server address of the socket connection - IP address or Unix domain socket name.',
+    deprecationChain: ['network.peer.address', 'net.peer.ip', 'net.sock.peer.addr', 'server.socket.address'],
   },
   server_name: {
     canonicalName: 'server.address',
