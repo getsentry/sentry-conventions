@@ -13,7 +13,14 @@ export type OutputMessages = ChatMessage[] | [DecideResponse] | [ExtractResponse
 /**
  * An answer whose type matches the corresponding question.
  */
-export type Answer = NoulAnswer | ChoiceAnswer | ScoreAnswer;
+export type Answer =
+  | NoulAnswer
+  | ChoiceAnswer
+  | ScoreAnswer
+  | BoxAnswer
+  | MultiChoiceAnswer
+  | RefusalAnswer
+  | ExtractAnswer;
 /**
  * Represents a [start, end] pair of character offsets into state, or into state_text if the provider returns it. The end offset is exclusive.
  *
@@ -104,30 +111,78 @@ export interface ScoreAnswer {
   };
 }
 /**
- * Represents the response of a `gen_ai.extract` operation: the response body as the provider returned it, without the model and the usage. The array holds exactly one such response.
+ * The bounding box of what a box question asked to locate.
  */
-export interface ExtractResponse {
+export interface BoxAnswer {
   /**
-   * One answer for each field in the input, keyed by field name.
+   * Identifies a bounding box answer.
    */
-  answers: {
-    [k: string]: ExtractAnswer;
+  type: 'box';
+  box: Box;
+  /**
+   * Confidence in the box, from 0 to 1.
+   */
+  confidence?: number;
+}
+/**
+ * A bounding box in the coordinates of the image.
+ */
+export interface Box {
+  /**
+   * The top edge of the box.
+   */
+  top: number;
+  /**
+   * The left edge of the box.
+   */
+  left: number;
+  /**
+   * The bottom edge of the box.
+   */
+  bottom: number;
+  /**
+   * The right edge of the box.
+   */
+  right: number;
+}
+/**
+ * The selected choices of a multi choice question.
+ */
+export interface MultiChoiceAnswer {
+  /**
+   * Identifies a selection of any number of the requested choices.
+   */
+  type: 'multi_choice';
+  /**
+   * The names of the selected choices.
+   */
+  choices: string[];
+  /**
+   * Confidence in the selection, from 0 to 1.
+   */
+  confidence?: number;
+  /**
+   * Probability that each choice in criteria applies, keyed by choice name, from 0 to 1.
+   */
+  probabilities?: {
+    [k: string]: number;
   };
+}
+/**
+ * The model declined to answer the question.
+ */
+export interface RefusalAnswer {
   /**
-   * Whether an answer is incomplete or invalid. Not all providers return it. Leave the key out when the provider does not return it.
+   * Identifies a refused question.
    */
-  truncated?: boolean;
-  /**
-   * The text that the spans index into, if the provider returns it.
-   */
-  state_text?: string;
+  type: 'refusal';
 }
 /**
  * Represents the answer for one field. The field type sets which keys the provider returns.
  */
 export interface ExtractAnswer {
   /**
-   * The type of the field.
+   * The type of the field, or for an answer of `gen_ai.decide`, the type of its question, such as `extract_text`.
    */
   type: string;
   /**
@@ -211,9 +266,9 @@ export interface ExtractAnswer {
    */
   retry_input_tokens?: number;
   /**
-   * The source of the answer.
+   * The source of the answer. Answers of `gen_ai.decide` use `state`, `image` or `document`.
    */
-  source?: 'input' | 'image' | 'readout';
+  source?: 'input' | 'image' | 'readout' | 'state' | 'document';
   /**
    * The unit of a duration value.
    */
@@ -246,4 +301,27 @@ export interface ExtractAnswer {
   steps?: {
     [k: string]: unknown;
   }[];
+  /**
+   * The confidence, from 0 to 1, that the value is spelled as in the input.
+   */
+  spell_confidence?: number;
+}
+/**
+ * Represents the response of a `gen_ai.extract` operation: the response body as the provider returned it, without the model and the usage. The array holds exactly one such response.
+ */
+export interface ExtractResponse {
+  /**
+   * One answer for each field in the input, keyed by field name.
+   */
+  answers: {
+    [k: string]: ExtractAnswer;
+  };
+  /**
+   * Whether an answer is incomplete or invalid. Not all providers return it. Leave the key out when the provider does not return it.
+   */
+  truncated?: boolean;
+  /**
+   * The text that the spans index into, if the provider returns it.
+   */
+  state_text?: string;
 }

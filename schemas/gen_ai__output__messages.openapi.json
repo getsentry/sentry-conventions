@@ -66,6 +66,18 @@
           },
           {
             "$ref": "#/components/schemas/ScoreAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/BoxAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/MultiChoiceAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/RefusalAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/ExtractAnswer"
           }
         ]
       },
@@ -159,6 +171,94 @@
         "required": ["type", "score", "confidence", "legend", "probabilities"],
         "type": "object"
       },
+      "BoxAnswer": {
+        "description": "The bounding box of what a box question asked to locate.",
+        "properties": {
+          "type": {
+            "const": "box",
+            "description": "Identifies a bounding box answer.",
+            "type": "string"
+          },
+          "box": {
+            "$ref": "#/components/schemas/Box"
+          },
+          "confidence": {
+            "description": "Confidence in the box, from 0 to 1.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type", "box"],
+        "type": "object"
+      },
+      "Box": {
+        "description": "A bounding box in the coordinates of the image.",
+        "properties": {
+          "top": {
+            "description": "The top edge of the box.",
+            "type": "number"
+          },
+          "left": {
+            "description": "The left edge of the box.",
+            "type": "number"
+          },
+          "bottom": {
+            "description": "The bottom edge of the box.",
+            "type": "number"
+          },
+          "right": {
+            "description": "The right edge of the box.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["top", "left", "bottom", "right"],
+        "type": "object"
+      },
+      "MultiChoiceAnswer": {
+        "description": "The selected choices of a multi choice question.",
+        "properties": {
+          "type": {
+            "const": "multi_choice",
+            "description": "Identifies a selection of any number of the requested choices.",
+            "type": "string"
+          },
+          "choices": {
+            "description": "The names of the selected choices.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "confidence": {
+            "description": "Confidence in the selection, from 0 to 1.",
+            "type": "number"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Probability that each choice in criteria applies, keyed by choice name, from 0 to 1.",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type", "choices"],
+        "type": "object"
+      },
+      "RefusalAnswer": {
+        "description": "The model declined to answer the question.",
+        "properties": {
+          "type": {
+            "const": "refusal",
+            "description": "Identifies a refused question.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
+        "type": "object"
+      },
       "ExtractResponse": {
         "description": "Represents the response of a `gen_ai.extract` operation: the response body as the provider returned it, without the model and the usage. The array holds exactly one such response.",
         "x-otel-deviation": ["OTel does not define this definition or any of the definitions it references."],
@@ -187,7 +287,7 @@
         "description": "Represents the answer for one field. The field type sets which keys the provider returns.",
         "properties": {
           "type": {
-            "description": "The type of the field.",
+            "description": "The type of the field, or for an answer of `gen_ai.decide`, the type of its question, such as `extract_text`.",
             "type": "string"
           },
           "value": {
@@ -324,8 +424,8 @@
             "type": "integer"
           },
           "source": {
-            "description": "The source of the answer.",
-            "enum": ["input", "image", "readout"],
+            "description": "The source of the answer. Answers of `gen_ai.decide` use `state`, `image` or `document`.",
+            "enum": ["input", "image", "readout", "state", "document"],
             "type": "string"
           },
           "unit": {
@@ -392,6 +492,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "spell_confidence": {
+            "description": "The confidence, from 0 to 1, that the value is spelled as in the input.",
+            "type": "number"
           }
         },
         "additionalProperties": false,
