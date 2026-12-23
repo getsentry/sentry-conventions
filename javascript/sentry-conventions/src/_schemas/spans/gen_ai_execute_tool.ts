@@ -6,6 +6,7 @@
 
 import type { CommonSpanAttributes } from './common';
 import type { ToolCallArguments } from '../gen_ai_tool_call_arguments';
+import type { ToolCallResult } from '../gen_ai_tool_call_result';
 
 /**
  * Attributes of a gen_ai.execute_tool span.
@@ -21,5 +22,5 @@ export type ExecuteToolSpanAttributes = CommonSpanAttributes & {
   /**
    * Represents results returned by a tool call.
    */
-  'gen_ai.tool.call.result'?: unknown;
+  'gen_ai.tool.call.result'?: ToolCallResult;
 };
