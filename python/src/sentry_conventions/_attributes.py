@@ -5180,7 +5180,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens
+    Aliases: gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens, gen_ai.usage.cache_write.input_tokens
     Example: 20
     """
 
@@ -5194,7 +5194,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_write.input_tokens
     DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead - This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.
     Example: 100
     """
@@ -5222,6 +5222,19 @@ class ATTRIBUTE:
     Aliases: gen_ai.usage.cache_read.input_tokens, gen_ai.usage.input_tokens.cached
     DEPRECATED: Use gen_ai.usage.cache_read.input_tokens instead - This attribute is being deprecated in favor of gen_ai.usage.cache_read.input_tokens.
     Example: 50
+    """
+
+    # Path: model/attributes/gen_ai/gen_ai__usage__cache_write__input_tokens.json
+    GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS = "gen_ai.usage.cache_write.input_tokens"
+    """The number of tokens written to the cache when processing the AI input (prompt).
+
+    Type: int
+    Apply Scrubbing: manual
+    Defined in OTEL: Yes
+    Visibility: public
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.input_tokens.cache_write, gen_ai.usage.cache_creation_input_tokens
+    DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead - OpenTelemetry renamed gen_ai.usage.cache_creation.input_tokens to this attribute. Sentry keeps gen_ai.usage.cache_creation.input_tokens as the canonical name so that existing data and SDKs stay valid.
+    Example: 20
     """
 
     # Path: model/attributes/gen_ai/gen_ai__usage__completion_tokens.json
@@ -5257,7 +5270,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.cache_creation_input_tokens
+    Aliases: gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.cache_creation_input_tokens, gen_ai.usage.cache_write.input_tokens
     DEPRECATED: Use gen_ai.usage.cache_creation.input_tokens instead
     Example: 100
     """
@@ -20848,6 +20861,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         keys=(
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
             "gen_ai.usage.input_tokens.cache_write",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
@@ -20857,8 +20871,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.input_tokens.cache_write",
             "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                description="Added gen_ai.usage.cache_write.input_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20880,6 +20899,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         keys=(
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
             "gen_ai.usage.input_tokens.cache_write",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
@@ -20895,8 +20915,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.input_tokens.cache_write",
+            "gen_ai.usage.cache_write.input_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                description="Added gen_ai.usage.cache_write.input_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],
@@ -20967,6 +20992,40 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ),
         ],
     ),
+    "gen_ai.usage.cache_write.input_tokens": AttributeMetadata(
+        brief="The number of tokens written to the cache when processing the AI input (prompt).",
+        type=AttributeType.INTEGER,
+        keys=(
+            "gen_ai.usage.cache_creation.input_tokens",
+            "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
+            "gen_ai.usage.input_tokens.cache_write",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=True,
+        visibility=Visibility.PUBLIC,
+        example=20,
+        examples=[20],
+        deprecation=DeprecationInfo(
+            replacement="gen_ai.usage.cache_creation.input_tokens",
+            reason="OpenTelemetry renamed gen_ai.usage.cache_creation.input_tokens to this attribute. Sentry keeps gen_ai.usage.cache_creation.input_tokens as the canonical name so that existing data and SDKs stay valid.",
+            status=DeprecationStatus.BACKFILL,
+        ),
+        aliases=[
+            "gen_ai.usage.cache_creation.input_tokens",
+            "gen_ai.usage.input_tokens.cache_write",
+            "gen_ai.usage.cache_creation_input_tokens",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                description="Added gen_ai.usage.cache_write.input_tokens attribute",
+            ),
+        ],
+        additional_context=[
+            "This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans."
+        ],
+    ),
     "gen_ai.usage.completion_tokens": AttributeMetadata(
         brief="The number of tokens used in the GenAI response (completion).",
         type=AttributeType.INTEGER,
@@ -21033,6 +21092,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         keys=(
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
             "gen_ai.usage.input_tokens.cache_write",
         ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
@@ -21046,8 +21106,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=[
             "gen_ai.usage.cache_creation.input_tokens",
             "gen_ai.usage.cache_creation_input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                description="Added gen_ai.usage.cache_write.input_tokens as an alias",
+            ),
             ChangelogEntry(
                 version="0.24.0",
                 prs=[582],

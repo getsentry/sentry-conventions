@@ -1,0 +1,30 @@
+{
+  "key": "gen_ai.usage.cache_write.input_tokens",
+  "brief": "The number of tokens written to the cache when processing the AI input (prompt).",
+  "additional_context": [
+    "This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans."
+  ],
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": true,
+  "examples": [20],
+  "alias": [
+    "gen_ai.usage.cache_creation.input_tokens",
+    "gen_ai.usage.input_tokens.cache_write",
+    "gen_ai.usage.cache_creation_input_tokens"
+  ],
+  "deprecation": {
+    "_status": "backfill",
+    "replacement": "gen_ai.usage.cache_creation.input_tokens",
+    "reason": "OpenTelemetry renamed gen_ai.usage.cache_creation.input_tokens to this attribute. Sentry keeps gen_ai.usage.cache_creation.input_tokens as the canonical name so that existing data and SDKs stay valid."
+  },
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "description": "Added gen_ai.usage.cache_write.input_tokens attribute"
+    }
+  ]
+}

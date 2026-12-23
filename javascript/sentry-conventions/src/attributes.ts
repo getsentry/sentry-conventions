@@ -9726,7 +9726,7 @@ export type GEN_AI_TOOL_TYPE_TYPE = string;
  * Attribute defined in OTEL: Yes
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`, {@link GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS} `gen_ai.usage.cache_write.input_tokens`
  *
  * @example 20
  */
@@ -9749,7 +9749,7 @@ export type GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS} `gen_ai.usage.cache_write.input_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead - This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.
  * @example 100
@@ -9807,6 +9807,30 @@ export const _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS = 'gen_ai.usage.cache_read_in
  * Type for {@link _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS} gen_ai.usage.cache_read_input_tokens
  */
 export type _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS_TYPE = number;
+
+// Path: model/attributes/gen_ai/gen_ai__usage__cache_write__input_tokens.json
+
+/**
+ * The number of tokens written to the cache when processing the AI input (prompt). `gen_ai.usage.cache_write.input_tokens`
+ *
+ * Attribute Value Type: `number` {@link GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: Yes
+ * Visibility: public
+ *
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link GEN_AI_USAGE_INPUT_TOKENS_CACHE_WRITE} `gen_ai.usage.input_tokens.cache_write`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ *
+ * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead - OpenTelemetry renamed gen_ai.usage.cache_creation.input_tokens to this attribute. Sentry keeps gen_ai.usage.cache_creation.input_tokens as the canonical name so that existing data and SDKs stay valid.
+ * @example 20
+ */
+export const GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS = 'gen_ai.usage.cache_write.input_tokens';
+
+/**
+ * Type for {@link GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS} gen_ai.usage.cache_write.input_tokens
+ */
+export type GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS_TYPE = number;
 
 // Path: model/attributes/gen_ai/gen_ai__usage__completion_tokens.json
 
@@ -9891,7 +9915,7 @@ export type GEN_AI_USAGE_INPUT_TOKENS_CACHED_TYPE = number;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`
+ * Aliases: {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation.input_tokens`, {@link _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} `gen_ai.usage.cache_creation_input_tokens`, {@link GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS} `gen_ai.usage.cache_write.input_tokens`
  *
  * @deprecated Use {@link GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS} (gen_ai.usage.cache_creation.input_tokens) instead
  * @example 100
@@ -23410,6 +23434,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.usage.cache_creation_input_tokens': 'integer',
   'gen_ai.usage.cache_read.input_tokens': 'integer',
   'gen_ai.usage.cache_read_input_tokens': 'integer',
+  'gen_ai.usage.cache_write.input_tokens': 'integer',
   'gen_ai.usage.completion_tokens': 'integer',
   'gen_ai.usage.input_tokens': 'integer',
   'gen_ai.usage.input_tokens.cached': 'integer',
@@ -24423,6 +24448,7 @@ export type AttributeName =
   | typeof _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS
   | typeof GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS
   | typeof _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS
+  | typeof GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS
   | typeof GEN_AI_USAGE_COMPLETION_TOKENS
   | typeof GEN_AI_USAGE_INPUT_TOKENS
   | typeof GEN_AI_USAGE_INPUT_TOKENS_CACHED
@@ -32223,6 +32249,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     keys: [
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
     ],
     applyScrubbing: {
@@ -32231,8 +32258,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     isInOtel: true,
     visibility: 'public',
     example: 20,
-    aliases: ['gen_ai.usage.input_tokens.cache_write', 'gen_ai.usage.cache_creation_input_tokens'],
+    aliases: [
+      'gen_ai.usage.input_tokens.cache_write',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
+    ],
     changelog: [
+      { version: 'next', description: 'Added gen_ai.usage.cache_write.input_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Added gen_ai.usage.cache_creation.input_tokens attribute' },
     ],
@@ -32246,6 +32278,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     keys: [
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
     ],
     applyScrubbing: {
@@ -32260,8 +32293,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       reason: 'This attribute is being deprecated in favor of gen_ai.usage.cache_creation.input_tokens.',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_creation.input_tokens', 'gen_ai.usage.input_tokens.cache_write'],
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+      'gen_ai.usage.cache_write.input_tokens',
+    ],
     changelog: [
+      { version: 'next', description: 'Added gen_ai.usage.cache_write.input_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens attribute' },
     ],
   },
@@ -32311,6 +32349,38 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     aliases: ['gen_ai.usage.cache_read.input_tokens', 'gen_ai.usage.input_tokens.cached'],
     changelog: [{ version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_read_input_tokens attribute' }],
+  },
+  'gen_ai.usage.cache_write.input_tokens': {
+    brief: 'The number of tokens written to the cache when processing the AI input (prompt).',
+    type: 'integer',
+    keys: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+    ],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: true,
+    visibility: 'public',
+    example: 20,
+    examples: [20],
+    deprecation: {
+      replacement: 'gen_ai.usage.cache_creation.input_tokens',
+      reason:
+        'OpenTelemetry renamed gen_ai.usage.cache_creation.input_tokens to this attribute. Sentry keeps gen_ai.usage.cache_creation.input_tokens as the canonical name so that existing data and SDKs stay valid.',
+      status: 'backfill',
+    },
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.input_tokens.cache_write',
+      'gen_ai.usage.cache_creation_input_tokens',
+    ],
+    changelog: [{ version: 'next', description: 'Added gen_ai.usage.cache_write.input_tokens attribute' }],
+    additionalContext: [
+      'This attribute appears on both agent parent spans (aggregated totals) and LLM child spans (per-call values). When using sum() to count tokens, filter to gen_ai.operation.type:ai_client to avoid double-counting hierarchical spans.',
+    ],
   },
   'gen_ai.usage.completion_tokens': {
     brief: 'The number of tokens used in the GenAI response (completion).',
@@ -32402,6 +32472,7 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     keys: [
       'gen_ai.usage.cache_creation.input_tokens',
       'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
       'gen_ai.usage.input_tokens.cache_write',
     ],
     applyScrubbing: {
@@ -32414,8 +32485,13 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       replacement: 'gen_ai.usage.cache_creation.input_tokens',
       status: 'backfill',
     },
-    aliases: ['gen_ai.usage.cache_creation.input_tokens', 'gen_ai.usage.cache_creation_input_tokens'],
+    aliases: [
+      'gen_ai.usage.cache_creation.input_tokens',
+      'gen_ai.usage.cache_creation_input_tokens',
+      'gen_ai.usage.cache_write.input_tokens',
+    ],
     changelog: [
+      { version: 'next', description: 'Added gen_ai.usage.cache_write.input_tokens as an alias' },
       { version: '0.24.0', prs: [582], description: 'Added gen_ai.usage.cache_creation_input_tokens as an alias' },
       { version: '0.11.0', prs: [418], description: 'Deprecate in favor of gen_ai.usage.cache_creation.input_tokens' },
       { version: '0.9.0', prs: [397], description: 'Add additional_context' },
@@ -42812,6 +42888,7 @@ export type Attributes = {
   [_GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS]?: _GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS_TYPE;
   [GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS]?: GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS_TYPE;
   [_GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS]?: _GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS_TYPE;
+  [GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS]?: GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS_TYPE;
   [GEN_AI_USAGE_COMPLETION_TOKENS]?: GEN_AI_USAGE_COMPLETION_TOKENS_TYPE;
   [GEN_AI_USAGE_INPUT_TOKENS]?: GEN_AI_USAGE_INPUT_TOKENS_TYPE;
   [GEN_AI_USAGE_INPUT_TOKENS_CACHED]?: GEN_AI_USAGE_INPUT_TOKENS_CACHED_TYPE;
