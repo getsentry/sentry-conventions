@@ -23,6 +23,10 @@
       "import": "./dist/op.mjs",
       "require": "./dist/op.cjs"
     },
+    "./client": {
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.cjs"
+    },
     "./name": {
       "import": "./dist/name.mjs",
       "require": "./dist/name.cjs"
@@ -55,6 +59,8 @@
     "metrics.d.ts",
     "op.js",
     "op.d.ts",
+    "client.js",
+    "client.d.ts",
     "name.js",
     "name.d.ts",
     "description.js",

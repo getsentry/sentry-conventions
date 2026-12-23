@@ -9,6 +9,7 @@ export default defineBuildConfig({
     './src/op',
     './src/name',
     './src/description',
+    './src/client',
   ],
   outDir: 'dist',
   declaration: 'compatible',
