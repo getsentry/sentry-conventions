@@ -80,6 +80,17 @@
           "noul": {
             "description": "Probability of a yes answer or a true statement, from 0 to 1. Values near 1 favor yes or true, values near 0 favor no or false, and values near 0.5 indicate uncertainty.",
             "type": "number"
+          },
+          "confidence": {
+            "description": "Confidence in the answer, from 0 to 1. Higher values indicate greater certainty. Not all providers return it.",
+            "type": "number"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
           }
         },
         "additionalProperties": false,
@@ -99,19 +110,26 @@
             "type": "string"
           },
           "confidence": {
-            "description": "Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review.",
+            "description": "Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review. Not all providers return it.",
             "type": "number"
           },
           "probabilities": {
             "additionalProperties": {
               "type": "number"
             },
-            "description": "Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1.",
+            "description": "Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.",
             "type": "object"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
           }
         },
         "additionalProperties": false,
-        "required": ["type", "choice", "confidence", "probabilities"],
+        "required": ["type", "choice"],
         "type": "object"
       },
       "ScoreAnswer": {
@@ -127,7 +145,7 @@
             "type": "number"
           },
           "confidence": {
-            "description": "Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review.",
+            "description": "Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review. Not all providers return it.",
             "type": "number"
           },
           "legend": {
@@ -144,19 +162,108 @@
                 }
               ]
             },
-            "description": "The requested criteria mapped to their score levels, so you can interpret the score.",
+            "description": "The requested criteria mapped to their score levels, so you can interpret the score. Not all providers return it.",
             "type": "object"
           },
           "probabilities": {
             "additionalProperties": {
               "type": "number"
             },
-            "description": "Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1.",
+            "description": "Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.",
             "type": "object"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
           }
         },
         "additionalProperties": false,
-        "required": ["type", "score", "confidence", "legend", "probabilities"],
+        "required": ["type", "score"],
+        "type": "object"
+      },
+      "Evidence": {
+        "description": "A passage of the input that supports an answer.",
+        "properties": {
+          "text": {
+            "description": "The text of the passage.",
+            "type": "string"
+          },
+          "start": {
+            "description": "The start offset of the passage in the text the model read.",
+            "type": "integer"
+          },
+          "end": {
+            "description": "The exclusive end offset of the passage in the text the model read.",
+            "type": "integer"
+          },
+          "score": {
+            "description": "How strongly the passage supports the answer.",
+            "type": "number"
+          },
+          "sources": {
+            "description": "Where the passage is in the state.",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSource"
+            },
+            "type": "array"
+          },
+          "native_sources": {
+            "description": "Where the passage is in the state as the caller passed it, before the provider normalized it.",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSource"
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["text"],
+        "type": "object"
+      },
+      "EvidenceSource": {
+        "description": "A span of the input that supports an answer.",
+        "properties": {
+          "start": {
+            "description": "The start offset of the span.",
+            "type": "integer"
+          },
+          "end": {
+            "description": "The exclusive end offset of the span.",
+            "type": "integer"
+          },
+          "message": {
+            "description": "The index of the message that holds the span, when the state is a list of messages.",
+            "type": "integer"
+          },
+          "block": {
+            "description": "The index of the content block that holds the span, when the message has several.",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "path": {
+            "description": "The path to the value that holds the span, when the state is structured.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
         "type": "object"
       },
       "ExtractResponse": {
