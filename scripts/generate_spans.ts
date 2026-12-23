@@ -7,9 +7,29 @@ import { TS_BANNER_COMMENT, stripRootReferenceComments } from './generate_attrib
 type SpanSchema = {
   $ref?: string;
   allOf?: SpanSchema[];
+  type?: string;
   properties?: Record<string, { $ref?: string; contentSchema?: { $ref: string } }>;
+  required?: string[];
 };
 type Schemas = Record<string, SpanSchema>;
+
+function mergeAllOf({ allOf, ...schema }: SpanSchema): SpanSchema {
+  if (!allOf) return schema;
+  const parts = [...allOf.map(resolveSpanRef), schema];
+  return {
+    ...schema,
+    type: 'object',
+    properties: Object.assign({}, ...parts.map((part) => part.properties)),
+    required: [...new Set(parts.flatMap((part) => part.required ?? []))],
+  };
+}
+
+function resolveSpanRef(schema: SpanSchema): SpanSchema {
+  if (!schema.$ref) return schema;
+  const [refFile, pointer] = schema.$ref.split('#');
+  const document = JSON.parse(fs.readFileSync(refFile!, 'utf-8')) as { components: { schemas: Schemas } };
+  return document.components.schemas[pointer!.split('/').pop()!]!;
+}
 
 export async function generateSpans() {
   const repositoryRoot = path.join(__dirname, '..');
@@ -72,6 +92,9 @@ export async function generateSpans() {
     const refMappings = [...valueTypes.values()].map(
       (valueType) => `${valueType.refFile}=..${valueType.modulePath.replaceAll('/', '.')}`,
     );
+    const pythonSchemas = Object.fromEntries(
+      Object.entries(schemas).map(([name, schema]) => [name, mergeAllOf(schema)]),
+    );
     execFileSync(
       'uv',
       [
@@ -91,7 +114,11 @@ export async function generateSpans() {
         path.join(pythonOutputDir, `${modulePath}.py`),
         ...(refMappings.length > 0 ? ['--external-ref-mapping', ...refMappings] : []),
       ],
-      { cwd: repositoryRoot, stdio: 'pipe', input: JSON.stringify(document) },
+      {
+        cwd: repositoryRoot,
+        stdio: 'pipe',
+        input: JSON.stringify({ ...document, components: { schemas: pythonSchemas } }),
+      },
     );
   }
 }
