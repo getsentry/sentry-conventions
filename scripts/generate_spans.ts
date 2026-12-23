@@ -1,35 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compile } from 'json-schema-to-typescript';
 import { TS_BANNER_COMMENT, stripRootReferenceComments } from './generate_attributes';
 
 type SpanSchema = {
   $ref?: string;
   allOf?: SpanSchema[];
-  type?: string;
   properties?: Record<string, { $ref?: string; contentSchema?: { $ref: string } }>;
-  required?: string[];
 };
 type Schemas = Record<string, SpanSchema>;
-
-function mergeAllOf({ allOf, ...schema }: SpanSchema): SpanSchema {
-  if (!allOf) return schema;
-  const parts = [...allOf.map(resolveSpanRef), schema];
-  return {
-    ...schema,
-    type: 'object',
-    properties: Object.assign({}, ...parts.map((part) => part.properties)),
-    required: [...new Set(parts.flatMap((part) => part.required ?? []))],
-  };
-}
-
-function resolveSpanRef(schema: SpanSchema): SpanSchema {
-  if (!schema.$ref) return schema;
-  const [refFile, pointer] = schema.$ref.split('#');
-  const document = JSON.parse(fs.readFileSync(refFile!, 'utf-8')) as { components: { schemas: Schemas } };
-  return document.components.schemas[pointer!.split('/').pop()!]!;
-}
 
 export async function generateSpans() {
   const repositoryRoot = path.join(__dirname, '..');
@@ -46,19 +27,22 @@ export async function generateSpans() {
 
     const valueTypes = new Map<string, { refFile: string; modulePath: string }>();
     const spanTypes = new Map<string, string>();
+    const spanRefs: { schema: SpanSchema; refUrl: URL }[] = [];
     for (const schema of Object.values(schemas).flatMap((schema) => [schema, ...(schema.allOf ?? [])])) {
       if (schema.$ref) {
-        const [relativeRefFile, pointer] = schema.$ref.split('#');
-        const refFile = path.resolve(path.dirname(openapiFile), relativeRefFile!);
-        schema.$ref = `${refFile}#${pointer}`;
-        spanTypes.set(pointer!.split('/').pop()!, path.basename(refFile, '.openapi.json').replaceAll('__', '_'));
+        const refUrl = new URL(schema.$ref, pathToFileURL(openapiFile));
+        const refFile = fileURLToPath(refUrl);
+        schema.$ref = `${refFile}${refUrl.hash}`;
+        spanRefs.push({ schema, refUrl });
+        spanTypes.set(path.basename(refUrl.hash), path.basename(refFile, '.openapi.json').replaceAll('__', '_'));
       }
-      for (const [key, { contentSchema }] of Object.entries(schema.properties ?? {})) {
+      const properties = schema.properties ?? {};
+      for (const [key, { contentSchema }] of Object.entries(properties)) {
         if (!contentSchema) continue;
-        const [relativeRefFile, pointer] = contentSchema.$ref.split('#');
-        const refFile = path.resolve(path.dirname(openapiFile), relativeRefFile!);
-        schema.properties![key] = { $ref: `${refFile}#${pointer}` };
-        valueTypes.set(pointer!.split('/').pop()!, {
+        const refUrl = new URL(contentSchema.$ref, pathToFileURL(openapiFile));
+        const refFile = fileURLToPath(refUrl);
+        properties[key] = { $ref: `${refFile}${refUrl.hash}` };
+        valueTypes.set(path.basename(refUrl.hash), {
           refFile,
           modulePath: path
             .relative(path.join(repositoryRoot, 'schemas'), refFile)
@@ -89,11 +73,14 @@ export async function generateSpans() {
       tsSource.replace(TS_BANNER_COMMENT, `${TS_BANNER_COMMENT}\n\n${tsImports.join('')}`),
     );
 
+    for (const { schema, refUrl } of spanRefs) {
+      const { components } = JSON.parse(fs.readFileSync(refUrl, 'utf-8')) as { components: { schemas: Schemas } };
+      Object.assign(schema, components.schemas[path.basename(refUrl.hash)]);
+      delete schema.$ref;
+    }
+
     const refMappings = [...valueTypes.values()].map(
       (valueType) => `${valueType.refFile}=..${valueType.modulePath.replaceAll('/', '.')}`,
-    );
-    const pythonSchemas = Object.fromEntries(
-      Object.entries(schemas).map(([name, schema]) => [name, mergeAllOf(schema)]),
     );
     execFileSync(
       'uv',
@@ -117,7 +104,7 @@ export async function generateSpans() {
       {
         cwd: repositoryRoot,
         stdio: 'pipe',
-        input: JSON.stringify({ ...document, components: { schemas: pythonSchemas } }),
+        input: JSON.stringify(document),
       },
     );
   }
