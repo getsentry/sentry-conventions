@@ -2018,6 +2018,210 @@ class ATTRIBUTE:
     Example: 1776185678.886
     """
 
+    # Path: model/attributes/browser/browser__report__blocked_url.json
+    BROWSER_REPORT_BLOCKED_URL = "browser.report.blocked_url"
+    """The URL of the resource that the policy blocked, or would have blocked if it were enforced.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: integrity.blocked_url
+    Example: "https://example.com/app.js"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__effective_policy.json
+    BROWSER_REPORT_COOP_EFFECTIVE_POLICY = "browser.report.coop.effective_policy"
+    """The value the policy is set to.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "same-origin"
+    Example: "same-origin-allow-popups"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__initial_popup_url.json
+    BROWSER_REPORT_COOP_INITIAL_POPUP_URL = "browser.report.coop.initial_popup_url"
+    """The initial URL of the popup.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__next_response_url.json
+    BROWSER_REPORT_COOP_NEXT_RESPONSE_URL = "browser.report.coop.next_response_url"
+    """The URL of the page that was navigated to.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__openee_url.json
+    BROWSER_REPORT_COOP_OPENEE_URL = "browser.report.coop.openee_url"
+    """The URL of the opened window.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__opener_url.json
+    BROWSER_REPORT_COOP_OPENER_URL = "browser.report.coop.opener_url"
+    """The URL of the window that opened the new window.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__other_document_url.json
+    BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL = "browser.report.coop.other_document_url"
+    """The URL of the other document involved in the access.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__previous_response_url.json
+    BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL = (
+        "browser.report.coop.previous_response_url"
+    )
+    """The URL of the page that was navigated away from.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "https://example.com/page"
+    """
+
+    # Path: model/attributes/browser/browser__report__coop__property.json
+    BROWSER_REPORT_COOP_PROPERTY = "browser.report.coop.property"
+    """The window property that was accessed across a Cross-Origin-Opener-Policy boundary.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "postMessage"
+    Example: "closed"
+    """
+
+    # Path: model/attributes/browser/browser__report__csp__effective_directive.json
+    BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE = "browser.report.csp.effective_directive"
+    """The directive that the violation falls under.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "img-src"
+    Example: "script-src-elem"
+    """
+
+    # Path: model/attributes/browser/browser__report__csp__original_policy.json
+    BROWSER_REPORT_CSP_ORIGINAL_POLICY = "browser.report.csp.original_policy"
+    """The full policy that was violated.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "img-src 'self'; report-to csp"
+    """
+
+    # Path: model/attributes/browser/browser__report__csp__sample.json
+    BROWSER_REPORT_CSP_SAMPLE = "browser.report.csp.sample"
+    """The first characters of the code that caused the violation.
+
+    Type: str
+    Apply Scrubbing: auto
+    Defined in OTEL: No
+    Visibility: public
+    Example: "alert(1)"
+    Example: "this.select()"
+    """
+
+    # Path: model/attributes/browser/browser__report__destination.json
+    BROWSER_REPORT_DESTINATION = "browser.report.destination"
+    """What kind of resource the report is about.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: integrity.destination
+    Example: "script"
+    Example: "image"
+    """
+
+    # Path: model/attributes/browser/browser__report__nel__phase.json
+    BROWSER_REPORT_NEL_PHASE = "browser.report.nel.phase"
+    """The phase of the request in which a network error occurred.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: nel.phase
+    Example: "application"
+    Example: "dns"
+    Example: "connection"
+    """
+
+    # Path: model/attributes/browser/browser__report__nel__sampling_fraction.json
+    BROWSER_REPORT_NEL_SAMPLING_FRACTION = "browser.report.nel.sampling_fraction"
+    """The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.
+
+    Type: float
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: nel.sampling_fraction, nel.sampling_function
+    Example: 0.01
+    """
+
+    # Path: model/attributes/browser/browser__report__report_only.json
+    BROWSER_REPORT_REPORT_ONLY = "browser.report.report_only"
+    """Whether the violated policy was report-only (true) or enforced (false).
+
+    Type: bool
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: integrity.report_only
+    Example: true
+    """
+
+    # Path: model/attributes/browser/browser__report__subtype.json
+    BROWSER_REPORT_SUBTYPE = "browser.report.subtype"
+    """The kind of report within its report type, such as the type of a network error or COOP violation.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Aliases: nel.type
+    Example: "http.error"
+    Example: "navigation-to-response"
+    Example: "corp"
+    """
+
     # Path: model/attributes/browser/browser__report__type.json
     BROWSER_REPORT_TYPE = "browser.report.type"
     """A browser report sent via reporting API..
@@ -5868,6 +6072,7 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: nel.elapsed_time
     Example: 5000
     """
 
@@ -6365,6 +6570,8 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: No
     Visibility: public
+    Aliases: browser.report.blocked_url
+    DEPRECATED: Use browser.report.blocked_url instead
     Example: "https://example.com/app.js"
     """
 
@@ -6376,6 +6583,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: browser.report.destination
+    DEPRECATED: Use browser.report.destination instead
     Example: "script"
     """
 
@@ -6387,6 +6596,8 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: No
     Visibility: public
+    Aliases: url.full
+    DEPRECATED: Use url.full instead - Browsers send the same URL as the report's url, which is stored as url.full.
     Example: "https://example.com/index.html"
     """
 
@@ -6398,6 +6609,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: browser.report.report_only
+    DEPRECATED: Use browser.report.report_only instead
     Example: true
     """
 
@@ -7994,6 +8207,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: http.request.duration
+    DEPRECATED: Use http.request.duration instead
     Example: 100
     """
 
@@ -8005,6 +8220,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: browser.report.nel.phase
+    DEPRECATED: Use browser.report.nel.phase instead
     Example: "application"
     """
 
@@ -8016,6 +8233,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: No
     Visibility: public
+    DEPRECATED: No replacement at this time - Use http.request.header.referer instead.
     Example: "https://example.com/foo?bar=baz"
     """
 
@@ -8027,7 +8245,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: nel.sampling_function
+    Aliases: nel.sampling_function, browser.report.nel.sampling_fraction
+    DEPRECATED: Use browser.report.nel.sampling_fraction instead
     Example: 0.5
     """
 
@@ -8039,8 +8258,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Aliases: nel.sampling_fraction
-    DEPRECATED: Use nel.sampling_fraction instead - The correct name of this attribute is nel.sampling_fraction
+    Aliases: nel.sampling_fraction, browser.report.nel.sampling_fraction
+    DEPRECATED: Use browser.report.nel.sampling_fraction instead
     Example: 0.5
     """
 
@@ -8052,6 +8271,8 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
+    Aliases: browser.report.subtype
+    DEPRECATED: Use browser.report.subtype instead
     Example: "dns.unreachable"
     """
 
@@ -11462,7 +11683,7 @@ class ATTRIBUTE:
     Apply Scrubbing: auto
     Defined in OTEL: Yes
     Visibility: public
-    Aliases: http.url, url, aws.request.url, messaging.url, sentry.request.url
+    Aliases: http.url, url, aws.request.url, messaging.url, sentry.request.url, integrity.document_url
     Example: "https://example.com/test?foo=bar#buzz"
     """
 
@@ -15071,6 +15292,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",
@@ -15654,6 +15876,320 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
                 version="0.5.0",
                 prs=[321],
                 description="Added browser.performance.time_origin attribute attribute",
+            ),
+        ],
+    ),
+    "browser.report.blocked_url": AttributeMetadata(
+        brief="The URL of the resource that the policy blocked, or would have blocked if it were enforced.",
+        type=AttributeType.STRING,
+        keys=(
+            "browser.report.blocked_url",
+            "integrity.blocked_url",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/app.js",
+        examples=["https://example.com/app.js"],
+        aliases=["integrity.blocked_url"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.blocked_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.effective_policy": AttributeMetadata(
+        brief="The value the policy is set to.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.effective_policy",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="same-origin",
+        examples=["same-origin", "same-origin-allow-popups"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.effective_policy attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.initial_popup_url": AttributeMetadata(
+        brief="The initial URL of the popup.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.initial_popup_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.initial_popup_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.next_response_url": AttributeMetadata(
+        brief="The URL of the page that was navigated to.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.next_response_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.next_response_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.openee_url": AttributeMetadata(
+        brief="The URL of the opened window.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.openee_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.openee_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.opener_url": AttributeMetadata(
+        brief="The URL of the window that opened the new window.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.opener_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.opener_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.other_document_url": AttributeMetadata(
+        brief="The URL of the other document involved in the access.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.other_document_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.other_document_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.previous_response_url": AttributeMetadata(
+        brief="The URL of the page that was navigated away from.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.previous_response_url",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="https://example.com/page",
+        examples=["https://example.com/page"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.previous_response_url attribute",
+            ),
+        ],
+    ),
+    "browser.report.coop.property": AttributeMetadata(
+        brief="The window property that was accessed across a Cross-Origin-Opener-Policy boundary.",
+        type=AttributeType.STRING,
+        keys=("browser.report.coop.property",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="postMessage",
+        examples=["postMessage", "closed"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.coop.property attribute",
+            ),
+        ],
+    ),
+    "browser.report.csp.effective_directive": AttributeMetadata(
+        brief="The directive that the violation falls under.",
+        type=AttributeType.STRING,
+        keys=("browser.report.csp.effective_directive",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="img-src",
+        examples=["img-src", "script-src-elem"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.csp.effective_directive attribute",
+            ),
+        ],
+    ),
+    "browser.report.csp.original_policy": AttributeMetadata(
+        brief="The full policy that was violated.",
+        type=AttributeType.STRING,
+        keys=("browser.report.csp.original_policy",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="img-src 'self'; report-to csp",
+        examples=["img-src 'self'; report-to csp"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.csp.original_policy attribute",
+            ),
+        ],
+    ),
+    "browser.report.csp.sample": AttributeMetadata(
+        brief="The first characters of the code that caused the violation.",
+        type=AttributeType.STRING,
+        keys=("browser.report.csp.sample",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="alert(1)",
+        examples=["alert(1)", "this.select()"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.csp.sample attribute",
+            ),
+        ],
+    ),
+    "browser.report.destination": AttributeMetadata(
+        brief="What kind of resource the report is about.",
+        type=AttributeType.STRING,
+        keys=(
+            "browser.report.destination",
+            "integrity.destination",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="script",
+        examples=["script", "image"],
+        aliases=["integrity.destination"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.destination attribute",
+            ),
+        ],
+    ),
+    "browser.report.nel.phase": AttributeMetadata(
+        brief="The phase of the request in which a network error occurred.",
+        type=AttributeType.STRING,
+        keys=(
+            "browser.report.nel.phase",
+            "nel.phase",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="application",
+        examples=["application", "dns", "connection"],
+        aliases=["nel.phase"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.nel.phase attribute",
+            ),
+        ],
+    ),
+    "browser.report.nel.sampling_fraction": AttributeMetadata(
+        brief="The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.",
+        type=AttributeType.DOUBLE,
+        keys=(
+            "browser.report.nel.sampling_fraction",
+            "nel.sampling_fraction",
+            "nel.sampling_function",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=0.01,
+        examples=[0.01],
+        aliases=["nel.sampling_fraction", "nel.sampling_function"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.nel.sampling_fraction attribute",
+            ),
+        ],
+    ),
+    "browser.report.report_only": AttributeMetadata(
+        brief="Whether the violated policy was report-only (true) or enforced (false).",
+        type=AttributeType.BOOLEAN,
+        keys=(
+            "browser.report.report_only",
+            "integrity.report_only",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example=True,
+        examples=[True],
+        aliases=["integrity.report_only"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.report_only attribute",
+            ),
+        ],
+    ),
+    "browser.report.subtype": AttributeMetadata(
+        brief="The kind of report within its report type, such as the type of a network error or COOP violation.",
+        type=AttributeType.STRING,
+        keys=(
+            "browser.report.subtype",
+            "nel.type",
+        ),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="http.error",
+        examples=["http.error", "navigation-to-response", "corp"],
+        aliases=["nel.type"],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added browser.report.subtype attribute",
             ),
         ],
     ),
@@ -22106,13 +22642,22 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "http.request.duration": AttributeMetadata(
         brief="The duration of a HTTP request, in milliseconds.",
         type=AttributeType.INTEGER,
-        keys=("http.request.duration",),
+        keys=(
+            "http.request.duration",
+            "nel.elapsed_time",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example=5000,
         examples=[5000],
+        aliases=["nel.elapsed_time"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added nel.elapsed_time as an alias",
+            ),
             ChangelogEntry(
                 version="0.28.0",
                 prs=[697],
@@ -22860,6 +23405,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",
@@ -22953,48 +23499,101 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "integrity.blocked_url": AttributeMetadata(
         brief="The URL of the resource blocked by the integrity policy.",
         type=AttributeType.STRING,
-        keys=("integrity.blocked_url",),
+        keys=(
+            "browser.report.blocked_url",
+            "integrity.blocked_url",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="https://example.com/app.js",
+        deprecation=DeprecationInfo(
+            replacement="browser.report.blocked_url", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["browser.report.blocked_url"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.blocked_url",
+            ),
             ChangelogEntry(version="0.27.0", prs=[691]),
         ],
     ),
     "integrity.destination": AttributeMetadata(
         brief="The destination type of the resource affected by the integrity policy.",
         type=AttributeType.STRING,
-        keys=("integrity.destination",),
+        keys=(
+            "browser.report.destination",
+            "integrity.destination",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="script",
+        deprecation=DeprecationInfo(
+            replacement="browser.report.destination", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["browser.report.destination"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.destination",
+            ),
             ChangelogEntry(version="0.27.0", prs=[691]),
         ],
     ),
     "integrity.document_url": AttributeMetadata(
         brief="The URL of the document where the integrity violation occurred.",
         type=AttributeType.STRING,
-        keys=("integrity.document_url",),
+        keys=(
+            "url.full",
+            "aws.request.url",
+            "http.url",
+            "integrity.document_url",
+            "messaging.url",
+            "sentry.request.url",
+            "url",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.AUTO),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="https://example.com/index.html",
+        deprecation=DeprecationInfo(
+            replacement="url.full",
+            reason="Browsers send the same URL as the report's url, which is stored as url.full.",
+            status=DeprecationStatus.NORMALIZE,
+        ),
+        aliases=["url.full"],
         changelog=[
+            ChangelogEntry(
+                version="next", prs=[863], description="Deprecated in favor of url.full"
+            ),
             ChangelogEntry(version="0.27.0", prs=[691]),
         ],
     ),
     "integrity.report_only": AttributeMetadata(
         brief="Whether the integrity violation was generated by a report-only policy.",
         type=AttributeType.BOOLEAN,
-        keys=("integrity.report_only",),
+        keys=(
+            "browser.report.report_only",
+            "integrity.report_only",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example=True,
+        deprecation=DeprecationInfo(
+            replacement="browser.report.report_only", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["browser.report.report_only"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.report_only",
+            ),
             ChangelogEntry(version="0.27.0", prs=[691]),
         ],
     ),
@@ -25649,6 +26248,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",
@@ -25845,12 +26445,24 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "nel.elapsed_time": AttributeMetadata(
         brief="The elapsed number of milliseconds between the start of the resource fetch and when it was completed or aborted by the user agent.",
         type=AttributeType.INTEGER,
-        keys=("nel.elapsed_time",),
+        keys=(
+            "http.request.duration",
+            "nel.elapsed_time",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example=100,
+        deprecation=DeprecationInfo(
+            replacement="http.request.duration", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["http.request.duration"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of http.request.duration",
+            ),
             ChangelogEntry(version="0.4.0", prs=[228]),
             ChangelogEntry(version="0.1.0", prs=[68]),
         ],
@@ -25858,12 +26470,24 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "nel.phase": AttributeMetadata(
         brief='If request failed, the phase of its network error. If request succeeded, "application".',
         type=AttributeType.STRING,
-        keys=("nel.phase",),
+        keys=(
+            "browser.report.nel.phase",
+            "nel.phase",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="application",
+        deprecation=DeprecationInfo(
+            replacement="browser.report.nel.phase", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["browser.report.nel.phase"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.nel.phase",
+            ),
             ChangelogEntry(version="0.1.0", prs=[68, 127]),
         ],
     ),
@@ -25875,7 +26499,13 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="https://example.com/foo?bar=baz",
+        deprecation=DeprecationInfo(reason="Use http.request.header.referer instead."),
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of http.request.header.referer",
+            ),
             ChangelogEntry(version="0.1.0", prs=[68, 127]),
         ],
     ),
@@ -25883,6 +26513,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         brief="The sampling fraction used to determine if the request should be sampled.",
         type=AttributeType.DOUBLE,
         keys=(
+            "browser.report.nel.sampling_fraction",
             "nel.sampling_fraction",
             "nel.sampling_function",
         ),
@@ -25891,8 +26522,17 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         visibility=Visibility.PUBLIC,
         example=0.5,
         examples=[0.5],
-        aliases=["nel.sampling_function"],
+        deprecation=DeprecationInfo(
+            replacement="browser.report.nel.sampling_fraction",
+            status=DeprecationStatus.NORMALIZE,
+        ),
+        aliases=["nel.sampling_function", "browser.report.nel.sampling_fraction"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.nel.sampling_fraction",
+            ),
             ChangelogEntry(
                 version="0.26.0",
                 prs=[668],
@@ -25904,6 +26544,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         brief="The sampling function used to determine if the request should be sampled.",
         type=AttributeType.DOUBLE,
         keys=(
+            "browser.report.nel.sampling_fraction",
             "nel.sampling_fraction",
             "nel.sampling_function",
         ),
@@ -25912,12 +26553,16 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         visibility=Visibility.PUBLIC,
         example=0.5,
         deprecation=DeprecationInfo(
-            replacement="nel.sampling_fraction",
-            reason="The correct name of this attribute is nel.sampling_fraction",
+            replacement="browser.report.nel.sampling_fraction",
             status=DeprecationStatus.BACKFILL,
         ),
-        aliases=["nel.sampling_fraction"],
+        aliases=["nel.sampling_fraction", "browser.report.nel.sampling_fraction"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Replacement changed to browser.report.nel.sampling_fraction",
+            ),
             ChangelogEntry(
                 version="0.26.0",
                 prs=[668],
@@ -25930,12 +26575,24 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
     "nel.type": AttributeMetadata(
         brief='If request failed, the type of its network error. If request succeeded, "ok".',
         type=AttributeType.STRING,
-        keys=("nel.type",),
+        keys=(
+            "browser.report.subtype",
+            "nel.type",
+        ),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
         example="dns.unreachable",
+        deprecation=DeprecationInfo(
+            replacement="browser.report.subtype", status=DeprecationStatus.NORMALIZE
+        ),
+        aliases=["browser.report.subtype"],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Deprecated in favor of browser.report.subtype",
+            ),
             ChangelogEntry(version="0.1.0", prs=[68, 127]),
         ],
     ),
@@ -29459,6 +30116,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",
@@ -31485,6 +32143,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",
@@ -31499,8 +32158,14 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "aws.request.url",
             "messaging.url",
             "sentry.request.url",
+            "integrity.document_url",
         ],
         changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[863],
+                description="Added integrity.document_url as an alias",
+            ),
             ChangelogEntry(
                 version="0.35.0",
                 prs=[807],
@@ -31689,6 +32354,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             "url.full",
             "aws.request.url",
             "http.url",
+            "integrity.document_url",
             "messaging.url",
             "sentry.request.url",
             "url",

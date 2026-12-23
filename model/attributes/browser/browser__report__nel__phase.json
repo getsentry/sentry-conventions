@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.nel.phase",
+  "brief": "The phase of the request in which a network error occurred.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": ["application", "dns", "connection"],
+  "alias": ["nel.phase"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.nel.phase attribute"
+    }
+  ]
+}

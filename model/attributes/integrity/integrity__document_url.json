@@ -7,8 +7,19 @@
   },
   "is_in_otel": false,
   "example": "https://example.com/index.html",
+  "alias": ["url.full"],
+  "deprecation": {
+    "replacement": "url.full",
+    "reason": "Browsers send the same URL as the report's url, which is stored as url.full.",
+    "_status": "normalize"
+  },
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Deprecated in favor of url.full"
+    },
     {
       "version": "0.27.0",
       "prs": [691]

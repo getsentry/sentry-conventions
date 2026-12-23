@@ -995,6 +995,91 @@ export const SEARCH_BROWSER__PERFORMANCE__NAVIGATION__ACTIVATION_START =
 export const SEARCH_BROWSER__PERFORMANCE__TIME_ORIGIN = 'browser.performance.time_origin';
 
 /**
+ * Search name for {@link attributes.BROWSER_REPORT_BLOCKED_URL}. `browser.report.blocked_url`
+ */
+export const SEARCH_BROWSER__REPORT__BLOCKED_URL = 'browser.report.blocked_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_EFFECTIVE_POLICY}. `browser.report.coop.effective_policy`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__EFFECTIVE_POLICY = 'browser.report.coop.effective_policy';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_INITIAL_POPUP_URL}. `browser.report.coop.initial_popup_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__INITIAL_POPUP_URL = 'browser.report.coop.initial_popup_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_NEXT_RESPONSE_URL}. `browser.report.coop.next_response_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__NEXT_RESPONSE_URL = 'browser.report.coop.next_response_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OPENEE_URL}. `browser.report.coop.openee_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OPENEE_URL = 'browser.report.coop.openee_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OPENER_URL}. `browser.report.coop.opener_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OPENER_URL = 'browser.report.coop.opener_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_OTHER_DOCUMENT_URL}. `browser.report.coop.other_document_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__OTHER_DOCUMENT_URL = 'browser.report.coop.other_document_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_PREVIOUS_RESPONSE_URL}. `browser.report.coop.previous_response_url`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__PREVIOUS_RESPONSE_URL = 'browser.report.coop.previous_response_url';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_COOP_PROPERTY}. `browser.report.coop.property`
+ */
+export const SEARCH_BROWSER__REPORT__COOP__PROPERTY = 'browser.report.coop.property';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_EFFECTIVE_DIRECTIVE}. `browser.report.csp.effective_directive`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__EFFECTIVE_DIRECTIVE = 'browser.report.csp.effective_directive';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_ORIGINAL_POLICY}. `browser.report.csp.original_policy`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__ORIGINAL_POLICY = 'browser.report.csp.original_policy';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_CSP_SAMPLE}. `browser.report.csp.sample`
+ */
+export const SEARCH_BROWSER__REPORT__CSP__SAMPLE = 'browser.report.csp.sample';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_DESTINATION}. `browser.report.destination`
+ */
+export const SEARCH_BROWSER__REPORT__DESTINATION = 'browser.report.destination';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_NEL_PHASE}. `browser.report.nel.phase`
+ */
+export const SEARCH_BROWSER__REPORT__NEL__PHASE = 'browser.report.nel.phase';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_NEL_SAMPLING_FRACTION}. `browser.report.nel.sampling_fraction`
+ */
+export const SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION = 'browser.report.nel.sampling_fraction';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_REPORT_ONLY}. `browser.report.report_only`
+ */
+export const SEARCH_BROWSER__REPORT__REPORT_ONLY = 'browser.report.report_only';
+
+/**
+ * Search name for {@link attributes.BROWSER_REPORT_SUBTYPE}. `browser.report.subtype`
+ */
+export const SEARCH_BROWSER__REPORT__SUBTYPE = 'browser.report.subtype';
+
+/**
  * Search name for {@link attributes.BROWSER_REPORT_TYPE}. `browser.report.type`
  */
 export const SEARCH_BROWSER__REPORT__TYPE = 'browser.report.type';
@@ -2973,21 +3058,29 @@ export const SEARCH_INP = 'inp';
 
 /**
  * Search name for {@link attributes.INTEGRITY_BLOCKED_URL}. `integrity.blocked_url`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__BLOCKED_URL} (`browser.report.blocked_url`) instead
  */
 export const SEARCH_INTEGRITY__BLOCKED_URL = 'integrity.blocked_url';
 
 /**
  * Search name for {@link attributes.INTEGRITY_DESTINATION}. `integrity.destination`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__DESTINATION} (`browser.report.destination`) instead
  */
 export const SEARCH_INTEGRITY__DESTINATION = 'integrity.destination';
 
 /**
  * Search name for {@link attributes.INTEGRITY_DOCUMENT_URL}. `integrity.document_url`
+ *
+ * @deprecated Use {@link SEARCH_URL__FULL} (`url.full`) instead
  */
 export const SEARCH_INTEGRITY__DOCUMENT_URL = 'integrity.document_url';
 
 /**
  * Search name for {@link attributes.INTEGRITY_REPORT_ONLY}. `integrity.report_only`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__REPORT_ONLY} (`browser.report.report_only`) instead
  */
 export const SEARCH_INTEGRITY__REPORT_ONLY = 'integrity.report_only';
 
@@ -3793,33 +3886,43 @@ export const SEARCH_NAVIGATION__TYPE = 'navigation.type';
 
 /**
  * Search name for {@link attributes.NEL_ELAPSED_TIME}. `nel.elapsed_time`
+ *
+ * @deprecated Use {@link SEARCH_HTTP__REQUEST__DURATION} (`http.request.duration`) instead
  */
 export const SEARCH_NEL__ELAPSED_TIME = 'nel.elapsed_time';
 
 /**
  * Search name for {@link attributes.NEL_PHASE}. `nel.phase`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__PHASE} (`browser.report.nel.phase`) instead
  */
 export const SEARCH_NEL__PHASE = 'nel.phase';
 
 /**
  * Search name for {@link attributes.NEL_REFERRER}. `nel.referrer`
+ *
+ * @deprecated
  */
 export const SEARCH_NEL__REFERRER = 'nel.referrer';
 
 /**
  * Search name for {@link attributes.NEL_SAMPLING_FRACTION}. `nel.sampling_fraction`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION} (`browser.report.nel.sampling_fraction`) instead
  */
 export const SEARCH_NEL__SAMPLING_FRACTION = 'nel.sampling_fraction';
 
 /**
  * Search name for {@link attributes.NEL_SAMPLING_FUNCTION}. `nel.sampling_function`
  *
- * @deprecated Use {@link SEARCH_NEL__SAMPLING_FRACTION} (`nel.sampling_fraction`) instead
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION} (`browser.report.nel.sampling_fraction`) instead
  */
 export const SEARCH_NEL__SAMPLING_FUNCTION = 'nel.sampling_function';
 
 /**
  * Search name for {@link attributes.NEL_TYPE}. `nel.type`
+ *
+ * @deprecated Use {@link SEARCH_BROWSER__REPORT__SUBTYPE} (`browser.report.subtype`) instead
  */
 export const SEARCH_NEL__TYPE = 'nel.type';
 
@@ -6036,6 +6139,23 @@ export type AttributeSearchName =
   | typeof SEARCH_BROWSER__PAINT__TYPE
   | typeof SEARCH_BROWSER__PERFORMANCE__NAVIGATION__ACTIVATION_START
   | typeof SEARCH_BROWSER__PERFORMANCE__TIME_ORIGIN
+  | typeof SEARCH_BROWSER__REPORT__BLOCKED_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__EFFECTIVE_POLICY
+  | typeof SEARCH_BROWSER__REPORT__COOP__INITIAL_POPUP_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__NEXT_RESPONSE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OPENEE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OPENER_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__OTHER_DOCUMENT_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__PREVIOUS_RESPONSE_URL
+  | typeof SEARCH_BROWSER__REPORT__COOP__PROPERTY
+  | typeof SEARCH_BROWSER__REPORT__CSP__EFFECTIVE_DIRECTIVE
+  | typeof SEARCH_BROWSER__REPORT__CSP__ORIGINAL_POLICY
+  | typeof SEARCH_BROWSER__REPORT__CSP__SAMPLE
+  | typeof SEARCH_BROWSER__REPORT__DESTINATION
+  | typeof SEARCH_BROWSER__REPORT__NEL__PHASE
+  | typeof SEARCH_BROWSER__REPORT__NEL__SAMPLING_FRACTION
+  | typeof SEARCH_BROWSER__REPORT__REPORT_ONLY
+  | typeof SEARCH_BROWSER__REPORT__SUBTYPE
   | typeof SEARCH_BROWSER__REPORT__TYPE
   | typeof SEARCH_BROWSER__SCRIPT__INVOKER
   | typeof SEARCH_BROWSER__SCRIPT__INVOKER_TYPE
@@ -7857,7 +7977,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the AWS API request.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'aws.request_id': {
     canonicalName: 'aws.request_id',
@@ -8034,6 +8162,109 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     type: 'double',
     brief: "The browser's performance.timeOrigin timestamp representing the time when the pageload was initiated",
     deprecationChain: ['browser.performance.time_origin', 'performance.timeOrigin'],
+  },
+  'browser.report.blocked_url': {
+    canonicalName: 'browser.report.blocked_url',
+    type: 'string',
+    brief: 'The URL of the resource that the policy blocked, or would have blocked if it were enforced.',
+    deprecationChain: ['browser.report.blocked_url', 'integrity.blocked_url'],
+  },
+  'browser.report.coop.effective_policy': {
+    canonicalName: 'browser.report.coop.effective_policy',
+    type: 'string',
+    brief: 'The value the policy is set to.',
+    deprecationChain: ['browser.report.coop.effective_policy'],
+  },
+  'browser.report.coop.initial_popup_url': {
+    canonicalName: 'browser.report.coop.initial_popup_url',
+    type: 'string',
+    brief: 'The initial URL of the popup.',
+    deprecationChain: ['browser.report.coop.initial_popup_url'],
+  },
+  'browser.report.coop.next_response_url': {
+    canonicalName: 'browser.report.coop.next_response_url',
+    type: 'string',
+    brief: 'The URL of the page that was navigated to.',
+    deprecationChain: ['browser.report.coop.next_response_url'],
+  },
+  'browser.report.coop.openee_url': {
+    canonicalName: 'browser.report.coop.openee_url',
+    type: 'string',
+    brief: 'The URL of the opened window.',
+    deprecationChain: ['browser.report.coop.openee_url'],
+  },
+  'browser.report.coop.opener_url': {
+    canonicalName: 'browser.report.coop.opener_url',
+    type: 'string',
+    brief: 'The URL of the window that opened the new window.',
+    deprecationChain: ['browser.report.coop.opener_url'],
+  },
+  'browser.report.coop.other_document_url': {
+    canonicalName: 'browser.report.coop.other_document_url',
+    type: 'string',
+    brief: 'The URL of the other document involved in the access.',
+    deprecationChain: ['browser.report.coop.other_document_url'],
+  },
+  'browser.report.coop.previous_response_url': {
+    canonicalName: 'browser.report.coop.previous_response_url',
+    type: 'string',
+    brief: 'The URL of the page that was navigated away from.',
+    deprecationChain: ['browser.report.coop.previous_response_url'],
+  },
+  'browser.report.coop.property': {
+    canonicalName: 'browser.report.coop.property',
+    type: 'string',
+    brief: 'The window property that was accessed across a Cross-Origin-Opener-Policy boundary.',
+    deprecationChain: ['browser.report.coop.property'],
+  },
+  'browser.report.csp.effective_directive': {
+    canonicalName: 'browser.report.csp.effective_directive',
+    type: 'string',
+    brief: 'The directive that the violation falls under.',
+    deprecationChain: ['browser.report.csp.effective_directive'],
+  },
+  'browser.report.csp.original_policy': {
+    canonicalName: 'browser.report.csp.original_policy',
+    type: 'string',
+    brief: 'The full policy that was violated.',
+    deprecationChain: ['browser.report.csp.original_policy'],
+  },
+  'browser.report.csp.sample': {
+    canonicalName: 'browser.report.csp.sample',
+    type: 'string',
+    brief: 'The first characters of the code that caused the violation.',
+    deprecationChain: ['browser.report.csp.sample'],
+  },
+  'browser.report.destination': {
+    canonicalName: 'browser.report.destination',
+    type: 'string',
+    brief: 'What kind of resource the report is about.',
+    deprecationChain: ['browser.report.destination', 'integrity.destination'],
+  },
+  'browser.report.nel.phase': {
+    canonicalName: 'browser.report.nel.phase',
+    type: 'string',
+    brief: 'The phase of the request in which a network error occurred.',
+    deprecationChain: ['browser.report.nel.phase', 'nel.phase'],
+  },
+  'browser.report.nel.sampling_fraction': {
+    canonicalName: 'browser.report.nel.sampling_fraction',
+    type: 'double',
+    brief:
+      'The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.',
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
+  },
+  'browser.report.report_only': {
+    canonicalName: 'browser.report.report_only',
+    type: 'boolean',
+    brief: 'Whether the violated policy was report-only (true) or enforced (false).',
+    deprecationChain: ['browser.report.report_only', 'integrity.report_only'],
+  },
+  'browser.report.subtype': {
+    canonicalName: 'browser.report.subtype',
+    type: 'string',
+    brief: 'The kind of report within its report type, such as the type of a network error or COOP violation.',
+    deprecationChain: ['browser.report.subtype', 'nel.type'],
   },
   'browser.report.type': {
     canonicalName: 'browser.report.type',
@@ -10144,7 +10375,7 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'http.request.duration',
     type: 'integer',
     brief: 'The duration of a HTTP request, in milliseconds.',
-    deprecationChain: ['http.request.duration'],
+    deprecationChain: ['http.request.duration', 'nel.elapsed_time'],
   },
   'http.request.fetch_start': {
     canonicalName: 'http.request.fetch_start',
@@ -10401,7 +10632,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the resource that was fetched.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'http.user_agent': {
     canonicalName: 'user_agent.original',
@@ -10422,28 +10661,36 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['browser.web_vital.inp.value', 'inp'],
   },
   'integrity.blocked_url': {
-    canonicalName: 'integrity.blocked_url',
+    canonicalName: 'browser.report.blocked_url',
     type: 'string',
     brief: 'The URL of the resource blocked by the integrity policy.',
-    deprecationChain: ['integrity.blocked_url'],
+    deprecationChain: ['browser.report.blocked_url', 'integrity.blocked_url'],
   },
   'integrity.destination': {
-    canonicalName: 'integrity.destination',
+    canonicalName: 'browser.report.destination',
     type: 'string',
     brief: 'The destination type of the resource affected by the integrity policy.',
-    deprecationChain: ['integrity.destination'],
+    deprecationChain: ['browser.report.destination', 'integrity.destination'],
   },
   'integrity.document_url': {
-    canonicalName: 'integrity.document_url',
+    canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the document where the integrity violation occurred.',
-    deprecationChain: ['integrity.document_url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'integrity.report_only': {
-    canonicalName: 'integrity.report_only',
+    canonicalName: 'browser.report.report_only',
     type: 'boolean',
     brief: 'Whether the integrity violation was generated by a report-only policy.',
-    deprecationChain: ['integrity.report_only'],
+    deprecationChain: ['browser.report.report_only', 'integrity.report_only'],
   },
   'jsonrpc.protocol.version': {
     canonicalName: 'jsonrpc.protocol.version',
@@ -11268,7 +11515,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The connection string of the messaging broker.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   method: {
     canonicalName: 'http.request.method',
@@ -11339,41 +11594,42 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     deprecationChain: ['router.navigation.type', 'navigation.type', 'sentry.sveltekit.navigation.type'],
   },
   'nel.elapsed_time': {
-    canonicalName: 'nel.elapsed_time',
+    canonicalName: 'http.request.duration',
     type: 'integer',
     brief:
       'The elapsed number of milliseconds between the start of the resource fetch and when it was completed or aborted by the user agent.',
-    deprecationChain: ['nel.elapsed_time'],
+    deprecationChain: ['http.request.duration', 'nel.elapsed_time'],
   },
   'nel.phase': {
-    canonicalName: 'nel.phase',
+    canonicalName: 'browser.report.nel.phase',
     type: 'string',
     brief: 'If request failed, the phase of its network error. If request succeeded, "application".',
-    deprecationChain: ['nel.phase'],
+    deprecationChain: ['browser.report.nel.phase', 'nel.phase'],
   },
   'nel.referrer': {
     canonicalName: 'nel.referrer',
     type: 'string',
     brief: "request's referrer, as determined by the referrer policy associated with its client.",
+    deprecated: true,
     deprecationChain: ['nel.referrer'],
   },
   'nel.sampling_fraction': {
-    canonicalName: 'nel.sampling_fraction',
+    canonicalName: 'browser.report.nel.sampling_fraction',
     type: 'double',
     brief: 'The sampling fraction used to determine if the request should be sampled.',
-    deprecationChain: ['nel.sampling_fraction', 'nel.sampling_function'],
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'nel.sampling_function': {
-    canonicalName: 'nel.sampling_fraction',
+    canonicalName: 'browser.report.nel.sampling_fraction',
     type: 'double',
     brief: 'The sampling function used to determine if the request should be sampled.',
-    deprecationChain: ['nel.sampling_fraction', 'nel.sampling_function'],
+    deprecationChain: ['browser.report.nel.sampling_fraction', 'nel.sampling_fraction', 'nel.sampling_function'],
   },
   'nel.type': {
-    canonicalName: 'nel.type',
+    canonicalName: 'browser.report.subtype',
     type: 'string',
     brief: 'If request failed, the type of its network error. If request succeeded, "ok".',
-    deprecationChain: ['nel.type'],
+    deprecationChain: ['browser.report.subtype', 'nel.type'],
   },
   'net.host.ip': {
     canonicalName: 'network.local.address',
@@ -12501,7 +12757,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the resource that was fetched.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'sentry.runtime.name': {
     canonicalName: 'process.runtime.name',
@@ -13101,7 +13365,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the resource that was fetched.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'url.domain': {
     canonicalName: 'url.domain',
@@ -13121,7 +13393,15 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     canonicalName: 'url.full',
     type: 'string',
     brief: 'The URL of the resource that was fetched.',
-    deprecationChain: ['url.full', 'aws.request.url', 'http.url', 'messaging.url', 'sentry.request.url', 'url'],
+    deprecationChain: [
+      'url.full',
+      'aws.request.url',
+      'http.url',
+      'integrity.document_url',
+      'messaging.url',
+      'sentry.request.url',
+      'url',
+    ],
   },
   'url.path': {
     canonicalName: 'url.path',

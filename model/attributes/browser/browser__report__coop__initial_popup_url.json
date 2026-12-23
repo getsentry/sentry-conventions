@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.coop.initial_popup_url",
+  "brief": "The initial URL of the popup.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "examples": ["https://example.com/page"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.coop.initial_popup_url attribute"
+    }
+  ]
+}
