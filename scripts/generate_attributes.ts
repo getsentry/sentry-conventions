@@ -888,7 +888,7 @@ function writeToJava(parsedAttributes: ParsedAttribute[], outputFilePath: string
 }
 
 function javaConstant(name: string, value: string, doc: string, deprecationTag?: string): string {
-  const javadoc = deprecationTag ? `${doc}\n\n${deprecationTag}` : doc;
+  const javadoc = deprecationTag ? `${doc}\n${deprecationTag}` : doc;
   let content = '  /**\n';
   for (const line of javadoc.split('\n')) {
     content += line ? `   * ${line}\n` : '   *\n';
@@ -911,7 +911,7 @@ function getJavadoc(attributeJson: AttributeJson): string {
     details.push(...enum_values.map(({ value, brief }) => `- \`${value}\`${brief ? ` - ${brief}` : ''}`));
   }
 
-  return `${escapeJavadoc(brief)}\n\n<p>${details.map(escapeJavadoc).join('<br>\n')}`;
+  return `${escapeJavadoc(brief)}\n<p>${details.map(escapeJavadoc).join('<br>\n')}`;
 }
 
 // With `linkToBase`, the tag points to the `_BASE` constant of the replacement.
