@@ -863,12 +863,11 @@ function writeToJava(parsedAttributes: ParsedAttribute[], outputFilePath: string
   content += 'public final class SentryAttributes {\n\n';
   content += '  private SentryAttributes() {}\n';
 
-  for (const { file, attributeJson } of parsedAttributes) {
+  for (const { attributeJson } of parsedAttributes) {
     const { key, has_dynamic_suffix, deprecation } = attributeJson;
     const constantName = getConstantName(key, !!deprecation);
 
-    content += `\n  // Path: model/attributes/${file}\n`;
-    content += javaConstant(constantName, key, getJavadoc(attributeJson), getJavaDeprecationTag(deprecation));
+    content += `\n${javaConstant(constantName, key, getJavadoc(attributeJson), getJavaDeprecationTag(deprecation))}`;
 
     if (has_dynamic_suffix) {
       const baseName = `${constantName}_BASE`;
@@ -902,28 +901,14 @@ function javaConstant(name: string, value: string, doc: string, deprecationTag?:
   return content;
 }
 
-// Lists the same details, in the same order, as the Python docstrings.
+// Lists only what is needed to set the attribute: its type and its well-defined values.
 function getJavadoc(attributeJson: AttributeJson): string {
-  const { brief, type, apply_scrubbing, is_in_otel, enum_values, has_dynamic_suffix, alias } = attributeJson;
+  const { brief, type, enum_values } = attributeJson;
 
-  const details = [
-    `Type: ${type}`,
-    `Apply Scrubbing: ${apply_scrubbing.key}${apply_scrubbing.reason ? ` - ${apply_scrubbing.reason}` : ''}`,
-    `Defined in OTEL: ${is_in_otel ? 'Yes' : 'No'}`,
-    `Visibility: ${getVisibility(attributeJson)}`,
-  ];
+  const details = [`Type: ${type}`];
   if (enum_values && enum_values.length > 0) {
     details.push('Well-defined Values:');
     details.push(...enum_values.map(({ value, brief }) => `- \`${value}\`${brief ? ` - ${brief}` : ''}`));
-  }
-  if (has_dynamic_suffix) {
-    details.push('Has Dynamic Suffix: true');
-  }
-  if (alias && alias.length > 0) {
-    details.push(`Aliases: ${alias.join(', ')}`);
-  }
-  for (const example of getAttributeExamples(attributeJson) ?? []) {
-    details.push(`Example: ${JSON.stringify(example)}`);
   }
 
   return `${escapeJavadoc(brief)}\n\n<p>${details.map(escapeJavadoc).join('<br>\n')}`;
