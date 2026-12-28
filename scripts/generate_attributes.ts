@@ -901,7 +901,6 @@ function javaConstant(name: string, value: string, doc: string, deprecationTag?:
   return content;
 }
 
-// Lists only what is needed to set the attribute: its type and its well-defined values.
 function getJavadoc(attributeJson: AttributeJson): string {
   const { brief, type, enum_values } = attributeJson;
 
@@ -914,7 +913,6 @@ function getJavadoc(attributeJson: AttributeJson): string {
   return `${escapeJavadoc(brief)}\n<p>${details.map(escapeJavadoc).join('<br>\n')}`;
 }
 
-// With `linkToBase`, the tag points to the `_BASE` constant of the replacement.
 function getJavaDeprecationTag(deprecation: AttributeJson['deprecation'], linkToBase = false): string | undefined {
   if (!deprecation) {
     return undefined;
@@ -929,7 +927,6 @@ function getJavaDeprecationTag(deprecation: AttributeJson['deprecation'], linkTo
   return `@deprecated ${note}${reason ? ` - ${escapeJavadoc(reason)}` : ''}`;
 }
 
-// Javadoc is HTML, so a placeholder such as `<key>` would be read as a tag.
 function escapeJavadoc(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }

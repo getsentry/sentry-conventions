@@ -221,7 +221,6 @@ describe('generateAttributes', () => {
       const compactMetadataEnd = search.indexOf('\n};', compactMetadataStart);
       const compactMetadata = search.slice(compactMetadataStart, compactMetadataEnd);
 
-      // Both keys map to the same constant name, so the deprecated one gets an underscore prefix.
       const java = fs.readFileSync(javaOutputFilePath, 'utf8');
       expect(java).toContain('  public static final String AWS_REQUEST_ID = "aws.request_id";');
       expect(java).toContain('  @Deprecated\n  public static final String _AWS_REQUEST_ID = "aws.request.id";');
