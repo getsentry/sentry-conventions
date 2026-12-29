@@ -2,7 +2,7 @@
 
 Java string constants for the attribute names in the [Sentry Semantic Conventions](../README.md), generated from the shared convention definitions.
 
-The class is internal. It exists for the Sentry Java SDK, is marked `@ApiStatus.Internal`, and is not published yet.
+The class is internal. It exists for the Sentry Java SDK, is marked `@ApiStatus.Internal`, and is published to Maven Central as `io.sentry:sentry-conventions-java-internal`.
 
 ## Usage
 
@@ -51,4 +51,4 @@ yarn test:js test/generate_attributes.test.ts
 yarn build:java
 ```
 
-This compiles the class for Java 11 with warnings as errors, and builds the Javadoc. Use JDK 25, as CI does. It also runs as part of `yarn build` and in CI.
+This compiles the class for Java 11 with warnings as errors, and builds the Javadoc and the zip that a release publishes. Use JDK 25, as CI does. It also runs as part of `yarn build` and in CI.
