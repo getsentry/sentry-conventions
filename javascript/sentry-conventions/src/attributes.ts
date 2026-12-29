@@ -40,6 +40,8 @@ export type {
   NoulAnswer,
   ChoiceAnswer,
   ScoreAnswer,
+  Evidence,
+  EvidenceSource,
   BoxAnswer,
   Box,
   MultiChoiceAnswer,

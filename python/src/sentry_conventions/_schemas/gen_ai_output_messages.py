@@ -10,24 +10,12 @@ from typing_extensions import NotRequired
 from .shared.gen_ai_chat_message import ChatMessage
 
 
-class NoulAnswer(TypedDict):
-    type: Literal["noul"]
-    noul: float
-
-
-class ChoiceAnswer(TypedDict):
-    type: Literal["choice"]
-    choice: str
-    confidence: float
-    probabilities: dict[str, float]
-
-
-class ScoreAnswer(TypedDict):
-    type: Literal["score"]
-    score: float
-    confidence: float
-    legend: dict[str, str | dict[str, Any] | list[Any]]
-    probabilities: dict[str, float]
+class EvidenceSource(TypedDict):
+    start: NotRequired[int]
+    end: NotRequired[int]
+    message: NotRequired[int]
+    block: NotRequired[int | None]
+    path: NotRequired[list[str | int]]
 
 
 class Box(TypedDict):
@@ -49,6 +37,15 @@ class RefusalAnswer(TypedDict):
 
 
 ExtractSpan: TypeAlias = list[int]
+
+
+class Evidence(TypedDict):
+    text: str
+    start: NotRequired[int]
+    end: NotRequired[int]
+    score: NotRequired[float]
+    sources: NotRequired[list[EvidenceSource]]
+    native_sources: NotRequired[list[EvidenceSource]]
 
 
 class BoxAnswer(TypedDict):
@@ -96,6 +93,36 @@ class ExtractAnswer(TypedDict):
     spell_confidence: NotRequired[float]
 
 
+class NoulAnswer(TypedDict):
+    type: Literal["noul"]
+    noul: float
+    confidence: NotRequired[float]
+    evidence: NotRequired[list[Evidence]]
+
+
+class ChoiceAnswer(TypedDict):
+    type: Literal["choice"]
+    choice: str
+    confidence: NotRequired[float]
+    probabilities: NotRequired[dict[str, float]]
+    evidence: NotRequired[list[Evidence]]
+
+
+class ScoreAnswer(TypedDict):
+    type: Literal["score"]
+    score: float
+    confidence: NotRequired[float]
+    legend: NotRequired[dict[str, str | dict[str, Any] | list[Any]]]
+    probabilities: NotRequired[dict[str, float]]
+    evidence: NotRequired[list[Evidence]]
+
+
+class ExtractResponse(TypedDict):
+    answers: dict[str, ExtractAnswer]
+    truncated: NotRequired[bool]
+    state_text: NotRequired[str]
+
+
 Answer: TypeAlias = (
     NoulAnswer
     | ChoiceAnswer
@@ -105,12 +132,6 @@ Answer: TypeAlias = (
     | RefusalAnswer
     | ExtractAnswer
 )
-
-
-class ExtractResponse(TypedDict):
-    answers: dict[str, ExtractAnswer]
-    truncated: NotRequired[bool]
-    state_text: NotRequired[str]
 
 
 class DecideResponse(TypedDict):
