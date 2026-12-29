@@ -27,6 +27,22 @@ The package exports:
 - `@sentry/conventions/attributes/search`: contains constants and metadata for the names exposed in Sentry search
 - `attributes.Attributes`: represents a bag of typed attributes
 - `op`: contains constants for span operations used in Sentry
+- `@sentry/conventions/name`: contains the span name templates of each span operation, and `getSpanName` to build a span's name from its attributes
+- `@sentry/conventions/description`: contains the span description templates of each span operation, and `getSpanDescription` to build a span's description from its attributes
+
+## Span Names and Descriptions
+
+`getSpanName` and `getSpanDescription` build a span's name or description the same way Relay does. They use the first template for the span's op whose attributes are all set, and return `undefined` for ops without templates:
+
+```ts
+import { getSpanName } from '@sentry/conventions/name';
+
+getSpanName('http.server', { 'http.request.method': 'GET', 'http.route': '/users/:id' });
+// 'GET /users/:id'
+
+getSpanName('db', {});
+// 'Database operation'
+```
 
 ## Attribute Key Chains
 

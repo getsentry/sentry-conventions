@@ -13,7 +13,14 @@ export type OutputMessages = ChatMessage[] | [DecideResponse] | [ExtractResponse
 /**
  * An answer whose type matches the corresponding question.
  */
-export type Answer = NoulAnswer | ChoiceAnswer | ScoreAnswer;
+export type Answer =
+  | NoulAnswer
+  | ChoiceAnswer
+  | ScoreAnswer
+  | BoxAnswer
+  | MultiChoiceAnswer
+  | RefusalAnswer
+  | ExtractAnswer;
 /**
  * Represents a [start, end] pair of character offsets into state, or into state_text if the provider returns it. The end offset is exclusive.
  *
@@ -45,6 +52,68 @@ export interface NoulAnswer {
    * Probability of a yes answer or a true statement, from 0 to 1. Values near 1 favor yes or true, values near 0 favor no or false, and values near 0.5 indicate uncertainty.
    */
   noul: number;
+  /**
+   * Confidence in the answer, from 0 to 1. Higher values indicate greater certainty. Not all providers return it.
+   */
+  confidence?: number;
+  /**
+   * Passages of the input that support the answer. Not all providers return it.
+   */
+  evidence?: Evidence[];
+}
+/**
+ * A passage of the input that supports an answer.
+ */
+export interface Evidence {
+  /**
+   * The text of the passage.
+   */
+  text: string;
+  /**
+   * The start offset of the passage in the text the model read.
+   */
+  start?: number;
+  /**
+   * The exclusive end offset of the passage in the text the model read.
+   */
+  end?: number;
+  /**
+   * How strongly the passage supports the answer.
+   */
+  score?: number;
+  /**
+   * Where the passage is in the state.
+   */
+  sources?: EvidenceSource[];
+  /**
+   * Where the passage is in the state as the caller passed it, before the provider normalized it.
+   */
+  native_sources?: EvidenceSource[];
+}
+/**
+ * A span of the input that supports an answer.
+ */
+export interface EvidenceSource {
+  /**
+   * The start offset of the span.
+   */
+  start?: number;
+  /**
+   * The exclusive end offset of the span.
+   */
+  end?: number;
+  /**
+   * The index of the message that holds the span, when the state is a list of messages.
+   */
+  message?: number;
+  /**
+   * The index of the content block that holds the span, when the message has several.
+   */
+  block?: number | null;
+  /**
+   * The path to the value that holds the span, when the state is structured.
+   */
+  path?: (string | number)[];
 }
 /**
  * The selected choice, confidence, and probabilities for a choice question.
@@ -59,15 +128,19 @@ export interface ChoiceAnswer {
    */
   choice: string;
   /**
-   * Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review.
+   * Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review. Not all providers return it.
    */
-  confidence: number;
+  confidence?: number;
   /**
-   * Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1.
+   * Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.
    */
-  probabilities: {
+  probabilities?: {
     [k: string]: number;
   };
+  /**
+   * Passages of the input that support the answer. Not all providers return it.
+   */
+  evidence?: Evidence[];
 }
 /**
  * An expected score with its rubric, confidence, and score-level probabilities.
@@ -82,13 +155,13 @@ export interface ScoreAnswer {
    */
   score: number;
   /**
-   * Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review.
+   * Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review. Not all providers return it.
    */
-  confidence: number;
+  confidence?: number;
   /**
-   * The requested criteria mapped to their score levels, so you can interpret the score.
+   * The requested criteria mapped to their score levels, so you can interpret the score. Not all providers return it.
    */
-  legend: {
+  legend?: {
     [k: string]:
       | string
       | {
@@ -97,37 +170,89 @@ export interface ScoreAnswer {
       | unknown[];
   };
   /**
-   * Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1.
+   * Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.
    */
-  probabilities: {
+  probabilities?: {
+    [k: string]: number;
+  };
+  /**
+   * Passages of the input that support the answer. Not all providers return it.
+   */
+  evidence?: Evidence[];
+}
+/**
+ * The bounding box of what a box question asked to locate.
+ */
+export interface BoxAnswer {
+  /**
+   * Identifies a bounding box answer.
+   */
+  type: 'box';
+  box: Box;
+  /**
+   * Confidence in the box, from 0 to 1.
+   */
+  confidence?: number;
+}
+/**
+ * A bounding box in the coordinates of the image.
+ */
+export interface Box {
+  /**
+   * The top edge of the box.
+   */
+  top: number;
+  /**
+   * The left edge of the box.
+   */
+  left: number;
+  /**
+   * The bottom edge of the box.
+   */
+  bottom: number;
+  /**
+   * The right edge of the box.
+   */
+  right: number;
+}
+/**
+ * The selected choices of a multi choice question.
+ */
+export interface MultiChoiceAnswer {
+  /**
+   * Identifies a selection of any number of the requested choices.
+   */
+  type: 'multi_choice';
+  /**
+   * The names of the selected choices.
+   */
+  choices: string[];
+  /**
+   * Confidence in the selection, from 0 to 1.
+   */
+  confidence?: number;
+  /**
+   * Probability that each choice in criteria applies, keyed by choice name, from 0 to 1.
+   */
+  probabilities?: {
     [k: string]: number;
   };
 }
 /**
- * Represents the response of a `gen_ai.extract` operation: the response body as the provider returned it, without the model and the usage. The array holds exactly one such response.
+ * The model declined to answer the question.
  */
-export interface ExtractResponse {
+export interface RefusalAnswer {
   /**
-   * One answer for each field in the input, keyed by field name.
+   * Identifies a refused question.
    */
-  answers: {
-    [k: string]: ExtractAnswer;
-  };
-  /**
-   * Whether an answer is incomplete or invalid. Not all providers return it. Leave the key out when the provider does not return it.
-   */
-  truncated?: boolean;
-  /**
-   * The text that the spans index into, if the provider returns it.
-   */
-  state_text?: string;
+  type: 'refusal';
 }
 /**
  * Represents the answer for one field. The field type sets which keys the provider returns.
  */
 export interface ExtractAnswer {
   /**
-   * The type of the field.
+   * The type of the field, or for an answer of `gen_ai.decide`, the type of its question, such as `extract_text`.
    */
   type: string;
   /**
@@ -211,9 +336,9 @@ export interface ExtractAnswer {
    */
   retry_input_tokens?: number;
   /**
-   * The source of the answer.
+   * The source of the answer. Answers of `gen_ai.decide` use `state`, `image` or `document`.
    */
-  source?: 'input' | 'image' | 'readout';
+  source?: 'input' | 'image' | 'readout' | 'state' | 'document';
   /**
    * The unit of a duration value.
    */
@@ -246,4 +371,27 @@ export interface ExtractAnswer {
   steps?: {
     [k: string]: unknown;
   }[];
+  /**
+   * The confidence, from 0 to 1, that the value is spelled as in the input.
+   */
+  spell_confidence?: number;
+}
+/**
+ * Represents the response of a `gen_ai.extract` operation: the response body as the provider returned it, without the model and the usage. The array holds exactly one such response.
+ */
+export interface ExtractResponse {
+  /**
+   * One answer for each field in the input, keyed by field name.
+   */
+  answers: {
+    [k: string]: ExtractAnswer;
+  };
+  /**
+   * Whether an answer is incomplete or invalid. Not all providers return it. Leave the key out when the provider does not return it.
+   */
+  truncated?: boolean;
+  /**
+   * The text that the spans index into, if the provider returns it.
+   */
+  state_text?: string;
 }

@@ -1,0 +1,112 @@
+{
+  "openapi": "3.2.1",
+  "info": {
+    "title": "Common Span Attributes",
+    "description": "Attributes that SDKs attach to every span. See https://develop.sentry.dev/sdk/telemetry/spans/#common-attribute-keys.",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "CommonSpanAttributes": {
+        "description": "Attributes that SDKs attach to every span. Relay MAY reject a span without the required attributes. Empty attributes MUST be omitted.",
+        "properties": {
+          "sentry.segment.name": {
+            "description": "The name of the segment that this span belongs to.",
+            "type": "string"
+          },
+          "sentry.segment.id": {
+            "description": "The span ID of the segment that this span belongs to.",
+            "type": "string"
+          },
+          "sentry.trace_lifecycle": {
+            "description": "The trace lifecycle mode of the SDK.",
+            "type": "string",
+            "const": "stream"
+          },
+          "sentry.sdk.name": {
+            "description": "The name of the SDK that sent the span.",
+            "type": "string"
+          },
+          "sentry.sdk.version": {
+            "description": "The version of the SDK that sent the span.",
+            "type": "string"
+          },
+          "sentry.origin": {
+            "description": "The origin of the instrumentation that created the span.",
+            "type": "string"
+          },
+          "sentry.platform": {
+            "description": "The platform of the SDK that sent the span.",
+            "type": "string"
+          },
+          "user_agent.original": {
+            "description": "The full, unmodified user agent string of the client that made the request.",
+            "type": "string"
+          },
+          "sentry.op": {
+            "description": "The operation of the span. MUST be set on spans from automatic instrumentation. MAY be set on spans that users start manually.",
+            "type": "string"
+          },
+          "sentry.segment.name.source": {
+            "description": "The source of the segment name. MUST be set on segment spans. MUST NOT be set on other spans.",
+            "type": "string"
+          },
+          "sentry.release": {
+            "description": "The release version of the application. Set if the SDK has a release, set by the user or detected automatically.",
+            "type": "string"
+          },
+          "sentry.environment": {
+            "description": "The environment of the application. Set if the SDK has an environment, set by the user or by default.",
+            "type": "string"
+          },
+          "sentry.is_localhost": {
+            "description": "Whether the application runs on localhost. Set by browser and backend SDKs.",
+            "type": "boolean"
+          },
+          "sentry.profiler_id": {
+            "description": "The ID of the continuous profiler. Set only while a profiling session runs.",
+            "type": "string"
+          },
+          "sentry.replay_id": {
+            "description": "The ID of the active replay. Set only while a replay is active.",
+            "type": "string"
+          },
+          "os.name": {
+            "description": "The name of the operating system. Set if the platform makes it available.",
+            "type": "string"
+          },
+          "browser.name": {
+            "description": "The name of the browser. Set by browser SDKs if available.",
+            "type": "string"
+          },
+          "user.id": {
+            "description": "The ID of the user. Set if user data is available and the `userInfo` option allows it.",
+            "type": "string"
+          },
+          "user.email": {
+            "description": "The email address of the user. Set if user data is available and the `userInfo` option allows it.",
+            "type": "string"
+          },
+          "user.ip_address": {
+            "description": "The IP address of the user. Set if user data is available and the `userInfo` option allows it.",
+            "type": "string"
+          },
+          "user.name": {
+            "description": "The username of the user. Set if user data is available and the `userInfo` option allows it.",
+            "type": "string"
+          },
+          "thread.id": {
+            "description": "The ID of the current thread. Set on platforms that expose thread information.",
+            "type": "integer"
+          },
+          "thread.name": {
+            "description": "The name of the current thread. Set on platforms that expose thread information.",
+            "type": "string"
+          }
+        },
+        "required": ["sentry.segment.name", "sentry.segment.id"],
+        "type": "object"
+      }
+    }
+  }
+}

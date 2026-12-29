@@ -13569,7 +13569,9 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["starting", "steady_state"],
         changelog=[
             ChangelogEntry(
-                version="next", prs=[842], description="Added app.start_phase attribute"
+                version="0.39.0",
+                prs=[842],
+                description="Added app.start_phase attribute",
             ),
         ],
         additional_context=["Not set when the SDK does not know the app start end."],
@@ -19750,7 +19752,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         aliases=["ai.texts", "ai.prompt.messages", "gen_ai.prompt", "ai.prompt"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.39.0",
                 prs=[855],
                 description="Accept score level `descriptions` on `gen_ai.decide` score questions.",
             ),
@@ -31691,7 +31693,7 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         examples=["/users/{id}", "/users/:id", "/about"],
         changelog=[
             ChangelogEntry(
-                version="next",
+                version="0.39.0",
                 prs=[856],
                 description="Allowed proxies and middleware that run before routing to set it",
             ),

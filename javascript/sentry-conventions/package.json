@@ -1,7 +1,7 @@
 {
   "name": "@sentry/conventions",
   "license": "MIT",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "exports": {
     ".": {
       "import": "./dist/index.mjs",
@@ -22,6 +22,18 @@
     "./op": {
       "import": "./dist/op.mjs",
       "require": "./dist/op.cjs"
+    },
+    "./client": {
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.cjs"
+    },
+    "./name": {
+      "import": "./dist/name.mjs",
+      "require": "./dist/name.cjs"
+    },
+    "./description": {
+      "import": "./dist/description.mjs",
+      "require": "./dist/description.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -46,7 +58,13 @@
     "metrics.js",
     "metrics.d.ts",
     "op.js",
-    "op.d.ts"
+    "op.d.ts",
+    "client.js",
+    "client.d.ts",
+    "name.js",
+    "name.d.ts",
+    "description.js",
+    "description.d.ts"
   ],
   "repository": {
     "type": "git",
