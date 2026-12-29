@@ -66,6 +66,18 @@
           },
           {
             "$ref": "#/components/schemas/ScoreAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/BoxAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/MultiChoiceAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/RefusalAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/ExtractAnswer"
           }
         ]
       },
@@ -80,6 +92,17 @@
           "noul": {
             "description": "Probability of a yes answer or a true statement, from 0 to 1. Values near 1 favor yes or true, values near 0 favor no or false, and values near 0.5 indicate uncertainty.",
             "type": "number"
+          },
+          "confidence": {
+            "description": "Confidence in the answer, from 0 to 1. Higher values indicate greater certainty. Not all providers return it.",
+            "type": "number"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
           }
         },
         "additionalProperties": false,
@@ -99,19 +122,26 @@
             "type": "string"
           },
           "confidence": {
-            "description": "Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review.",
+            "description": "Confidence in the selected choice, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain selections for review. Not all providers return it.",
             "type": "number"
           },
           "probabilities": {
             "additionalProperties": {
               "type": "number"
             },
-            "description": "Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1.",
+            "description": "Probability of each choice in criteria, keyed by choice name, from 0 to 1. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.",
             "type": "object"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
           }
         },
         "additionalProperties": false,
-        "required": ["type", "choice", "confidence", "probabilities"],
+        "required": ["type", "choice"],
         "type": "object"
       },
       "ScoreAnswer": {
@@ -127,7 +157,7 @@
             "type": "number"
           },
           "confidence": {
-            "description": "Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review.",
+            "description": "Confidence in the score, from 0 to 1. Higher values indicate greater certainty; use lower values to flag uncertain ratings for review. Not all providers return it.",
             "type": "number"
           },
           "legend": {
@@ -144,19 +174,196 @@
                 }
               ]
             },
-            "description": "The requested criteria mapped to their score levels, so you can interpret the score.",
+            "description": "The requested criteria mapped to their score levels, so you can interpret the score. Not all providers return it.",
             "type": "object"
           },
           "probabilities": {
             "additionalProperties": {
               "type": "number"
             },
-            "description": "Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1.",
+            "description": "Probability of each score level, from 0 to 1, using the same keys as legend. Shows how likely the alternatives are; values sum to approximately 1. Not all providers return it.",
+            "type": "object"
+          },
+          "evidence": {
+            "description": "Passages of the input that support the answer. Not all providers return it.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type", "score"],
+        "type": "object"
+      },
+      "Evidence": {
+        "description": "A passage of the input that supports an answer.",
+        "properties": {
+          "text": {
+            "description": "The text of the passage.",
+            "type": "string"
+          },
+          "start": {
+            "description": "The start offset of the passage in the text the model read.",
+            "type": "integer"
+          },
+          "end": {
+            "description": "The exclusive end offset of the passage in the text the model read.",
+            "type": "integer"
+          },
+          "score": {
+            "description": "How strongly the passage supports the answer.",
+            "type": "number"
+          },
+          "sources": {
+            "description": "Where the passage is in the state.",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSource"
+            },
+            "type": "array"
+          },
+          "native_sources": {
+            "description": "Where the passage is in the state as the caller passed it, before the provider normalized it.",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSource"
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["text"],
+        "type": "object"
+      },
+      "EvidenceSource": {
+        "description": "A span of the input that supports an answer.",
+        "properties": {
+          "start": {
+            "description": "The start offset of the span.",
+            "type": "integer"
+          },
+          "end": {
+            "description": "The exclusive end offset of the span.",
+            "type": "integer"
+          },
+          "message": {
+            "description": "The index of the message that holds the span, when the state is a list of messages.",
+            "type": "integer"
+          },
+          "block": {
+            "description": "The index of the content block that holds the span, when the message has several.",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "path": {
+            "description": "The path to the value that holds the span, when the state is structured.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "BoxAnswer": {
+        "description": "The bounding box of what a box question asked to locate.",
+        "properties": {
+          "type": {
+            "const": "box",
+            "description": "Identifies a bounding box answer.",
+            "type": "string"
+          },
+          "box": {
+            "$ref": "#/components/schemas/Box"
+          },
+          "confidence": {
+            "description": "Confidence in the box, from 0 to 1.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type", "box"],
+        "type": "object"
+      },
+      "Box": {
+        "description": "A bounding box in the coordinates of the image.",
+        "properties": {
+          "top": {
+            "description": "The top edge of the box.",
+            "type": "number"
+          },
+          "left": {
+            "description": "The left edge of the box.",
+            "type": "number"
+          },
+          "bottom": {
+            "description": "The bottom edge of the box.",
+            "type": "number"
+          },
+          "right": {
+            "description": "The right edge of the box.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["top", "left", "bottom", "right"],
+        "type": "object"
+      },
+      "MultiChoiceAnswer": {
+        "description": "The selected choices of a multi choice question.",
+        "properties": {
+          "type": {
+            "const": "multi_choice",
+            "description": "Identifies a selection of any number of the requested choices.",
+            "type": "string"
+          },
+          "choices": {
+            "description": "The names of the selected choices.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "confidence": {
+            "description": "Confidence in the selection, from 0 to 1.",
+            "type": "number"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Probability that each choice in criteria applies, keyed by choice name, from 0 to 1.",
             "type": "object"
           }
         },
         "additionalProperties": false,
-        "required": ["type", "score", "confidence", "legend", "probabilities"],
+        "required": ["type", "choices"],
+        "type": "object"
+      },
+      "RefusalAnswer": {
+        "description": "The model declined to answer the question.",
+        "properties": {
+          "type": {
+            "const": "refusal",
+            "description": "Identifies a refused question.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
         "type": "object"
       },
       "ExtractResponse": {
@@ -187,7 +394,7 @@
         "description": "Represents the answer for one field. The field type sets which keys the provider returns.",
         "properties": {
           "type": {
-            "description": "The type of the field.",
+            "description": "The type of the field, or for an answer of `gen_ai.decide`, the type of its question, such as `extract_text`.",
             "type": "string"
           },
           "value": {
@@ -324,8 +531,8 @@
             "type": "integer"
           },
           "source": {
-            "description": "The source of the answer.",
-            "enum": ["input", "image", "readout"],
+            "description": "The source of the answer. Answers of `gen_ai.decide` use `state`, `image` or `document`.",
+            "enum": ["input", "image", "readout", "state", "document"],
             "type": "string"
           },
           "unit": {
@@ -392,6 +599,10 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "spell_confidence": {
+            "description": "The confidence, from 0 to 1, that the value is spelled as in the input.",
+            "type": "number"
           }
         },
         "additionalProperties": false,

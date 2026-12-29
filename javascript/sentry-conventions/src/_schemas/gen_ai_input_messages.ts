@@ -13,7 +13,14 @@ export type InputMessages = ChatMessage[] | [DecideRequest] | [ExtractRequest];
 /**
  * A question about the supplied content.
  */
-export type Question = NoulQuestion | ChoiceQuestion | ScoreQuestion;
+export type Question =
+  | NoulQuestion
+  | ChoiceQuestion
+  | ScoreQuestion
+  | BoxQuestion
+  | MultiChoiceQuestion
+  | PredicateQuestion
+  | DecideExtractQuestion;
 /**
  * The type of a field.
  */
@@ -165,6 +172,149 @@ export interface ScoreQuestion {
   descriptions?: {
     [k: string]: string;
   };
+}
+/**
+ * A question that locates something in an image of the content and answers with its bounding box.
+ */
+export interface BoxQuestion {
+  /**
+   * Identifies a question answered with a bounding box.
+   */
+  type: 'box';
+  /**
+   * What the model should locate.
+   */
+  instructions?:
+    | string
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | null;
+}
+/**
+ * A question that selects every option that applies from the choices you define.
+ */
+export interface MultiChoiceQuestion {
+  /**
+   * Identifies a question that selects any number of the choices in criteria.
+   */
+  type: 'multi_choice';
+  /**
+   * What the model should decide when choosing options.
+   */
+  instructions?:
+    | string
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | null;
+  /**
+   * Choice names and descriptions of when each applies. A choice without a description is interpreted by its name alone.
+   */
+  criteria?: {
+    [k: string]:
+      | string
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | null;
+  };
+}
+/**
+ * A statement about the content, answered like a yes/no question with the probability that it is true.
+ */
+export interface PredicateQuestion {
+  /**
+   * Identifies a statement to evaluate.
+   */
+  type: 'predicate';
+  /**
+   * The statement to evaluate.
+   */
+  instructions?:
+    | string
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | null;
+  /**
+   * Criteria clarifying when the statement is true or false.
+   */
+  criteria?: NoulCriteria | null;
+}
+/**
+ * A question that extracts a typed value, or a list of them, from the content.
+ */
+export interface DecideExtractQuestion {
+  /**
+   * The type of the value to extract. Types starting with `multi_` extract a list.
+   */
+  type:
+    | 'extract_text'
+    | 'extract_number'
+    | 'extract_date'
+    | 'extract_datetime'
+    | 'extract_time'
+    | 'extract_duration'
+    | 'extract_estimate'
+    | 'extract_forecast'
+    | 'multi_extract_text'
+    | 'multi_extract_number'
+    | 'multi_extract_date';
+  /**
+   * What the value is.
+   */
+  instructions?: string;
+  criteria?: DecideExtractCriteria;
+}
+/**
+ * Constraints on an extracted value. The question type sets which keys apply.
+ */
+export interface DecideExtractCriteria {
+  /**
+   * The probability of null, from 0 to 1, above which the answer is null.
+   */
+  null_threshold?: number;
+  /**
+   * The unit of the value, such as `USD` or `days`.
+   */
+  unit?: string;
+  /**
+   * Whether the value must be an integer.
+   */
+  integer?: boolean;
+  /**
+   * The number of decimal places of the value.
+   */
+  decimals?: number;
+  /**
+   * The lowest value of an estimate or forecast.
+   */
+  min?: number | string;
+  /**
+   * The highest value of an estimate or forecast.
+   */
+  max?: number | string;
+  /**
+   * The scale of an estimate or forecast, such as `linear` or `log`.
+   */
+  scale?: string;
+  /**
+   * The step between the values of an estimate or forecast.
+   */
+  step?: number | string;
+  /**
+   * The number of steps of a forecast.
+   */
+  horizon?: number;
+  /**
+   * The time between the steps of a forecast, such as `month`.
+   */
+  interval?: string;
 }
 /**
  * Represents the request of a `gen_ai.extract` operation: the request body as the caller passed it, without the model. Keys that the caller did not set are left out. The array holds exactly one such request.

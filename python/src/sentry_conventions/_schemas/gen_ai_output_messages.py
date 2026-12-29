@@ -10,30 +10,48 @@ from typing_extensions import NotRequired
 from .shared.gen_ai_chat_message import ChatMessage
 
 
-class NoulAnswer(TypedDict):
-    type: Literal["noul"]
-    noul: float
+class EvidenceSource(TypedDict):
+    start: NotRequired[int]
+    end: NotRequired[int]
+    message: NotRequired[int]
+    block: NotRequired[int | None]
+    path: NotRequired[list[str | int]]
 
 
-class ChoiceAnswer(TypedDict):
-    type: Literal["choice"]
-    choice: str
-    confidence: float
-    probabilities: dict[str, float]
+class Box(TypedDict):
+    top: float
+    left: float
+    bottom: float
+    right: float
 
 
-class ScoreAnswer(TypedDict):
-    type: Literal["score"]
-    score: float
-    confidence: float
-    legend: dict[str, str | dict[str, Any] | list[Any]]
-    probabilities: dict[str, float]
+class MultiChoiceAnswer(TypedDict):
+    type: Literal["multi_choice"]
+    choices: list[str]
+    confidence: NotRequired[float]
+    probabilities: NotRequired[dict[str, float]]
+
+
+class RefusalAnswer(TypedDict):
+    type: Literal["refusal"]
 
 
 ExtractSpan: TypeAlias = list[int]
 
 
-Answer: TypeAlias = NoulAnswer | ChoiceAnswer | ScoreAnswer
+class Evidence(TypedDict):
+    text: str
+    start: NotRequired[int]
+    end: NotRequired[int]
+    score: NotRequired[float]
+    sources: NotRequired[list[EvidenceSource]]
+    native_sources: NotRequired[list[EvidenceSource]]
+
+
+class BoxAnswer(TypedDict):
+    type: Literal["box"]
+    box: Box
+    confidence: NotRequired[float]
 
 
 class ExtractAnswer(TypedDict):
@@ -62,7 +80,7 @@ class ExtractAnswer(TypedDict):
     failure_reason: NotRequired[str]
     null_recovered: NotRequired[bool]
     retry_input_tokens: NotRequired[int]
-    source: NotRequired[Literal["input", "image", "readout"]]
+    source: NotRequired[Literal["input", "image", "readout", "state", "document"]]
     unit: NotRequired[str]
     mean: NotRequired[float | str]
     median: NotRequired[float | str]
@@ -72,16 +90,52 @@ class ExtractAnswer(TypedDict):
     p_above: NotRequired[float]
     quantiles: NotRequired[list[Any]]
     steps: NotRequired[list[dict[str, Any]]]
+    spell_confidence: NotRequired[float]
 
 
-class DecideResponse(TypedDict):
-    answers: dict[str, Answer]
+class NoulAnswer(TypedDict):
+    type: Literal["noul"]
+    noul: float
+    confidence: NotRequired[float]
+    evidence: NotRequired[list[Evidence]]
+
+
+class ChoiceAnswer(TypedDict):
+    type: Literal["choice"]
+    choice: str
+    confidence: NotRequired[float]
+    probabilities: NotRequired[dict[str, float]]
+    evidence: NotRequired[list[Evidence]]
+
+
+class ScoreAnswer(TypedDict):
+    type: Literal["score"]
+    score: float
+    confidence: NotRequired[float]
+    legend: NotRequired[dict[str, str | dict[str, Any] | list[Any]]]
+    probabilities: NotRequired[dict[str, float]]
+    evidence: NotRequired[list[Evidence]]
 
 
 class ExtractResponse(TypedDict):
     answers: dict[str, ExtractAnswer]
     truncated: NotRequired[bool]
     state_text: NotRequired[str]
+
+
+Answer: TypeAlias = (
+    NoulAnswer
+    | ChoiceAnswer
+    | ScoreAnswer
+    | BoxAnswer
+    | MultiChoiceAnswer
+    | RefusalAnswer
+    | ExtractAnswer
+)
+
+
+class DecideResponse(TypedDict):
+    answers: dict[str, Answer]
 
 
 OutputMessages: TypeAlias = (
