@@ -2101,6 +2101,11 @@ export const SEARCH_GEN_AI__CONTEXT__WINDOW_SIZE = 'gen_ai.context.window_size';
 export const SEARCH_GEN_AI__CONVERSATION__ID = 'gen_ai.conversation.id';
 
 /**
+ * Search name for {@link attributes.GEN_AI_CONVERSATION_TITLE}. `gen_ai.conversation.title`
+ */
+export const SEARCH_GEN_AI__CONVERSATION__TITLE = 'gen_ai.conversation.title';
+
+/**
  * Search name for {@link attributes.GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS}. `gen_ai.cost.cache_creation.input_tokens`
  */
 export const SEARCH_GEN_AI__COST__CACHE_CREATION__INPUT_TOKENS = 'gen_ai.cost.cache_creation.input_tokens';
@@ -6243,6 +6248,7 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__CONTEXT__UTILIZATION
   | typeof SEARCH_GEN_AI__CONTEXT__WINDOW_SIZE
   | typeof SEARCH_GEN_AI__CONVERSATION__ID
+  | typeof SEARCH_GEN_AI__CONVERSATION__TITLE
   | typeof SEARCH_GEN_AI__COST__CACHE_CREATION__INPUT_TOKENS
   | typeof SEARCH_GEN_AI__COST__CACHE_READ__INPUT_TOKENS
   | typeof SEARCH_GEN_AI__COST__INPUT_TOKENS
@@ -9297,6 +9303,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief:
       'The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.',
     deprecationChain: ['gen_ai.conversation.id'],
+  },
+  'gen_ai.conversation.title': {
+    canonicalName: 'gen_ai.conversation.title',
+    type: 'string',
+    brief:
+      'The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.',
+    deprecationChain: ['gen_ai.conversation.title'],
   },
   'gen_ai.cost.cache_creation.input_tokens': {
     canonicalName: 'gen_ai.cost.cache_creation.input_tokens',
