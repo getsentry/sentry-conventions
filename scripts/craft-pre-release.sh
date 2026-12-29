@@ -40,3 +40,10 @@ cd $ROOT_DIR
 cd python
 
 uv version "$NEW_VERSION"
+
+# ==================== JAVA ====================
+
+cd $ROOT_DIR
+cd java
+
+perl -pi -e "s/^version=.*$/version=${NEW_VERSION}/" gradle.properties

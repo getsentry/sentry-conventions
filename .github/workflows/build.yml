@@ -91,6 +91,7 @@ jobs:
           path: |
             javascript/**/*.tgz
             python/**/*.whl
+            java/build/distributions/*.zip
             model/**/*.tgz
           if-no-files-found: error
 
