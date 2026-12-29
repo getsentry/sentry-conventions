@@ -35,6 +35,8 @@ export type {
   NoulAnswer,
   ChoiceAnswer,
   ScoreAnswer,
+  Evidence,
+  EvidenceSource,
   ExtractResponse,
   ExtractAnswer,
   ExtractSpan,
