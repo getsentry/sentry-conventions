@@ -28,6 +28,36 @@ class ScoreQuestion(TypedDict):
     descriptions: NotRequired[dict[str, str]]
 
 
+class BoxQuestion(TypedDict):
+    type: Literal["box"]
+    instructions: NotRequired[str | dict[str, Any] | list[Any] | None]
+
+
+class MultiChoiceQuestion(TypedDict):
+    type: Literal["multi_choice"]
+    instructions: NotRequired[str | dict[str, Any] | list[Any] | None]
+    criteria: NotRequired[dict[str, str | dict[str, Any] | list[Any] | None]]
+
+
+class PredicateQuestion(TypedDict):
+    type: Literal["predicate"]
+    instructions: NotRequired[str | dict[str, Any] | list[Any] | None]
+    criteria: NotRequired[NoulCriteria | None]
+
+
+class DecideExtractCriteria(TypedDict):
+    null_threshold: NotRequired[float]
+    unit: NotRequired[str]
+    integer: NotRequired[bool]
+    decimals: NotRequired[int]
+    min: NotRequired[float | str]
+    max: NotRequired[float | str]
+    scale: NotRequired[str]
+    step: NotRequired[float | str]
+    horizon: NotRequired[int]
+    interval: NotRequired[str]
+
+
 ExtractFieldType: TypeAlias = Literal[
     "text",
     "number",
@@ -49,6 +79,24 @@ class NoulQuestion(TypedDict):
     type: Literal["noul"]
     instructions: NotRequired[str | dict[str, Any] | list[Any] | None]
     criteria: NotRequired[NoulCriteria | None]
+
+
+class DecideExtractQuestion(TypedDict):
+    type: Literal[
+        "extract_text",
+        "extract_number",
+        "extract_date",
+        "extract_datetime",
+        "extract_time",
+        "extract_duration",
+        "extract_estimate",
+        "extract_forecast",
+        "multi_extract_text",
+        "multi_extract_number",
+        "multi_extract_date",
+    ]
+    instructions: NotRequired[str]
+    criteria: NotRequired[DecideExtractCriteria]
 
 
 class ExtractField(TypedDict):
@@ -82,7 +130,15 @@ class ExtractField(TypedDict):
     ]
 
 
-Question: TypeAlias = NoulQuestion | ChoiceQuestion | ScoreQuestion
+Question: TypeAlias = (
+    NoulQuestion
+    | ChoiceQuestion
+    | ScoreQuestion
+    | BoxQuestion
+    | MultiChoiceQuestion
+    | PredicateQuestion
+    | DecideExtractQuestion
+)
 
 
 class ExtractRequest(TypedDict):

@@ -18,6 +18,24 @@ class EvidenceSource(TypedDict):
     path: NotRequired[list[str | int]]
 
 
+class Box(TypedDict):
+    top: float
+    left: float
+    bottom: float
+    right: float
+
+
+class MultiChoiceAnswer(TypedDict):
+    type: Literal["multi_choice"]
+    choices: list[str]
+    confidence: NotRequired[float]
+    probabilities: NotRequired[dict[str, float]]
+
+
+class RefusalAnswer(TypedDict):
+    type: Literal["refusal"]
+
+
 ExtractSpan: TypeAlias = list[int]
 
 
@@ -28,6 +46,12 @@ class Evidence(TypedDict):
     score: NotRequired[float]
     sources: NotRequired[list[EvidenceSource]]
     native_sources: NotRequired[list[EvidenceSource]]
+
+
+class BoxAnswer(TypedDict):
+    type: Literal["box"]
+    box: Box
+    confidence: NotRequired[float]
 
 
 class ExtractAnswer(TypedDict):
@@ -56,7 +80,7 @@ class ExtractAnswer(TypedDict):
     failure_reason: NotRequired[str]
     null_recovered: NotRequired[bool]
     retry_input_tokens: NotRequired[int]
-    source: NotRequired[Literal["input", "image", "readout"]]
+    source: NotRequired[Literal["input", "image", "readout", "state", "document"]]
     unit: NotRequired[str]
     mean: NotRequired[float | str]
     median: NotRequired[float | str]
@@ -66,6 +90,7 @@ class ExtractAnswer(TypedDict):
     p_above: NotRequired[float]
     quantiles: NotRequired[list[Any]]
     steps: NotRequired[list[dict[str, Any]]]
+    spell_confidence: NotRequired[float]
 
 
 class NoulAnswer(TypedDict):
@@ -98,7 +123,15 @@ class ExtractResponse(TypedDict):
     state_text: NotRequired[str]
 
 
-Answer: TypeAlias = NoulAnswer | ChoiceAnswer | ScoreAnswer
+Answer: TypeAlias = (
+    NoulAnswer
+    | ChoiceAnswer
+    | ScoreAnswer
+    | BoxAnswer
+    | MultiChoiceAnswer
+    | RefusalAnswer
+    | ExtractAnswer
+)
 
 
 class DecideResponse(TypedDict):

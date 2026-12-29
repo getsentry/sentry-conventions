@@ -78,6 +78,18 @@
           },
           {
             "$ref": "#/components/schemas/ScoreQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/BoxQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/MultiChoiceQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/PredicateQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/DecideExtractQuestion"
           }
         ]
       },
@@ -265,6 +277,227 @@
         },
         "additionalProperties": false,
         "required": ["type"],
+        "type": "object"
+      },
+      "BoxQuestion": {
+        "description": "A question that locates something in an image of the content and answers with its bounding box.",
+        "properties": {
+          "type": {
+            "const": "box",
+            "description": "Identifies a question answered with a bounding box.",
+            "type": "string"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the model should locate."
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
+        "type": "object"
+      },
+      "MultiChoiceQuestion": {
+        "description": "A question that selects every option that applies from the choices you define.",
+        "properties": {
+          "type": {
+            "const": "multi_choice",
+            "description": "Identifies a question that selects any number of the choices in criteria.",
+            "type": "string"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the model should decide when choosing options."
+          },
+          "criteria": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "Choice names and descriptions of when each applies. A choice without a description is interpreted by its name alone.",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
+        "type": "object"
+      },
+      "PredicateQuestion": {
+        "description": "A statement about the content, answered like a yes/no question with the probability that it is true.",
+        "properties": {
+          "type": {
+            "const": "predicate",
+            "description": "Identifies a statement to evaluate.",
+            "type": "string"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The statement to evaluate."
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NoulCriteria"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Criteria clarifying when the statement is true or false."
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
+        "type": "object"
+      },
+      "DecideExtractQuestion": {
+        "description": "A question that extracts a typed value, or a list of them, from the content.",
+        "properties": {
+          "type": {
+            "enum": [
+              "extract_text",
+              "extract_number",
+              "extract_date",
+              "extract_datetime",
+              "extract_time",
+              "extract_duration",
+              "extract_estimate",
+              "extract_forecast",
+              "multi_extract_text",
+              "multi_extract_number",
+              "multi_extract_date"
+            ],
+            "description": "The type of the value to extract. Types starting with `multi_` extract a list.",
+            "type": "string"
+          },
+          "instructions": {
+            "description": "What the value is.",
+            "type": "string"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/DecideExtractCriteria"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["type"],
+        "type": "object"
+      },
+      "DecideExtractCriteria": {
+        "description": "Constraints on an extracted value. The question type sets which keys apply.",
+        "properties": {
+          "null_threshold": {
+            "description": "The probability of null, from 0 to 1, above which the answer is null.",
+            "type": "number"
+          },
+          "unit": {
+            "description": "The unit of the value, such as `USD` or `days`.",
+            "type": "string"
+          },
+          "integer": {
+            "description": "Whether the value must be an integer.",
+            "type": "boolean"
+          },
+          "decimals": {
+            "description": "The number of decimal places of the value.",
+            "type": "integer"
+          },
+          "min": {
+            "description": "The lowest value of an estimate or forecast.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "max": {
+            "description": "The highest value of an estimate or forecast.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "scale": {
+            "description": "The scale of an estimate or forecast, such as `linear` or `log`.",
+            "type": "string"
+          },
+          "step": {
+            "description": "The step between the values of an estimate or forecast.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "horizon": {
+            "description": "The number of steps of a forecast.",
+            "type": "integer"
+          },
+          "interval": {
+            "description": "The time between the steps of a forecast, such as `month`.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
         "type": "object"
       },
       "ExtractRequest": {
