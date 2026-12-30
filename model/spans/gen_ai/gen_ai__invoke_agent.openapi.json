@@ -1,0 +1,62 @@
+{
+  "openapi": "3.2.1",
+  "info": {
+    "title": "GenAI Invoke Agent Span",
+    "description": "Describes agent invocation span.",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "InvokeAgentSpanAttributes": {
+        "description": "Attributes of a gen_ai.invoke_agent span.",
+        "allOf": [
+          {
+            "$ref": "../common.openapi.json#/components/schemas/CommonSpanAttributes"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sentry.op": {
+                "type": "string",
+                "const": "gen_ai.invoke_agent"
+              },
+              "gen_ai.operation.name": {
+                "type": "string",
+                "const": "invoke_agent"
+              },
+              "gen_ai.agent.name": {
+                "type": "string"
+              },
+              "gen_ai.pipeline.name": {
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__input__messages.openapi.json#/components/schemas/InputMessages"
+                }
+              },
+              "gen_ai.system_instructions": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__system_instructions.openapi.json#/components/schemas/SystemInstructions"
+                }
+              },
+              "gen_ai.output.messages": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__output__messages.openapi.json#/components/schemas/OutputMessages"
+                }
+              }
+            },
+            "required": ["sentry.op", "gen_ai.operation.name"]
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    }
+  }
+}
