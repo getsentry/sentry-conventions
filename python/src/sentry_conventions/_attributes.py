@@ -4451,6 +4451,19 @@ class ATTRIBUTE:
     Example: "Weekly dependency update"
     """
 
+    # Path: model/attributes/gen_ai/gen_ai__conversation__tree.json
+    GEN_AI_CONVERSATION_TREE = "gen_ai.conversation.tree"
+    """The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY"
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf"
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh"
+    """
+
     # Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
     GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS = "gen_ai.cost.cache_creation.input_tokens"
     """The cost of input tokens written to cache in USD.
@@ -19528,6 +19541,27 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
                 version="next",
                 prs=[864],
                 description="Added gen_ai.conversation.title attribute",
+            ),
+        ],
+    ),
+    "gen_ai.conversation.tree": AttributeMetadata(
+        brief="The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.",
+        type=AttributeType.STRING,
+        keys=("gen_ai.conversation.tree",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="conv_5j66UpCpwteGg4YSxUnt7lPY",
+        examples=[
+            "conv_5j66UpCpwteGg4YSxUnt7lPY",
+            "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf",
+            "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[880],
+                description="Added gen_ai.conversation.tree attribute",
             ),
         ],
     ),
