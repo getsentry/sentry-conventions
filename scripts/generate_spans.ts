@@ -8,7 +8,7 @@ import { TS_BANNER_COMMENT, stripRootReferenceComments } from './generate_attrib
 type SpanSchema = {
   $ref?: string;
   allOf?: SpanSchema[];
-  properties?: Record<string, { $ref?: string; contentSchema?: { $ref: string } }>;
+  properties?: Record<string, { $ref?: string; tsType?: string; contentSchema?: { $ref: string } }>;
 };
 type Schemas = Record<string, SpanSchema>;
 
@@ -41,7 +41,7 @@ export async function generateSpans() {
         if (!contentSchema) continue;
         const refUrl = new URL(contentSchema.$ref, pathToFileURL(openapiFile));
         const refFile = fileURLToPath(refUrl);
-        properties[key] = { $ref: `${refFile}${refUrl.hash}` };
+        properties[key] = { $ref: `${refFile}${refUrl.hash}`, tsType: path.basename(refUrl.hash) };
         valueTypes.set(path.basename(refUrl.hash), {
           refFile,
           modulePath: path

@@ -1,0 +1,138 @@
+{
+  "openapi": "3.2.1",
+  "info": {
+    "title": "GenAI AI Client Span",
+    "description": "Describes AI client span.",
+    "version": "0.1.0"
+  },
+  "components": {
+    "schemas": {
+      "AIClientSpanAttributes": {
+        "description": "Attributes of a gen_ai.chat, gen_ai.generate_content or gen_ai.text_completion span.",
+        "allOf": [
+          {
+            "$ref": "../common.openapi.json#/components/schemas/CommonSpanAttributes"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sentry.op": {
+                "type": "string",
+                "enum": ["gen_ai.chat", "gen_ai.generate_content", "gen_ai.text_completion"]
+              },
+              "gen_ai.operation.name": {
+                "type": "string",
+                "enum": ["chat", "generate_content", "text_completion"]
+              },
+              "gen_ai.provider.name": {
+                "type": "string"
+              },
+              "gen_ai.conversation.id": {
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "type": "string"
+              },
+              "gen_ai.pipeline.name": {
+                "type": "string"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.request.seed": {
+                "type": "integer"
+              },
+              "gen_ai.request.frequency_penalty": {
+                "type": "number"
+              },
+              "gen_ai.request.presence_penalty": {
+                "type": "number"
+              },
+              "gen_ai.request.temperature": {
+                "type": "number"
+              },
+              "gen_ai.request.top_p": {
+                "type": "number"
+              },
+              "gen_ai.request.top_k": {
+                "type": "integer"
+              },
+              "gen_ai.request.reasoning.level": {
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__input__messages.openapi.json#/components/schemas/InputMessages"
+                }
+              },
+              "gen_ai.tool.definitions": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__tool__definitions.openapi.json#/components/schemas/ToolDefinitions"
+                }
+              },
+              "gen_ai.request.model": {
+                "type": "string"
+              },
+              "gen_ai.system_instructions": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__system_instructions.openapi.json#/components/schemas/SystemInstructions"
+                }
+              },
+              "gen_ai.output.messages": {
+                "type": "string",
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "../../../schemas/gen_ai__output__messages.openapi.json#/components/schemas/OutputMessages"
+                }
+              },
+              "gen_ai.response.id": {
+                "type": "string"
+              },
+              "gen_ai.response.model": {
+                "type": "string"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gen_ai.response.streaming": {
+                "type": "boolean"
+              },
+              "gen_ai.response.time_to_first_chunk": {
+                "type": "number"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.usage.reasoning.output_tokens": {
+                "type": "integer"
+              },
+              "gen_ai.usage.total_tokens": {
+                "type": "integer"
+              }
+            },
+            "required": ["sentry.op", "gen_ai.operation.name"]
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    }
+  }
+}
