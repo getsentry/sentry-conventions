@@ -12,6 +12,15 @@ targets:
   - name: pypi
     includeNames: /sentry_conventions.*\.whl$/
 
+  # Maven Central Release Target
+  - name: maven
+    includeNames: /^sentry-conventions-java-internal-.*\.zip$/
+    mavenCliPath: mvn
+    mavenSettingsPath: java/maven-settings.xml
+    mavenRepoId: ossrh-staging-api
+    mavenRepoUrl: https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/
+    android: false
+
   # Google Cloud Storage Target
   # TODO: Uncomment this when we have a bucket for the model conventions json
   # - name: gcs
