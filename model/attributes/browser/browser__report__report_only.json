@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.report_only",
+  "brief": "Whether the violated policy was report-only (true) or enforced (false).",
+  "type": "boolean",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": [true],
+  "alias": ["integrity.report_only"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.report_only attribute"
+    }
+  ]
+}

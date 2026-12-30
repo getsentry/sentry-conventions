@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.blocked_url",
+  "brief": "The URL of the resource that the policy blocked, or would have blocked if it were enforced.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "examples": ["https://example.com/app.js"],
+  "alias": ["integrity.blocked_url"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.blocked_url attribute"
+    }
+  ]
+}

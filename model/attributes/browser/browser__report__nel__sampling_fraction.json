@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.nel.sampling_fraction",
+  "brief": "The fraction of requests that the reporting policy samples. If the report is about a successful request, this is the fraction for successful requests, otherwise the fraction for failed requests.",
+  "type": "double",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": [0.01],
+  "alias": ["nel.sampling_fraction", "nel.sampling_function"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.nel.sampling_fraction attribute"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.coop.opener_url",
+  "brief": "The URL of the window that opened the new window.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "auto"
+  },
+  "is_in_otel": false,
+  "examples": ["https://example.com/page"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.coop.opener_url attribute"
+    }
+  ]
+}

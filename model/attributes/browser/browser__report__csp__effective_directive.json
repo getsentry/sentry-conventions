@@ -1,0 +1,18 @@
+{
+  "key": "browser.report.csp.effective_directive",
+  "brief": "The directive that the violation falls under.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": ["img-src", "script-src-elem"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.csp.effective_directive attribute"
+    }
+  ]
+}

@@ -7,8 +7,18 @@
   },
   "is_in_otel": false,
   "example": "dns.unreachable",
+  "alias": ["browser.report.subtype"],
+  "deprecation": {
+    "replacement": "browser.report.subtype",
+    "_status": "normalize"
+  },
   "visibility": "public",
   "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Deprecated in favor of browser.report.subtype"
+    },
     {
       "version": "0.1.0",
       "prs": [68, 127]

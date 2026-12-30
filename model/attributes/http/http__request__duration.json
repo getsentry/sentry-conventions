@@ -6,10 +6,16 @@
     "key": "manual"
   },
   "is_in_otel": false,
+  "alias": ["nel.elapsed_time"],
   "visibility": "public",
   "examples": [5000],
   "additional_context": ["This attribute is set by Relay."],
   "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added nel.elapsed_time as an alias"
+    },
     {
       "version": "0.28.0",
       "prs": [697],

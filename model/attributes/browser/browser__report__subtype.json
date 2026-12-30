@@ -1,0 +1,19 @@
+{
+  "key": "browser.report.subtype",
+  "brief": "The kind of report within its report type, such as the type of a network error or COOP violation.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "examples": ["http.error", "navigation-to-response", "corp"],
+  "alias": ["nel.type"],
+  "visibility": "public",
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [863],
+      "description": "Added browser.report.subtype attribute"
+    }
+  ]
+}
