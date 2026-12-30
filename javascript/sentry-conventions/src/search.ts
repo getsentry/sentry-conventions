@@ -2106,6 +2106,11 @@ export const SEARCH_GEN_AI__CONVERSATION__ID = 'gen_ai.conversation.id';
 export const SEARCH_GEN_AI__CONVERSATION__TITLE = 'gen_ai.conversation.title';
 
 /**
+ * Search name for {@link attributes.GEN_AI_CONVERSATION_TREE}. `gen_ai.conversation.tree`
+ */
+export const SEARCH_GEN_AI__CONVERSATION__TREE = 'gen_ai.conversation.tree';
+
+/**
  * Search name for {@link attributes.GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS}. `gen_ai.cost.cache_creation.input_tokens`
  */
 export const SEARCH_GEN_AI__COST__CACHE_CREATION__INPUT_TOKENS = 'gen_ai.cost.cache_creation.input_tokens';
@@ -6249,6 +6254,7 @@ export type AttributeSearchName =
   | typeof SEARCH_GEN_AI__CONTEXT__WINDOW_SIZE
   | typeof SEARCH_GEN_AI__CONVERSATION__ID
   | typeof SEARCH_GEN_AI__CONVERSATION__TITLE
+  | typeof SEARCH_GEN_AI__CONVERSATION__TREE
   | typeof SEARCH_GEN_AI__COST__CACHE_CREATION__INPUT_TOKENS
   | typeof SEARCH_GEN_AI__COST__CACHE_READ__INPUT_TOKENS
   | typeof SEARCH_GEN_AI__COST__INPUT_TOKENS
@@ -9310,6 +9316,13 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
     brief:
       'The human-readable title of the conversation, set by the application. If it changes during the conversation, the latest value applies.',
     deprecationChain: ['gen_ai.conversation.title'],
+  },
+  'gen_ai.conversation.tree': {
+    canonicalName: 'gen_ai.conversation.tree',
+    type: 'string',
+    brief:
+      'The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.',
+    deprecationChain: ['gen_ai.conversation.tree'],
   },
   'gen_ai.cost.cache_creation.input_tokens': {
     canonicalName: 'gen_ai.cost.cache_creation.input_tokens',

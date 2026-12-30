@@ -4451,6 +4451,19 @@ class ATTRIBUTE:
     Example: "Weekly dependency update"
     """
 
+    # Path: model/attributes/gen_ai/gen_ai__conversation__tree.json
+    GEN_AI_CONVERSATION_TREE = "gen_ai.conversation.tree"
+    """The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.
+
+    Type: str
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: public
+    Example: "conv_root"
+    Example: "conv_root~conv_child"
+    Example: "conv_root~conv_child~conv_grandchild"
+    """
+
     # Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
     GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS = "gen_ai.cost.cache_creation.input_tokens"
     """The cost of input tokens written to cache in USD.
@@ -19528,6 +19541,27 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
                 version="next",
                 prs=[864],
                 description="Added gen_ai.conversation.title attribute",
+            ),
+        ],
+    ),
+    "gen_ai.conversation.tree": AttributeMetadata(
+        brief="The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.",
+        type=AttributeType.STRING,
+        keys=("gen_ai.conversation.tree",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.PUBLIC,
+        example="conv_root",
+        examples=[
+            "conv_root",
+            "conv_root~conv_child",
+            "conv_root~conv_child~conv_grandchild",
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next",
+                prs=[880],
+                description="Added gen_ai.conversation.tree attribute",
             ),
         ],
     ),

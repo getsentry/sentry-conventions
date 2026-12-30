@@ -8386,6 +8386,29 @@ export const GEN_AI_CONVERSATION_TITLE = 'gen_ai.conversation.title';
  */
 export type GEN_AI_CONVERSATION_TITLE_TYPE = string;
 
+// Path: model/attributes/gen_ai/gen_ai__conversation__tree.json
+
+/**
+ * The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID. `gen_ai.conversation.tree`
+ *
+ * Attribute Value Type: `string` {@link GEN_AI_CONVERSATION_TREE_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example "conv_root"
+ * @example "conv_root~conv_child"
+ * @example "conv_root~conv_child~conv_grandchild"
+ */
+export const GEN_AI_CONVERSATION_TREE = 'gen_ai.conversation.tree';
+
+/**
+ * Type for {@link GEN_AI_CONVERSATION_TREE} gen_ai.conversation.tree
+ */
+export type GEN_AI_CONVERSATION_TREE_TYPE = string;
+
 // Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
 
 /**
@@ -23381,6 +23404,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'gen_ai.context.window_size': 'integer',
   'gen_ai.conversation.id': 'string',
   'gen_ai.conversation.title': 'string',
+  'gen_ai.conversation.tree': 'string',
   'gen_ai.cost.cache_creation.input_tokens': 'double',
   'gen_ai.cost.cache_read.input_tokens': 'double',
   'gen_ai.cost.input_tokens': 'double',
@@ -24395,6 +24419,7 @@ export type AttributeName =
   | typeof GEN_AI_CONTEXT_WINDOW_SIZE
   | typeof GEN_AI_CONVERSATION_ID
   | typeof GEN_AI_CONVERSATION_TITLE
+  | typeof GEN_AI_CONVERSATION_TREE
   | typeof GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS
   | typeof GEN_AI_COST_CACHE_READ_INPUT_TOKENS
   | typeof GEN_AI_COST_INPUT_TOKENS
@@ -31063,6 +31088,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'Refund for a duplicate charge',
     examples: ['Refund for a duplicate charge', 'Weekly dependency update'],
     changelog: [{ version: 'next', prs: [864], description: 'Added gen_ai.conversation.title attribute' }],
+  },
+  'gen_ai.conversation.tree': {
+    brief:
+      'The path of conversation IDs from the root conversation down to the current one, joined by `~`. Within an ID, `%` is encoded as `%25` and `~` as `%7E`. A root conversation sets it to its own ID.',
+    type: 'string',
+    keys: ['gen_ai.conversation.tree'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 'conv_root',
+    examples: ['conv_root', 'conv_root~conv_child', 'conv_root~conv_child~conv_grandchild'],
+    changelog: [{ version: 'next', prs: [880], description: 'Added gen_ai.conversation.tree attribute' }],
   },
   'gen_ai.cost.cache_creation.input_tokens': {
     brief: 'The cost of input tokens written to cache in USD.',
@@ -42799,6 +42838,7 @@ export type Attributes = {
   [GEN_AI_CONTEXT_WINDOW_SIZE]?: GEN_AI_CONTEXT_WINDOW_SIZE_TYPE;
   [GEN_AI_CONVERSATION_ID]?: GEN_AI_CONVERSATION_ID_TYPE;
   [GEN_AI_CONVERSATION_TITLE]?: GEN_AI_CONVERSATION_TITLE_TYPE;
+  [GEN_AI_CONVERSATION_TREE]?: GEN_AI_CONVERSATION_TREE_TYPE;
   [GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS]?: GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS_TYPE;
   [GEN_AI_COST_CACHE_READ_INPUT_TOKENS]?: GEN_AI_COST_CACHE_READ_INPUT_TOKENS_TYPE;
   [GEN_AI_COST_INPUT_TOKENS]?: GEN_AI_COST_INPUT_TOKENS_TYPE;
