@@ -4444,6 +4444,27 @@ export const BROWSER_WEB_VITAL_TTFB_VALUE = 'browser.web_vital.ttfb.value';
  */
 export type BROWSER_WEB_VITAL_TTFB_VALUE_TYPE = number;
 
+// Path: model/attributes/cache_creation_tokens.json
+
+/**
+ * The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `cache_creation_tokens`
+ *
+ * Attribute Value Type: `number` {@link CACHE_CREATION_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example 20
+ */
+export const CACHE_CREATION_TOKENS = 'cache_creation_tokens';
+
+/**
+ * Type for {@link CACHE_CREATION_TOKENS} cache_creation_tokens
+ */
+export type CACHE_CREATION_TOKENS_TYPE = number;
+
 // Path: model/attributes/cache/cache__hit.json
 
 /**
@@ -4551,6 +4572,27 @@ export const CACHE_OPERATION = 'cache.operation';
  * Type for {@link CACHE_OPERATION} cache.operation
  */
 export type CACHE_OPERATION_TYPE = string;
+
+// Path: model/attributes/cache_read_tokens.json
+
+/**
+ * The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `cache_read_tokens`
+ *
+ * Attribute Value Type: `number` {@link CACHE_READ_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example 50
+ */
+export const CACHE_READ_TOKENS = 'cache_read_tokens';
+
+/**
+ * Type for {@link CACHE_READ_TOKENS} cache_read_tokens
+ */
+export type CACHE_READ_TOKENS_TYPE = number;
 
 // Path: model/attributes/cache/cache__tags.json
 
@@ -11962,6 +12004,27 @@ export const INP = 'inp';
  */
 export type INP_TYPE = number;
 
+// Path: model/attributes/input_tokens.json
+
+/**
+ * The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache. `input_tokens`
+ *
+ * Attribute Value Type: `number` {@link INPUT_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example 100
+ */
+export const INPUT_TOKENS = 'input_tokens';
+
+/**
+ * Type for {@link INPUT_TOKENS} input_tokens
+ */
+export type INPUT_TOKENS_TYPE = number;
+
 // Path: model/attributes/integrity/integrity__blocked_url.json
 
 /**
@@ -16070,6 +16133,27 @@ export const OTEL_STATUS_DESCRIPTION = 'otel.status_description';
  * Type for {@link OTEL_STATUS_DESCRIPTION} otel.status_description
  */
 export type OTEL_STATUS_DESCRIPTION_TYPE = string;
+
+// Path: model/attributes/output_tokens.json
+
+/**
+ * The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. `output_tokens`
+ *
+ * Attribute Value Type: `number` {@link OUTPUT_TOKENS_TYPE}
+ *
+ * Apply Scrubbing: manual
+ *
+ * Attribute defined in OTEL: No
+ * Visibility: public
+ *
+ * @example 130
+ */
+export const OUTPUT_TOKENS = 'output_tokens';
+
+/**
+ * Type for {@link OUTPUT_TOKENS} output_tokens
+ */
+export type OUTPUT_TOKENS_TYPE = number;
 
 // Path: model/attributes/page/page__server_rendering__age.json
 
@@ -23203,11 +23287,13 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'browser.web_vital.lcp.value': 'double',
   'browser.web_vital.ttfb.request_time': 'double',
   'browser.web_vital.ttfb.value': 'double',
+  cache_creation_tokens: 'integer',
   'cache.hit': 'boolean',
   'cache.item_age': 'integer',
   'cache.item_size': 'integer',
   'cache.key': 'string[]',
   'cache.operation': 'string',
+  cache_read_tokens: 'integer',
   'cache.tags': 'string[]',
   'cache.ttl': 'integer',
   'cache.write': 'boolean',
@@ -23537,6 +23623,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'http.user_agent': 'string',
   id: 'string',
   inp: 'double',
+  input_tokens: 'integer',
   'integrity.blocked_url': 'string',
   'integrity.destination': 'string',
   'integrity.document_url': 'string',
@@ -23722,6 +23809,7 @@ export const ATTRIBUTE_TYPE: Record<string, AttributeType> = {
   'otel.scope.version': 'string',
   'otel.status_code': 'string',
   'otel.status_description': 'string',
+  output_tokens: 'integer',
   'page.server_rendering.age': 'integer',
   'page.server_rendering.type': 'string',
   'params.<key>': 'string',
@@ -24217,11 +24305,13 @@ export type AttributeName =
   | typeof BROWSER_WEB_VITAL_LCP_VALUE
   | typeof BROWSER_WEB_VITAL_TTFB_REQUEST_TIME
   | typeof BROWSER_WEB_VITAL_TTFB_VALUE
+  | typeof CACHE_CREATION_TOKENS
   | typeof CACHE_HIT
   | typeof CACHE_ITEM_AGE
   | typeof CACHE_ITEM_SIZE
   | typeof CACHE_KEY
   | typeof CACHE_OPERATION
+  | typeof CACHE_READ_TOKENS
   | typeof CACHE_TAGS
   | typeof CACHE_TTL
   | typeof CACHE_WRITE
@@ -24551,6 +24641,7 @@ export type AttributeName =
   | typeof HTTP_USER_AGENT
   | typeof ID
   | typeof INP
+  | typeof INPUT_TOKENS
   | typeof INTEGRITY_BLOCKED_URL
   | typeof INTEGRITY_DESTINATION
   | typeof INTEGRITY_DOCUMENT_URL
@@ -24736,6 +24827,7 @@ export type AttributeName =
   | typeof OTEL_SCOPE_VERSION
   | typeof OTEL_STATUS_CODE
   | typeof OTEL_STATUS_DESCRIPTION
+  | typeof OUTPUT_TOKENS
   | typeof PAGE_SERVER_RENDERING_AGE
   | typeof PAGE_SERVER_RENDERING_TYPE
   | typeof PARAMS_KEY
@@ -28330,6 +28422,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       type: 'millisecond',
     },
   },
+  cache_creation_tokens: {
+    brief:
+      "The number of input tokens written to the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['cache_creation_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 20,
+    examples: [20],
+    changelog: [{ version: 'next', prs: [854], description: 'Added cache_creation_tokens attribute' }],
+  },
   'cache.hit': {
     brief: 'If the cache was hit during this span.',
     type: 'boolean',
@@ -28404,6 +28510,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     example: 'get',
     examples: ['get', 'put', 'remove'],
     changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+  },
+  cache_read_tokens: {
+    brief:
+      "The number of input tokens read from the prompt cache, reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['cache_read_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 50,
+    examples: [50],
+    changelog: [{ version: 'next', prs: [854], description: 'Added cache_read_tokens attribute' }],
   },
   'cache.tags': {
     brief: 'The tags attached to the cache entry. Tags group entries so a cache can invalidate them together.',
@@ -34012,6 +34132,20 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
       },
     ],
   },
+  input_tokens: {
+    brief:
+      "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+    type: 'integer',
+    keys: ['input_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 100,
+    examples: [100],
+    changelog: [{ version: 'next', prs: [854], description: 'Added input_tokens attribute' }],
+  },
   'integrity.blocked_url': {
     brief: 'The URL of the resource blocked by the integrity policy.',
     type: 'string',
@@ -37374,6 +37508,19 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     visibility: 'public',
     example: 'resource not found',
     changelog: [{ version: '0.1.0', prs: [127] }, { version: '0.0.0' }],
+  },
+  output_tokens: {
+    brief: "The number of output tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans.",
+    type: 'integer',
+    keys: ['output_tokens'],
+    applyScrubbing: {
+      key: 'manual',
+    },
+    isInOtel: false,
+    visibility: 'public',
+    example: 130,
+    examples: [130],
+    changelog: [{ version: 'next', prs: [854], description: 'Added output_tokens attribute' }],
   },
   'page.server_rendering.age': {
     brief:
@@ -42621,11 +42768,13 @@ export type Attributes = {
   [BROWSER_WEB_VITAL_LCP_VALUE]?: BROWSER_WEB_VITAL_LCP_VALUE_TYPE;
   [BROWSER_WEB_VITAL_TTFB_REQUEST_TIME]?: BROWSER_WEB_VITAL_TTFB_REQUEST_TIME_TYPE;
   [BROWSER_WEB_VITAL_TTFB_VALUE]?: BROWSER_WEB_VITAL_TTFB_VALUE_TYPE;
+  [CACHE_CREATION_TOKENS]?: CACHE_CREATION_TOKENS_TYPE;
   [CACHE_HIT]?: CACHE_HIT_TYPE;
   [CACHE_ITEM_AGE]?: CACHE_ITEM_AGE_TYPE;
   [CACHE_ITEM_SIZE]?: CACHE_ITEM_SIZE_TYPE;
   [CACHE_KEY]?: CACHE_KEY_TYPE;
   [CACHE_OPERATION]?: CACHE_OPERATION_TYPE;
+  [CACHE_READ_TOKENS]?: CACHE_READ_TOKENS_TYPE;
   [CACHE_TAGS]?: CACHE_TAGS_TYPE;
   [CACHE_TTL]?: CACHE_TTL_TYPE;
   [CACHE_WRITE]?: CACHE_WRITE_TYPE;
@@ -42955,6 +43104,7 @@ export type Attributes = {
   [HTTP_USER_AGENT]?: HTTP_USER_AGENT_TYPE;
   [ID]?: ID_TYPE;
   [INP]?: INP_TYPE;
+  [INPUT_TOKENS]?: INPUT_TOKENS_TYPE;
   [INTEGRITY_BLOCKED_URL]?: INTEGRITY_BLOCKED_URL_TYPE;
   [INTEGRITY_DESTINATION]?: INTEGRITY_DESTINATION_TYPE;
   [INTEGRITY_DOCUMENT_URL]?: INTEGRITY_DOCUMENT_URL_TYPE;
@@ -43140,6 +43290,7 @@ export type Attributes = {
   [OTEL_SCOPE_VERSION]?: OTEL_SCOPE_VERSION_TYPE;
   [OTEL_STATUS_CODE]?: OTEL_STATUS_CODE_TYPE;
   [OTEL_STATUS_DESCRIPTION]?: OTEL_STATUS_DESCRIPTION_TYPE;
+  [OUTPUT_TOKENS]?: OUTPUT_TOKENS_TYPE;
   [PAGE_SERVER_RENDERING_AGE]?: PAGE_SERVER_RENDERING_AGE_TYPE;
   [PAGE_SERVER_RENDERING_TYPE]?: PAGE_SERVER_RENDERING_TYPE_TYPE;
   [PARAMS_KEY]?: PARAMS_KEY_TYPE;

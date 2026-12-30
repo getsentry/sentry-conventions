@@ -1,0 +1,18 @@
+{
+  "key": "input_tokens",
+  "brief": "The number of input tokens reported by Claude Code's OTLP exporter on claude_code.llm_request spans. Excludes tokens read from or written to the prompt cache.",
+  "type": "integer",
+  "apply_scrubbing": {
+    "key": "manual"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": [100],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [854],
+      "description": "Added input_tokens attribute"
+    }
+  ]
+}
