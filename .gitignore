@@ -151,3 +151,7 @@ dist
 
 .DS_Store
 .vercel
+
+# Gradle
+java/.gradle/
+java/build/
