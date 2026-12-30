@@ -8398,9 +8398,9 @@ export type GEN_AI_CONVERSATION_TITLE_TYPE = string;
  * Attribute defined in OTEL: No
  * Visibility: public
  *
- * @example "conv_root"
- * @example "conv_root~conv_child"
- * @example "conv_root~conv_child~conv_grandchild"
+ * @example "conv_5j66UpCpwteGg4YSxUnt7lPY"
+ * @example "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf"
+ * @example "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh"
  */
 export const GEN_AI_CONVERSATION_TREE = 'gen_ai.conversation.tree';
 
@@ -31099,8 +31099,12 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     isInOtel: false,
     visibility: 'public',
-    example: 'conv_root',
-    examples: ['conv_root', 'conv_root~conv_child', 'conv_root~conv_child~conv_grandchild'],
+    example: 'conv_5j66UpCpwteGg4YSxUnt7lPY',
+    examples: [
+      'conv_5j66UpCpwteGg4YSxUnt7lPY',
+      'conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf',
+      'conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh',
+    ],
     changelog: [{ version: 'next', prs: [880], description: 'Added gen_ai.conversation.tree attribute' }],
   },
   'gen_ai.cost.cache_creation.input_tokens': {

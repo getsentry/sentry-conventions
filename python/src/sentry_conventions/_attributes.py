@@ -4459,9 +4459,9 @@ class ATTRIBUTE:
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: public
-    Example: "conv_root"
-    Example: "conv_root~conv_child"
-    Example: "conv_root~conv_child~conv_grandchild"
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY"
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf"
+    Example: "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh"
     """
 
     # Path: model/attributes/gen_ai/gen_ai__cost__cache_creation__input_tokens.json
@@ -19551,11 +19551,11 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.PUBLIC,
-        example="conv_root",
+        example="conv_5j66UpCpwteGg4YSxUnt7lPY",
         examples=[
-            "conv_root",
-            "conv_root~conv_child",
-            "conv_root~conv_child~conv_grandchild",
+            "conv_5j66UpCpwteGg4YSxUnt7lPY",
+            "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf",
+            "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh",
         ],
         changelog=[
             ChangelogEntry(

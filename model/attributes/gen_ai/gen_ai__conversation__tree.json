@@ -7,7 +7,11 @@
   },
   "is_in_otel": false,
   "visibility": "public",
-  "examples": ["conv_root", "conv_root~conv_child", "conv_root~conv_child~conv_grandchild"],
+  "examples": [
+    "conv_5j66UpCpwteGg4YSxUnt7lPY",
+    "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf",
+    "conv_5j66UpCpwteGg4YSxUnt7lPY~conv_8kQ2mVtR4xNbZs7LwYc3HdJf~conv_3pXa9GfTe6WuKr1MqBz5DnVh"
+  ],
   "changelog": [
     {
       "version": "next",
