@@ -431,6 +431,11 @@ export const MEASURE = 'measure';
 export const MCP_SERVER = 'mcp.server';
 
 /**
+ * A request sent by an MCP client to an MCP server (e.g. a tool call, resource read, or prompt request).
+ */
+export const MCP_CLIENT = 'mcp.client';
+
+/**
  * A notification sent from an MCP client to an MCP server.
  */
 export const MCP_NOTIFICATION_CLIENT_TO_SERVER = 'mcp.notification.client_to_server';

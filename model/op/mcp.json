@@ -7,6 +7,10 @@
       "description": "A request handled by an MCP server (e.g. a tool call, resource read, or prompt request)."
     },
     {
+      "name": "mcp.client",
+      "description": "A request sent by an MCP client to an MCP server (e.g. a tool call, resource read, or prompt request)."
+    },
+    {
       "name": "mcp.notification.client_to_server",
       "description": "A notification sent from an MCP client to an MCP server."
     },

@@ -16,6 +16,20 @@
       "examples": ["tools/call get-weather", "prompts/get analyze-code", "resources/read", "initialize"]
     },
     {
+      "name": "Client",
+      "brief": "MCP client-side operations. Requests that an MCP client sends to a server, such as tool calls, prompt requests, and resource reads.",
+      "is_in_otel": true,
+      "otel_notes": "The span name follows the OpenTelemetry MCP client convention, using gen_ai.tool.name or gen_ai.prompt.name when applicable. The mcp.client span operation is a Sentry categorization.",
+      "ops": ["mcp.client"],
+      "templates": [
+        "{{mcp.method.name}} {{gen_ai.tool.name}}",
+        "{{mcp.method.name}} {{gen_ai.prompt.name}}",
+        "{{mcp.method.name}}",
+        "MCP client operation"
+      ],
+      "examples": ["tools/call get-weather", "prompts/get analyze-code", "resources/read", "initialize"]
+    },
+    {
       "name": "Notification",
       "brief": "MCP notifications. One-way messages exchanged between an MCP client and server that do not expect a response.",
       "is_in_otel": true,

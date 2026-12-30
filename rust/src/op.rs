@@ -277,6 +277,9 @@ pub const MEASURE: &str = "measure";
 /// A request handled by an MCP server (e.g. a tool call, resource read, or prompt request).
 pub const MCP_SERVER: &str = "mcp.server";
 
+/// A request sent by an MCP client to an MCP server (e.g. a tool call, resource read, or prompt request).
+pub const MCP_CLIENT: &str = "mcp.client";
+
 /// A notification sent from an MCP client to an MCP server.
 pub const MCP_NOTIFICATION_CLIENT_TO_SERVER: &str = "mcp.notification.client_to_server";
 
