@@ -1,0 +1,23 @@
+{
+  "key": "gen_ai.input.messages.hash",
+  "brief": "A hash of the input messages in the request. Compare `gen_ai.input.messages.prefix_hash` of the next call with it to see whether the conversation history only grew.",
+  "type": "string",
+  "apply_scrubbing": {
+    "key": "never"
+  },
+  "is_in_otel": false,
+  "visibility": "public",
+  "examples": ["e90e3dfa5a89f8b8", "ab4421050b8cec9e"],
+  "additional_context": [
+    "Use: when `gen_ai.usage.cache_read.input_tokens` drops, compare `gen_ai.input.messages.prefix_hash` of that call with this value of the previous call in the conversation. If they match, the app only appended to the history, so the cached history was still valid. If they differ, the app rewrote the history, for example by trimming or summarizing it.",
+    "Value: the first 16 hex characters of the SHA-256 of the input messages, serialized as compact JSON. The input is the `messages` request parameter, or the `input` parameter of the OpenAI Responses API when it is a list, without the leading `system` and `developer` messages that `gen_ai.system_instructions.hash` covers. `cache_control` members are left out, because apps move that breakpoint to the newest message on each call. SDK objects that are not plain JSON, such as response messages the app appends, are serialized in the JSON form the provider client sends. The examples are the hashes of `[{\"role\":\"user\",\"content\":\"Weather in Paris?\"}]` and `[{\"role\":\"user\",\"content\":\"Weather in Paris?\"},{\"role\":\"assistant\",\"content\":\"Rainy, 57°F.\"},{\"role\":\"user\",\"content\":\"And tomorrow?\"}]`.",
+    "SDKs set it even when they do not record `gen_ai.input.messages`. They do not set it when the request continues a conversation stored by the provider (`previous_response_id` or `conversation` in the OpenAI Responses API), because the input then holds only the new items. Compare values only between spans from the same SDK and `gen_ai.provider.name`."
+  ],
+  "changelog": [
+    {
+      "version": "next",
+      "prs": [844],
+      "description": "Added gen_ai.input.messages.hash attribute"
+    }
+  ]
+}
