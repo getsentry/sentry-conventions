@@ -12498,7 +12498,8 @@ export const ATTRIBUTE_SEARCH_METADATA: Record<string, AttributeSearchMetadata> 
   'sentry.relay.ingest_path': {
     canonicalName: 'sentry.relay.ingest_path',
     type: 'string[]',
-    brief: 'An internal descriptor of the Relay path that an EAP item took through ingest.',
+    brief:
+      'Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.',
     internal: true,
     deprecationChain: ['sentry.relay.ingest_path'],
   },

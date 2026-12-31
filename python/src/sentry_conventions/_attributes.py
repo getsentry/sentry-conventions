@@ -10196,14 +10196,13 @@ class ATTRIBUTE:
 
     # Path: model/attributes/sentry/sentry__relay__ingest_path.json
     SENTRY_RELAY_INGEST_PATH = "sentry.relay.ingest_path"
-    """An internal descriptor of the Relay path that an EAP item took through ingest.
+    """Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.
 
     Type: List[str]
     Apply Scrubbing: manual
     Defined in OTEL: No
     Visibility: internal
-    Example: ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"]
-    Example: ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]
+    Example: ["26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo","26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU"]
     """
 
     # Path: model/attributes/sentry/sentry__relay__ingress.json
@@ -29398,16 +29397,21 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
         search_alias=SearchAlias(name="profiler.id"),
     ),
     "sentry.relay.ingest_path": AttributeMetadata(
-        brief="An internal descriptor of the Relay path that an EAP item took through ingest.",
+        brief="Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.",
         type=AttributeType.STRING_ARRAY,
         keys=("sentry.relay.ingest_path",),
         apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
         is_in_otel=False,
         visibility=Visibility.INTERNAL,
-        example=["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"],
+        example=[
+            "26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+            "26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU",
+        ],
         examples=[
-            ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"],
-            ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"],
+            [
+                "26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+                "26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU",
+            ]
         ],
         changelog=[
             ChangelogEntry(

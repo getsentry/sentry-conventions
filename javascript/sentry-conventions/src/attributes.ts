@@ -19130,7 +19130,7 @@ export type SENTRY_PROFILE_ID_TYPE = string;
 // Path: model/attributes/sentry/sentry__relay__ingest_path.json
 
 /**
- * An internal descriptor of the Relay path that an EAP item took through ingest. `sentry.relay.ingest_path`
+ * Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available. `sentry.relay.ingest_path`
  *
  * Attribute Value Type: `Array<string>` {@link SENTRY_RELAY_INGEST_PATH_TYPE}
  *
@@ -19139,8 +19139,7 @@ export type SENTRY_PROFILE_ID_TYPE = string;
  * Attribute defined in OTEL: No
  * Visibility: internal
  *
- * @example ["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"]
- * @example ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]
+ * @example ["26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo","26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU"]
  */
 export const SENTRY_RELAY_INGEST_PATH = 'sentry.relay.ingest_path';
 
@@ -39693,7 +39692,8 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
   },
   'sentry.relay.ingest_path': {
-    brief: 'An internal descriptor of the Relay path that an EAP item took through ingest.',
+    brief:
+      'Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.',
     type: 'string[]',
     keys: ['sentry.relay.ingest_path'],
     applyScrubbing: {
@@ -39701,8 +39701,16 @@ export const ATTRIBUTE_METADATA: Record<AttributeName, AttributeMetadata> = {
     },
     isInOtel: false,
     visibility: 'internal',
-    example: ['26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2'],
-    examples: [['26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2'], ['26.8.0:4c79f60c11214eb38604f4ae0781bfb2']],
+    example: [
+      '26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo',
+      '26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU',
+    ],
+    examples: [
+      [
+        '26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo',
+        '26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU',
+      ],
+    ],
     changelog: [{ version: 'next', description: 'Added sentry.relay.ingest_path attribute' }],
   },
   'sentry.relay.ingress': {

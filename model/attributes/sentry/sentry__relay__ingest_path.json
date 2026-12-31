@@ -1,13 +1,18 @@
 {
   "key": "sentry.relay.ingest_path",
-  "brief": "An internal descriptor of the Relay path that an EAP item took through ingest.",
+  "brief": "Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.",
   "type": "string[]",
   "apply_scrubbing": {
     "key": "manual"
   },
   "is_in_otel": false,
   "visibility": "internal",
-  "examples": [["26.8.0@[deadbeef]:4c79f60c11214eb38604f4ae0781bfb2"], ["26.8.0:4c79f60c11214eb38604f4ae0781bfb2"]],
+  "examples": [
+    [
+      "26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+      "26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU"
+    ]
+  ],
   "changelog": [
     {
       "version": "next",
