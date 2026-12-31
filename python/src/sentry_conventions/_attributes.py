@@ -10194,6 +10194,17 @@ class ATTRIBUTE:
     Example: "18779b64dd35d1a538e7ce2dd2d3fad3"
     """
 
+    # Path: model/attributes/sentry/sentry__relay__ingest_path.json
+    SENTRY_RELAY_INGEST_PATH = "sentry.relay.ingest_path"
+    """Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.
+
+    Type: List[str]
+    Apply Scrubbing: manual
+    Defined in OTEL: No
+    Visibility: internal
+    Example: ["26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo","26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU"]
+    """
+
     # Path: model/attributes/sentry/sentry__relay__ingress.json
     SENTRY_RELAY_INGRESS = "sentry.relay.ingress"
     """How an item (span, log, &c.) entered Relay.
@@ -29384,6 +29395,29 @@ ATTRIBUTE_METADATA: Dict[str, AttributeMetadata] = {
             ChangelogEntry(version="0.4.0", prs=[242]),
         ],
         search_alias=SearchAlias(name="profiler.id"),
+    ),
+    "sentry.relay.ingest_path": AttributeMetadata(
+        brief="Ordered list of Relay instances that processed an EAP item, in traversal order. Each entry is formatted as version:public-key, or version@[git-revision]:public-key when the revision is available.",
+        type=AttributeType.STRING_ARRAY,
+        keys=("sentry.relay.ingest_path",),
+        apply_scrubbing=ApplyScrubbingInfo(key=ApplyScrubbing.MANUAL),
+        is_in_otel=False,
+        visibility=Visibility.INTERNAL,
+        example=[
+            "26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+            "26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU",
+        ],
+        examples=[
+            [
+                "26.8.0:11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+                "26.8.1@[deadbeef]:JOaR2bHZ31zYjFojC7UhPOidzfT3qOQgT9WEBw1JAKU",
+            ]
+        ],
+        changelog=[
+            ChangelogEntry(
+                version="next", description="Added sentry.relay.ingest_path attribute"
+            ),
+        ],
     ),
     "sentry.relay.ingress": AttributeMetadata(
         brief="How an item (span, log, &c.) entered Relay.",
